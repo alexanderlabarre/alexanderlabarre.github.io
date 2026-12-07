@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="370 140 820 760" role="img" aria-label="Joule symbol">
+  <defs>
+    <linearGradient id="jt" x1="520" y1="330" x2="1140" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7fdcd8"/>
+      <stop offset=".45" stop-color="#4fb9b9"/>
+      <stop offset="1" stop-color="#1f6f76"/>
+    </linearGradient>
+    <linearGradient id="jm" x1="470" y1="640" x2="1140" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5cc7c4"/>
+      <stop offset=".3" stop-color="#9ef0ea"/>
+      <stop offset=".65" stop-color="#5cc3c1"/>
+      <stop offset="1" stop-color="#2f8e92"/>
+    </linearGradient>
+    <linearGradient id="jb" x1="520" y1="650" x2="1130" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2d9599"/>
+      <stop offset=".45" stop-color="#0f4a52"/>
+      <stop offset="1" stop-color="#1d7d83"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#jt)" d="M400 858c20-158 55-338 160-458 120-135 320-190 550-232 35-6 52 10 48 37-38 95-148 165-298 200-160 35-340 115-455 440z"/>
+  <path fill="url(#jm)" d="M1158 205c-38 95-148 165-298 200-160 35-340 115-455 440 75-190 235-250 425-275 160-25 280-105 318-255 7-40 12-75 10-110z"/>
+  <path fill="url(#jb)" d="M1148 320c-38 150-158 230-318 255-190 25-350 85-425 275 5 18 15 22 35 20 180-10 400-40 520-135 110-95 170-265 188-415z"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#b8fff8" stroke-opacity=".75" stroke-width="3" d="M1158 205c-38 95-148 165-298 200-160 35-340 115-455 440"/>
+    <path stroke="#9ff4ee" stroke-opacity=".45" stroke-width="2.5" d="M1148 320c-38 150-158 230-318 255-190 25-350 85-425 275"/>
+    <path stroke="#8be8e4" stroke-opacity=".5" stroke-width="2.5" d="M400 858c20-158 55-338 160-458 120-135 320-190 550-232 35-6 52 10 48 37"/>
+  </g>
+</svg>
