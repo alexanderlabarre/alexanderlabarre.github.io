@@ -3,31 +3,26 @@
 import { prefs } from './prefs.js';
 import './smooth-scroll.js';
 import { initNav } from './nav.js';
-import { initHeroField } from './hero-field.js';
-import { initJewel } from './jewel.js';
+import { createWarp } from './warp.js';
+import { initTypewriter } from './type.js';
+import { initHero } from './hero.js';
 import { initEnergyDemo } from './energy-demo.js';
 import {
-  initReveals, initStatement, initCarousel, initScale,
-  initSpotlights, initMagnetic, initCopy, initSunCounter,
+  initReveals, initCarousel, initScale, initMagnetic, initCopy, initSunCounter,
 } from './widgets.js';
 
 const safe = (name, fn) => {
-  try { fn(); } catch (err) { console.error(`[joule] ${name} failed`, err); }
+  try { return fn(); } catch (err) { console.error(`[joule] ${name} failed`, err); }
 };
 
 safe('nav', initNav);
+safe('typewriter', initTypewriter);
 safe('reveals', initReveals);
-
-const hero = document.querySelector('[data-hero]');
-let field = { setCharge() {} };
-safe('hero field', () => { field = initHeroField(hero.querySelector('[data-field]'), hero); });
-safe('jewel', () => initJewel(hero, field));
-
-safe('statement', initStatement);
+const warp = safe('warp', createWarp) || { ripple() {}, setGlow() {}, setHeroTilt() {}, active: false };
+safe('hero', () => initHero(warp));
 safe('carousel', () => initCarousel(document.querySelector('[data-carousel]')));
 safe('energy demo', () => initEnergyDemo(document.querySelector('[data-demo]')));
 safe('joule scale', () => initScale(document.querySelector('[data-scale]')));
-safe('spotlights', initSpotlights);
 safe('magnetic', initMagnetic);
 safe('copy', initCopy);
 safe('sun counter', initSunCounter);

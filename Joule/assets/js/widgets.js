@@ -1,6 +1,5 @@
-// Smaller interactive pieces: reveals, the word-by-word statement, the
-// ecosystem carousel, the joule scale, cursor spotlights, magnetic buttons,
-// copy-to-clipboard and the live sunlight counter.
+// Smaller interactive pieces: reveals, the ecosystem carousel, the joule
+// scale, magnetic buttons, copy-to-clipboard and the live sunlight counter.
 import { prefs } from './prefs.js';
 import { sound } from './sound.js';
 
@@ -17,43 +16,6 @@ export function initReveals() {
     }
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
   els.forEach((el) => io.observe(el));
-}
-
-/* ---------- Statement: words light up as you scroll ---------- */
-export function initStatement() {
-  const p = document.querySelector('[data-words]');
-  if (!p) return;
-  const highlight = new Set(['closer:', 'home,', 'care,', 'waste.']);
-  const words = p.textContent.trim().split(/\s+/);
-  p.textContent = '';
-  const spans = words.map((w, i) => {
-    const s = document.createElement('span');
-    s.className = 'w' + (highlight.has(w) ? ' hl' : '');
-    s.textContent = w;
-    p.append(s, i < words.length - 1 ? ' ' : '');
-    return s;
-  });
-  let visible = false;
-  let lastCount = -1;
-  function update() {
-    if (!visible) return;
-    const r = p.getBoundingClientRect();
-    // Progress from when the paragraph's top hits 85% of the viewport until its bottom hits 60%
-    const start = innerHeight * 0.85;
-    const end = innerHeight * 0.6;
-    const prog = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height)));
-    const count = Math.round(prog * spans.length);
-    if (count === lastCount) return;
-    lastCount = count;
-    spans.forEach((s, i) => s.classList.toggle('on', i < count));
-  }
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(p);
-  let ticking = false;
-  addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { update(); ticking = false; });
-  }, { passive: true });
 }
 
 /* ---------- Ecosystem carousel ---------- */
@@ -164,7 +126,10 @@ export function initScale(root) {
     const b = document.createElement('button');
     b.type = 'button';
     const f = formatJ(s.j);
-    b.textContent = `${f.n} ${f.u}`;
+    const label = document.createElement('span');
+    label.textContent = `${f.n} ${f.u}`;
+    b.appendChild(label);
+    b.setAttribute('aria-label', `${f.n} ${f.u}: ${s.desc}`);
     b.addEventListener('click', () => { input.value = String(i); show(i); });
     li.appendChild(b);
     ticks.appendChild(li);
@@ -178,6 +143,8 @@ export function initScale(root) {
     tickBtns.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
     input.style.setProperty('--fill', `${(i / (SCALE.length - 1)) * 100}%`);
     desc.textContent = s.desc;
+    const fj = formatJ(s.j);
+    input.setAttribute('aria-valuetext', `${fj.n} ${fj.u === 'J' ? 'joules' : fj.u}, ${s.desc}`);
     sub.textContent = s.sub;
     sound.chime(i);
     // Count in log space so each order of magnitude takes equal time
@@ -198,24 +165,6 @@ export function initScale(root) {
   }
   input.addEventListener('input', () => show(parseInt(input.value, 10)));
   show(0);
-}
-
-/* ---------- Cursor spotlight on cards ---------- */
-export function initSpotlights() {
-  if (!matchMedia('(pointer: fine)').matches) return;
-  let pending = null;
-  document.addEventListener('pointermove', (e) => {
-    const card = e.target.closest?.('[data-spot]');
-    if (!card) return;
-    if (!pending) requestAnimationFrame(() => {
-      const { card: c, x, y } = pending;
-      const r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', `${x - r.left}px`);
-      c.style.setProperty('--my', `${y - r.top}px`);
-      pending = null;
-    });
-    pending = { card, x: e.clientX, y: e.clientY };
-  }, { passive: true });
 }
 
 /* ---------- Magnetic buttons ---------- */

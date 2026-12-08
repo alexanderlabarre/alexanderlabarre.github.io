@@ -5,26 +5,10 @@ import { sound } from './sound.js';
 import { smooth } from './smooth-scroll.js';
 
 const PREVIEWS = {
-  generate: {
-    title: 'Generation · Current focus',
-    body: 'Accessible, small-scale solar that a household can own.',
-    art: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet"><circle cx="300" cy="70" r="60" fill="#F2B65A" opacity=".18"/><circle cx="300" cy="70" r="28" fill="#F2B65A"/><g transform="translate(60 150) skewX(-18)"><rect width="200" height="70" rx="10" fill="#123B48"/><path d="M66 0v70M133 0v70M0 35h200" stroke="#62AEB3" stroke-width="1.5" opacity=".7"/></g></svg>`,
-  },
-  store: {
-    title: 'Storage · Exploring',
-    body: 'Keeping the afternoon sun for the evening.',
-    art: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet"><rect x="160" y="40" width="80" height="160" rx="24" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="3"/><rect x="170" y="90" width="60" height="100" rx="16" fill="#307C82"/><rect x="186" y="26" width="28" height="10" rx="4" fill="currentColor" opacity=".35"/></svg>`,
-  },
-  distribute: {
-    title: 'Distribution · Long-term',
-    body: 'Homes sharing energy with each other and the grid.',
-    art: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet"><path d="M80 170C150 90 250 90 320 170" fill="none" stroke="#62AEB3" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"/><path d="M60 190v-28l26-20 26 20v28zM290 190v-28l26-20 26 20v28z" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-opacity=".4" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
-  },
-  consume: {
-    title: 'Consumption · Long-term',
-    body: 'Lighting, appliances, and control that waste less.',
-    art: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet"><circle cx="200" cy="100" r="64" fill="#F2B65A" opacity=".16"/><path d="M200 52a46 46 0 0 0-27 83c5 4 9 11 9 18v6h36v-6c0-7 4-14 9-18a46 46 0 0 0-27-83z" fill="#F2B65A" fill-opacity=".35" stroke="currentColor" stroke-opacity=".45" stroke-width="2.5"/></svg>`,
-  },
+  generate: { title: 'Generation · Researching', body: 'Accessible, small-scale solar that a household can own.' },
+  store: { title: 'Storage · Exploring', body: 'Keeping the afternoon sun for the evening.' },
+  distribute: { title: 'Distribution · Long-term', body: 'Homes sharing energy with each other and the grid.' },
+  consume: { title: 'Consumption · Long-term', body: 'Lighting, appliances and control that waste less.' },
 };
 
 export function initNav() {
@@ -62,56 +46,117 @@ export function initNav() {
   });
   links.addEventListener('pointerleave', () => { if (!openMenu) movePill(null); });
 
-  /* ---- Mega menu ---- */
+  /* ---- Mega menu ----
+     Only the active panel is reachable: the others (and the whole mega when
+     closed) are `inert`, so they can't be focused or read out. A click that
+     lands right after a hover already opened the same menu keeps it open,
+     so "hover Mission, click Mission" never closes what you just opened. */
   let openMenu = null;
   let openTimer = 0;
   let closeTimer = 0;
+  let hoverOpened = { name: null, t: 0 };
+  const order = triggers.map((t) => t.dataset.menu);
+  const trig = (name) => triggers.find((t) => t.dataset.menu === name);
 
   function setHeight(panel) {
-    const h = panel ? panel.offsetHeight : 0;
-    nav.style.setProperty('--mega-h', `${h}px`);
+    nav.style.setProperty('--mega-h', `${panel ? panel.offsetHeight : 0}px`);
   }
 
-  function open(name) {
+  function open(name, how = 'click') {
     clearTimeout(closeTimer);
-    if (openMenu === name) return;
+    clearTimeout(openTimer);
     const panel = panels.get(name);
     if (!panel) return;
-    panels.forEach((p) => p.classList.toggle('is-active', p === panel));
+    if (how === 'hover') hoverOpened = { name, t: performance.now() };
+    if (openMenu === name) return;
+    const from = order.indexOf(openMenu);
+    const to = order.indexOf(name);
+    panels.forEach((p, key) => {
+      const on = key === name;
+      // Incoming panel slides in from the side you moved toward; the outgoing one leaves the other way.
+      if (from >= 0) p.style.setProperty('--dir', on ? String(Math.sign(to - from)) : String(-Math.sign(to - from)));
+      else p.style.setProperty('--dir', '0');
+      p.classList.toggle('is-active', on);
+      p.inert = !on;
+    });
     triggers.forEach((t) => t.setAttribute('aria-expanded', String(t.dataset.menu === name)));
     if (!openMenu) sound.whoosh();
     openMenu = name;
+    mega.inert = false;
     nav.classList.add('is-open');
-    mega.setAttribute('aria-hidden', 'false');
     scrim.classList.add('is-on');
     setHeight(panel);
-    movePill(triggers.find((t) => t.dataset.menu === name));
+    movePill(trig(name));
   }
 
-  function close() {
+  function close({ restoreFocus = false } = {}) {
     clearTimeout(openTimer);
+    clearTimeout(closeTimer);
     if (!openMenu) return;
+    const was = openMenu;
     openMenu = null;
     triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
     nav.classList.remove('is-open');
-    mega.setAttribute('aria-hidden', 'true');
     scrim.classList.remove('is-on');
     setHeight(null);
-    panels.forEach((p) => p.classList.remove('is-active'));
+    panels.forEach((p) => { p.classList.remove('is-active'); p.inert = true; });
+    mega.inert = true;
     movePill(null);
+    if (restoreFocus) trig(was)?.focus();
   }
 
+  const firstLink = (name) => panels.get(name)?.querySelector('a');
+
   triggers.forEach((t) => {
+    const name = t.dataset.menu;
     t.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse') return;
       clearTimeout(openTimer);
       // instant when switching categories, tiny intent delay on first open
-      openTimer = setTimeout(() => open(t.dataset.menu), openMenu ? 0 : 70);
+      openTimer = setTimeout(() => open(name, 'hover'), openMenu ? 0 : 70);
     });
     t.addEventListener('pointerleave', () => clearTimeout(openTimer));
     t.addEventListener('click', () => {
-      if (openMenu === t.dataset.menu) close();
-      else { open(t.dataset.menu); sound.click(); }
+      const justHovered = hoverOpened.name === name && performance.now() - hoverOpened.t < 600;
+      if (openMenu === name && !justHovered) close();
+      else { open(name); sound.click(); }
+    });
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey && openMenu === name)) {
+        e.preventDefault();
+        open(name);
+        // wait a frame so the panel is no longer inert / hidden
+        requestAnimationFrame(() => firstLink(name)?.focus());
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const all = [...links.querySelectorAll('.nav-link')];
+        const i = all.indexOf(t) + (e.key === 'ArrowRight' ? 1 : -1);
+        const next = all[(i + all.length) % all.length];
+        e.preventDefault();
+        next.focus();
+        if (openMenu && next.dataset.menu) open(next.dataset.menu);
+        else if (openMenu) close();
+      }
+    });
+  });
+
+  // Keyboard inside a panel: Shift+Tab from the first item returns to its trigger;
+  // Tab past the last item continues to the next top-level link.
+  panels.forEach((p, name) => {
+    p.addEventListener('keydown', (e) => {
+      const focusables = [...p.querySelectorAll('a, button')];
+      const i = focusables.indexOf(document.activeElement);
+      if (e.key === 'Tab' && e.shiftKey && i === 0) { e.preventDefault(); trig(name).focus(); }
+      else if (e.key === 'Tab' && !e.shiftKey && i === focusables.length - 1) {
+        e.preventDefault();
+        const all = [...links.querySelectorAll('.nav-link')];
+        const next = all[all.indexOf(trig(name)) + 1];
+        close();
+        (next || toggle).focus();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const j = Math.max(0, Math.min(focusables.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)));
+        focusables[j].focus();
+      }
     });
   });
 
@@ -124,8 +169,13 @@ export function initNav() {
     closeTimer = setTimeout(close, 180);
   });
   nav.addEventListener('pointerenter', () => clearTimeout(closeTimer));
-  scrim.addEventListener('click', close);
+  scrim.addEventListener('click', () => close());
   mega.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+  // Outside press / focus leaving the header closes it
+  document.addEventListener('pointerdown', (e) => { if (openMenu && !nav.contains(e.target)) close(); });
+  nav.addEventListener('focusout', (e) => {
+    if (openMenu && e.relatedTarget && !nav.contains(e.relatedTarget)) close();
+  });
 
   // Preview card reacts to the hovered ecosystem item
   const pv = {
@@ -133,24 +183,27 @@ export function initNav() {
     title: nav.querySelector('[data-preview-title]'),
     body: nav.querySelector('[data-preview-body]'),
   };
-  const defaultPreview = { title: pv.title.textContent, body: pv.body.textContent, art: '' };
+  let pvKey = 'generate';
   function showPreview(key) {
-    const d = PREVIEWS[key] || defaultPreview;
+    key = PREVIEWS[key] ? key : 'generate';
+    if (key === pvKey) return;
+    pvKey = key;
+    const d = PREVIEWS[key];
     pv.art.style.opacity = '0';
-    requestAnimationFrame(() => {
-      pv.art.innerHTML = d.art;
+    pv.art.style.transform = 'translateY(6px) scale(.98)';
+    setTimeout(() => {
+      if (pvKey !== key) return;
+      pv.art.src = `assets/art/${key}.svg`;
       pv.title.textContent = d.title;
       pv.body.textContent = d.body;
-      pv.art.style.transition = 'opacity .35s';
       pv.art.style.opacity = '1';
-    });
+      pv.art.style.transform = '';
+    }, 140);
   }
   nav.querySelectorAll('[data-preview]').forEach((item) => {
     item.addEventListener('pointerenter', () => showPreview(item.dataset.preview));
     item.addEventListener('focus', () => showPreview(item.dataset.preview));
   });
-  nav.querySelector('.mega-list')?.addEventListener('pointerleave', () => showPreview(null));
-  showPreview('generate');
 
   /* ---- Hide on scroll down, show on scroll up ---- */
   let lastY = scrollY;
@@ -179,12 +232,17 @@ export function initNav() {
     burger.setAttribute('aria-expanded', String(on));
     burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
     sheet.classList.toggle('is-open', on);
-    sheet.setAttribute('aria-hidden', String(!on));
+    sheet.inert = !on;
+    document.querySelector('main').inert = on;
+    document.querySelector('footer').inert = on;
     document.documentElement.classList.toggle('lock-scroll', on);
     document.body.style.overflow = on ? 'hidden' : '';
     sheet.querySelectorAll('a').forEach((a, i) => { a.style.transitionDelay = on ? `${60 + i * 30}ms` : '0ms'; });
   }
-  burger.addEventListener('click', () => setMobile(!mobileOpen));
+  burger.addEventListener('click', () => {
+    setMobile(!mobileOpen);
+    if (mobileOpen) setTimeout(() => sheet.querySelector('a')?.focus({ preventScroll: true }), 80);
+  });
   sheet.addEventListener('click', (e) => { if (e.target.closest('a')) setMobile(false); });
 
   /* ---- Settings popover ---- */
@@ -195,8 +253,11 @@ export function initNav() {
     settingsOpen = on;
     toggle.setAttribute('aria-expanded', String(on));
     panel.classList.toggle('is-open', on);
-    panel.setAttribute('aria-hidden', String(!on));
-    if (on) { close(); panel.querySelector('button')?.focus({ preventScroll: true }); }
+    panel.inert = !on;
+    if (on) {
+      close();
+      setTimeout(() => (panel.querySelector('[aria-checked="true"]') || panel.querySelector('button'))?.focus({ preventScroll: true }), 60);
+    }
   }
   toggle.addEventListener('click', () => { setSettings(!settingsOpen); sound.click(); });
   document.addEventListener('pointerdown', (e) => {
@@ -232,7 +293,7 @@ export function initNav() {
   /* ---- Escape closes everything ---- */
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (openMenu) { close(); triggers[0]?.focus(); }
+    if (openMenu) close({ restoreFocus: true });
     if (settingsOpen) { setSettings(false); toggle.focus(); }
     if (mobileOpen) { setMobile(false); burger.focus(); }
   });
