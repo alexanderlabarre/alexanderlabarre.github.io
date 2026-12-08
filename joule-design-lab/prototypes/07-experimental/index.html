@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joule · Experimental</title>
+  <link rel="icon" href="../../shared/brand/joule-jewel-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..800&family=Instrument+Sans:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../../shared/brand/brand.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#hello">Skip to contact</a>
+  <div class="corner tl"><span class="j-word" aria-label="Joule"></span></div>
+  <div class="corner tr" aria-hidden="true"><span data-pct>000</span>/100</div>
+
+  <main class="journey" data-journey>
+    <div class="viewport" data-viewport>
+      <div class="track" data-track>
+        <section class="panel p-dawn" data-at="5" aria-label="Dawn">
+          <p class="hour" aria-hidden="true">05</p>
+          <h1 class="mega"><span class="j-word"></span><span class="sr-only">Joule</span></h1>
+          <p class="say">An energy technology initiative, told as one day.</p>
+          <p class="hint">Scroll, or drag the sun ↓</p>
+        </section>
+
+        <section class="panel p-mission" data-at="7" aria-label="Mission">
+          <p class="hour" aria-hidden="true">07</p>
+          <h2 class="stack">
+            <span style="--x:0">Rethink</span>
+            <span style="--x:1">how we</span>
+            <span style="--x:2" class="o">generate,</span>
+            <span style="--x:3" class="o">store,</span>
+            <span style="--x:4" class="o">distribute</span>
+            <span style="--x:5">&amp; <em class="o">consume</em></span>
+            <span style="--x:6">energy.</span>
+          </h2>
+          <p class="aside">Joule’s mission. Long, ambitious, and only just beginning.</p>
+        </section>
+
+        <section class="panel p-gen" data-at="10" aria-label="Research">
+          <p class="hour" aria-hidden="true">10</p>
+          <div class="rot"><span>Now researching</span></div>
+          <h2 class="giant">small<br>solar,<br><i>for homes.</i></h2>
+          <p class="say right">Accessible, small-scale residential systems: what they cost, how they’re installed, and why more people don’t have one.</p>
+        </section>
+
+        <section class="panel p-peak" data-at="13" aria-label="Midday">
+          <p class="hour" aria-hidden="true">13</p>
+          <div class="bars" data-bars aria-hidden="true"></div>
+          <p class="say over">At 1 PM a modest home array can make more than the home uses. <b>Where should the rest go?</b></p>
+          <p class="cap">Bars: modelled solar output, 5 AM to midnight. Illustrative.</p>
+        </section>
+
+        <section class="panel p-store" data-at="16" aria-label="Storage">
+          <p class="hour" aria-hidden="true">16</p>
+          <div class="cell" data-cell aria-hidden="true"><i></i></div>
+          <h2 class="giant">keep<br>it.</h2>
+          <p class="say">Next: batteries and energy management, so a sunny afternoon lasts into the night.</p>
+        </section>
+
+        <section class="panel p-use" data-at="19" aria-label="Evening">
+          <p class="hour" aria-hidden="true">19</p>
+          <div class="lights" data-lights aria-hidden="true"></div>
+          <h2 class="giant small">lights,<br>appliances,<br>everything.</h2>
+          <p class="say">Later: products for every part of a home’s energy, designed as one system.</p>
+        </section>
+
+        <section class="panel p-night" id="hello" data-at="22" aria-label="Contact">
+          <p class="hour" aria-hidden="true">22</p>
+          <p class="say">Joule is at the very start. No products, no customers, just research and a founder: Alexander LaBarre, physics student at Georgia Tech.</p>
+          <a class="mail" href="mailto:connect.joule@gmail.com">connect<br>.joule<br>@gmail<br>.com</a>
+          <button type="button" class="copy" data-copy>Copy address</button>
+        </section>
+
+        <section class="panel p-end" data-at="24" aria-label="Midnight">
+          <img src="../../shared/brand/jewel-on-dark-768.webp" alt="The Joule jewel" width="768" height="512" class="end-jewel">
+          <p class="say">See you at sunrise.</p>
+          <button type="button" class="again" data-again>↺ Start the day again</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="dial" data-dial>
+    <svg viewBox="0 0 300 160" aria-hidden="true">
+      <path d="M20 150 A130 130 0 0 1 280 150" class="arc"/>
+      <path d="M20 150 A130 130 0 0 1 280 150" class="arc-on" data-arc pathLength="100"/>
+      <g data-ticks></g>
+    </svg>
+    <div class="knob" data-knob role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="5" aria-valuemax="24" aria-valuenow="5" aria-valuetext="5:00 AM"><span></span></div>
+    <p class="dial-time" data-dial-time>05:00</p>
+  </div>
+</body>
+</html>

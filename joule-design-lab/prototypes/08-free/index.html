@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joule · One Joule</title>
+  <link rel="icon" href="../../shared/brand/joule-jewel-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap">
+  <link rel="stylesheet" href="../../shared/brand/brand.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="#start" aria-label="Joule"><span class="j-word"></span></a>
+    <span class="meter" aria-hidden="true"><b data-dist>0</b> km of light since you arrived</span>
+  </header>
+
+  <nav class="index" aria-label="Stations" data-index>
+    <a href="#sun" data-st="sun"><span>Sun</span><i></i></a>
+    <a href="#panel" data-st="panel"><span>Panel</span><i></i></a>
+    <a href="#wire" data-st="wire"><span>Wire</span><i></i></a>
+    <a href="#battery" data-st="battery"><span>Battery</span><i></i></a>
+    <a href="#lamp" data-st="lamp"><span>Lamp</span><i></i></a>
+    <a href="#joule" data-st="joule"><span>Joule</span><i></i></a>
+  </nav>
+
+  <main data-main>
+    <svg class="line" data-line aria-hidden="true"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs><path class="line-bg" data-line-bg/><path class="line-on" data-line-on/><g data-tip><circle r="16" class="tip-glow" filter="url(#glow)"/><circle r="6" class="tip"/></g></svg>
+
+    <section class="intro" id="start">
+      <img class="jewel" src="../../shared/brand/joule-jewel.webp" alt="The Joule jewel" width="1219" height="1025">
+      <h1>One joule.</h1>
+      <p>Follow a single joule of energy from the sun to a lamp in a home. It’s a short trip with a lot of physics, and it’s the trip Joule wants to make simpler.</p>
+      <span class="anchor" data-anchor></span>
+      <p class="cue">Scroll to follow it</p>
+    </section>
+
+    <section class="st left" id="sun" data-station>
+      <div class="art"><svg viewBox="0 0 200 200" class="sun-art"><circle cx="100" cy="100" r="44"/><g class="rays" data-rays></g></svg><span class="anchor" data-anchor></span></div>
+      <div class="txt">
+        <p class="n">01 · The sun</p>
+        <h2>It leaves as light.</h2>
+        <p>At the sun’s surface our joule becomes sunlight. It crosses about 150 million km of space and reaches Earth roughly <b>8 minutes and 20 seconds</b> later.</p>
+        <div class="live"><span>Light has travelled</span><strong data-dist2>0 km</strong><span>since you opened this page.</span></div>
+      </div>
+    </section>
+
+    <section class="st right" id="panel" data-station>
+      <div class="art"><svg viewBox="0 0 220 180" class="panel-art"><path d="M30 130 L80 40 L200 40 L150 130 Z"/><path d="M60 85h125M55 95 L105 40M95 130 L145 40M135 130 L185 40" class="grid"/></svg><span class="anchor" data-anchor></span></div>
+      <div class="txt">
+        <p class="n">02 · A solar panel</p>
+        <h2>Most light doesn’t make it.</h2>
+        <p>A typical solar panel turns about a fifth of the sunlight that lands on it into electricity. The rest warms the panel or bounces away. So for our one joule to arrive, about five had to fall on the roof.</p>
+        <div class="five" data-five role="group" aria-label="Five joules of sunlight">
+          <button type="button" class="j kept" aria-label="1 joule: becomes electricity"><i></i>electricity</button>
+          <button type="button" class="j" aria-label="1 joule: warms the panel"><i></i>heat</button>
+          <button type="button" class="j" aria-label="1 joule: warms the panel"><i></i>heat</button>
+          <button type="button" class="j" aria-label="1 joule: warms the panel"><i></i>heat</button>
+          <button type="button" class="j" aria-label="1 joule: reflected"><i></i>reflected</button>
+        </div>
+        <p class="small">Tap the joules. Roughly 20% efficiency; real panels vary.</p>
+      </div>
+    </section>
+
+    <section class="st left" id="wire" data-station>
+      <div class="art wide"><div class="wire" data-wire aria-hidden="true"><div class="cable"></div><div class="electrons" data-electrons></div><div class="pulse" data-pulse></div></div><span class="anchor" data-anchor></span></div>
+      <div class="txt">
+        <p class="n">03 · A wire</p>
+        <h2>The electrons barely move.</h2>
+        <p>Inside a copper wire the electrons drift less than a millimetre a second. The energy itself travels in the electromagnetic field around the wire, at a large fraction of the speed of light.</p>
+        <div class="seg" role="radiogroup" aria-label="What to show">
+          <button type="button" role="radio" aria-checked="true" data-show="energy">Watch the energy</button>
+          <button type="button" role="radio" aria-checked="false" data-show="electrons">Watch the electrons</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="st right" id="battery" data-station>
+      <div class="art"><div class="batt" data-batt aria-hidden="true"><i></i><span data-batt-pct>0%</span></div><span class="anchor" data-anchor></span></div>
+      <div class="txt">
+        <p class="n">04 · A battery</p>
+        <h2>It waits for dark.</h2>
+        <p>It’s noon and nobody needs it yet. In a home battery our joule is stored as chemical energy, ready for the evening. Storage and energy management are the next things Joule wants to explore.</p>
+        <p class="small">The battery fills as you scroll past.</p>
+      </div>
+    </section>
+
+    <section class="st left" id="lamp" data-station>
+      <div class="art"><button type="button" class="lamp" data-lamp aria-pressed="false" aria-label="Switch the lamp on"><svg viewBox="0 0 160 200"><path d="M50 20 h60 l20 70 h-100z" class="shade"/><rect x="76" y="90" width="8" height="80" class="stem"/><rect x="40" y="170" width="80" height="10" rx="5" class="stem"/><circle cx="80" cy="96" r="70" class="halo"/></svg></button><span class="anchor" data-anchor></span></div>
+      <div class="txt">
+        <p class="n">05 · A lamp</p>
+        <h2>Gone in a tenth of a second.</h2>
+        <p>At 7 PM someone switches on a 10-watt LED lamp. It uses one joule every tenth of a second. Our joule’s long trip ends as light again, this time in a living room.</p>
+        <div class="live"><span>Switch the lamp on. Joules used:</span><strong data-used>0</strong></div>
+      </div>
+    </section>
+
+    <section class="outro" id="joule" data-station>
+      <span class="anchor" data-anchor></span>
+      <p class="n">06 · Joule</p>
+      <h2>Making that trip simpler.</h2>
+      <p>Joule is an early-stage energy technology initiative. Its mission is to rethink how people generate, store, distribute and consume energy. The first step is research into small, accessible solar for homes; batteries, energy management, appliances and lighting come later.</p>
+      <p class="who">Founded by Alexander LaBarre, physics student at Georgia Tech. No products are for sale yet.</p>
+      <a class="mail" href="mailto:connect.joule@gmail.com">connect.joule@gmail.com</a>
+      <button type="button" class="copy" data-copy>Copy address</button>
+      <footer><span class="j-word"></span> © 2026</footer>
+    </section>
+  </main>
+</body>
+</html>

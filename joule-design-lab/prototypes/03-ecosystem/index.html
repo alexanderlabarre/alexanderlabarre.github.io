@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joule · Energy Ecosystem</title>
+  <link rel="icon" href="../../shared/brand/joule-jewel-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+  <link rel="stylesheet" href="../../shared/brand/brand.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <aside class="rail" aria-label="Site">
+    <a class="rail-brand" href="#top" aria-label="Joule"><img src="../../shared/brand/joule-jewel-64.png" alt="" width="26" height="26"><span class="j-word"></span></a>
+    <nav class="rail-nav" aria-label="Sections">
+      <a href="#top" data-nav="top"><i></i>Live model</a>
+      <a href="#day" data-nav="day"><i></i>A day of energy</a>
+      <a href="#backup" data-nav="backup"><i></i>When the grid goes down</a>
+      <a href="#system" data-nav="system"><i></i>The system</a>
+      <a href="#roadmap" data-nav="roadmap"><i></i>Roadmap</a>
+      <a href="#contact" data-nav="contact"><i></i>Contact</a>
+    </nav>
+    <div class="rail-foot">
+      <p class="status"><span class="pulse"></span>Research stage</p>
+      <p>Joule has no products for sale. Every number on this page comes from an illustrative model.</p>
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero" id="top" data-sec>
+      <div class="hero-copy">
+        <p class="eyebrow">Joule · Energy ecosystem</p>
+        <h1>See where a home’s energy goes, minute by minute.</h1>
+        <p class="lede">Joule is an early-stage initiative that wants to change how people generate, store, share and use energy. Watch a modelled home move through a day: sun, battery, grid and the rooms that use it all.</p>
+        <div class="ctrl" role="group" aria-label="Model controls">
+          <button type="button" class="btn-play" data-play aria-pressed="true"><span class="ic-pause"></span><span data-play-label>Pause</span></button>
+          <label class="toggle"><input type="checkbox" data-cloud><span></span>Cloudy day</label>
+          <label class="toggle"><input type="checkbox" data-outage><span></span>Grid outage 5–10 PM</label>
+        </div>
+      </div>
+
+      <figure class="map-card">
+        <figcaption class="map-head">
+          <span class="clock"><strong data-clock>12:00 PM</strong><em data-phase>Midday</em></span>
+          <span class="tag">Illustrative model · 5 kW solar · 13.5 kWh battery</span>
+        </figcaption>
+        <svg class="map" viewBox="0 0 600 470" role="img" aria-label="Energy flow diagram: sun, battery, grid and home" data-map>
+          <defs>
+            <radialGradient id="sunGlow"><stop offset="0" stop-color="#F3C46A" stop-opacity=".55"/><stop offset="1" stop-color="#F3C46A" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g class="links">
+            <path id="l-sun" d="M300 104 C300 160 300 180 300 210" class="link"/>
+            <path id="l-batt" d="M118 372 C170 372 220 330 250 300" class="link"/>
+            <path id="l-grid" d="M482 372 C430 372 380 330 350 300" class="link"/>
+            <path class="flow f-sun" data-flow="sun" d="M300 104 C300 160 300 180 300 210"/>
+            <path class="flow f-batt" data-flow="batt" d="M118 372 C170 372 220 330 250 300"/>
+            <path class="flow f-grid" data-flow="grid" d="M482 372 C430 372 380 330 350 300"/>
+          </g>
+          <g class="node n-sun" transform="translate(300 62)">
+            <circle r="70" fill="url(#sunGlow)" data-sun-glow/>
+            <circle r="40" class="disc"/>
+            <g class="sun-rays" stroke-width="2.5" stroke-linecap="round"><path d="M0 -15v-5M0 15v5M-15 0h-5M15 0h5M-10.6 -10.6l-3.5 -3.5M10.6 10.6l3.5 3.5M-10.6 10.6l-3.5 3.5M10.6 -10.6l3.5 -3.5"/><circle r="8" fill="none"/></g>
+            <text x="56" y="-6" class="n-k">Solar</text><text x="56" y="16" class="n-v" data-v="sun">0.0 kW</text>
+          </g>
+          <g class="node n-home" transform="translate(300 262)">
+            <rect x="-62" y="-52" width="124" height="104" rx="26" class="disc"/>
+            <path d="M-20 10v-14l20-16 20 16v14z" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+            <text y="32" text-anchor="middle" class="n-v" data-v="home">0.0 kW</text>
+            <text y="-62" text-anchor="middle" class="n-k">Home</text>
+          </g>
+          <g class="node n-batt" transform="translate(82 372)">
+            <circle r="40" class="disc"/>
+            <circle r="31" class="soc-trk"/>
+            <circle r="31" class="soc" pathLength="100" data-soc-ring transform="rotate(-90)"/>
+            <text y="5" text-anchor="middle" class="n-soc" data-soc>40%</text>
+            <text y="62" text-anchor="middle" class="n-k">Battery</text>
+            <text y="82" text-anchor="middle" class="n-v" data-v="batt">idle</text>
+          </g>
+          <g class="node n-grid" transform="translate(518 372)" data-grid-node>
+            <circle r="40" class="disc"/>
+            <path d="M-9 -16l-7 32M9 -16l7 32M-12 -4h24M-14 6h28M-9 -16h18" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+            <text y="62" text-anchor="middle" class="n-k">Grid</text>
+            <text y="82" text-anchor="middle" class="n-v" data-v="grid">idle</text>
+          </g>
+        </svg>
+        <div class="readout" aria-live="off">
+          <div><span class="dot d-sun"></span>Solar<strong data-r="sun">0.0 kW</strong></div>
+          <div><span class="dot d-home"></span>Home use<strong data-r="home">0.0 kW</strong></div>
+          <div><span class="dot d-batt"></span>Battery<strong data-r="batt">0.0 kW</strong></div>
+          <div><span class="dot d-grid"></span>Grid<strong data-r="grid">0.0 kW</strong></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="day" id="day" data-sec>
+      <header class="sec-h">
+        <p class="eyebrow">01 · A day of energy</p>
+        <h2>Twenty-four hours, one chart.</h2>
+        <p>Drag across the chart to move through the day. The diagram above follows you. Solar peaks around noon; the home needs the most in the evening; the battery carries energy from one to the other.</p>
+      </header>
+      <div class="chart-card">
+        <div class="legend">
+          <span><i class="d-sun"></i>Solar output</span><span><i class="d-home"></i>Home demand</span><span><i class="d-batt"></i>Battery charge (%)</span><span class="hint" data-scrub-hint>Drag to scrub</span>
+        </div>
+        <svg class="chart" viewBox="0 0 960 360" preserveAspectRatio="none" data-chart role="img" aria-label="24-hour chart of solar output, home demand and battery charge">
+          <g class="grid-lines" data-gridlines></g>
+          <path class="a-sun" data-a-sun/>
+          <path class="l-sun" data-l-sun/>
+          <path class="l-home" data-l-home/>
+          <path class="l-soc" data-l-soc/>
+          <rect class="outage-band" data-band x="0" y="0" width="0" height="320"/>
+          <line class="cursor" data-cursor x1="0" x2="0" y1="0" y2="320"/>
+        </svg>
+        <div class="xaxis"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+        <input class="scrub" type="range" min="0" max="24" step="0.05" value="12" data-scrub aria-label="Time of day">
+        <div class="stats">
+          <div><span>Solar made</span><strong data-s="made">0 kWh</strong></div>
+          <div><span>Home used</span><strong data-s="used">0 kWh</strong></div>
+          <div><span>Covered by sun + battery</span><strong data-s="self">0%</strong></div>
+          <div><span>Sent back to grid</span><strong data-s="export">0 kWh</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="backup" id="backup" data-sec>
+      <header class="sec-h">
+        <p class="eyebrow">02 · When the grid goes down</p>
+        <h2>What would stay on?</h2>
+        <p>Choose what you’d want running during an outage. The model estimates how long a full 13.5 kWh battery would last. Real results depend on the home, the weather and the equipment.</p>
+      </header>
+      <div class="backup-grid">
+        <div class="loads" role="group" aria-label="Choose loads to keep running">
+          <label class="load"><input type="checkbox" data-load="lights" checked><span class="ld-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><span><b>Lights</b><small>0.3 kW</small></span></label>
+          <label class="load"><input type="checkbox" data-load="fridge" checked><span class="ld-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M6 10h12M9 6v2M9 13v3"/></svg></span><span><b>Refrigerator</b><small>0.15 kW average</small></span></label>
+          <label class="load"><input type="checkbox" data-load="heat"><span class="ld-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 14V4a2 2 0 1 0-4 0v10a4 4 0 1 0 4 0z" transform="translate(2 0)"/><path d="M18 6h2M18 10h2"/></svg></span><span><b>Heating or cooling</b><small>2.0 kW</small></span></label>
+          <label class="load"><input type="checkbox" data-load="ev"><span class="ld-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Car charger</b><small>7.2 kW</small></span></label>
+          <label class="sun-toggle toggle"><input type="checkbox" data-backup-sun checked><span></span>Sunny days recharge the battery</label>
+        </div>
+        <div class="gauge-card">
+          <svg viewBox="0 0 220 220" class="gauge" aria-hidden="true">
+            <circle cx="110" cy="110" r="92" class="g-trk"/>
+            <circle cx="110" cy="110" r="92" class="g-val" pathLength="100" data-gauge transform="rotate(-90 110 110)"/>
+          </svg>
+          <div class="gauge-txt"><strong data-hours>—</strong><span data-hours-sub>of backup</span></div>
+          <p class="gauge-note" data-backup-note></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="system" id="system" data-sec>
+      <header class="sec-h">
+        <p class="eyebrow">03 · The system</p>
+        <h2>Four parts of one idea.</h2>
+        <p>Joule’s long-term vision connects every part of a home’s energy. We’re starting with the first one.</p>
+      </header>
+      <div class="explorer">
+        <div class="tabs" role="tablist" aria-label="System parts">
+          <button role="tab" aria-selected="true" aria-controls="p-gen" id="t-gen" data-tab="gen"><span>01</span>Generate</button>
+          <button role="tab" aria-selected="false" aria-controls="p-sto" id="t-sto" data-tab="sto" tabindex="-1"><span>02</span>Store</button>
+          <button role="tab" aria-selected="false" aria-controls="p-dis" id="t-dis" data-tab="dis" tabindex="-1"><span>03</span>Distribute</button>
+          <button role="tab" aria-selected="false" aria-controls="p-con" id="t-con" data-tab="con" tabindex="-1"><span>04</span>Consume</button>
+        </div>
+        <div class="panels">
+          <article class="panel" role="tabpanel" id="p-gen" aria-labelledby="t-gen">
+            <img src="../../shared/art/generate.svg" alt="Illustration of a small rooftop solar array" width="400" height="320">
+            <div><span class="pill now">Researching now</span><h3>Small-scale residential solar</h3><p>Our first research area: compact solar systems for homes, balconies and small roofs, with a focus on making them easier to choose, install and understand.</p></div>
+          </article>
+          <article class="panel" role="tabpanel" id="p-sto" aria-labelledby="t-sto" hidden>
+            <img src="../../shared/art/store.svg" alt="Illustration of a home battery" width="400" height="320">
+            <div><span class="pill next">Next</span><h3>Batteries and energy management</h3><p>Storing daytime solar for the evening, and deciding automatically when to charge, use or share energy.</p></div>
+          </article>
+          <article class="panel" role="tabpanel" id="p-dis" aria-labelledby="t-dis" hidden>
+            <img src="../../shared/art/distribute.svg" alt="Illustration of energy moving between homes" width="400" height="320">
+            <div><span class="pill later">Long-term</span><h3>Distribution</h3><p>Moving energy where it’s needed, within a home and, eventually, between homes.</p></div>
+          </article>
+          <article class="panel" role="tabpanel" id="p-con" aria-labelledby="t-con" hidden>
+            <img src="../../shared/art/consume.svg" alt="Illustration of lighting and appliances" width="400" height="320">
+            <div><span class="pill later">Long-term</span><h3>Appliances and lighting</h3><p>Efficient lighting and appliances designed to work with home solar and storage from the start.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap" id="roadmap" data-sec>
+      <header class="sec-h">
+        <p class="eyebrow">04 · Roadmap</p>
+        <h2>Where Joule is today.</h2>
+      </header>
+      <ol class="steps">
+        <li class="on"><span class="st">Now</span><h3>Research</h3><p>Studying small-scale residential solar: costs, installation, and what stops people from adopting it.</p></li>
+        <li><span class="st">Next</span><h3>Storage and management</h3><p>Exploring batteries and software that decide where energy should go.</p></li>
+        <li><span class="st">Later</span><h3>A complete home system</h3><p>Generation, storage, distribution, appliances and lighting designed together.</p></li>
+      </ol>
+      <p class="note">Joule is pre-launch. There are no products, customers or partners to announce.</p>
+    </section>
+
+    <section class="contact" id="contact" data-sec>
+      <div>
+        <p class="eyebrow">05 · Contact</p>
+        <h2>Interested in the research?</h2>
+        <p>Joule was founded by Alexander LaBarre, a physics student at Georgia Tech. Questions and ideas are welcome.</p>
+      </div>
+      <div class="mail-card">
+        <a href="mailto:connect.joule@gmail.com">connect.joule@gmail.com</a>
+        <button type="button" data-copy>Copy</button>
+      </div>
+    </section>
+    <footer class="foot"><span class="j-word"></span><span>© 2026 Joule. Illustrative model only; not a product or a quote.</span></footer>
+  </main>
+</body>
+</html>

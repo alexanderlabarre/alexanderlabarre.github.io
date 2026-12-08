@@ -1,0 +1,21 @@
+/* Joule brand primitives shared by every prototype.
+   The wordmark is the original concept #6 artwork (extracted pixel-exact from
+   "JOULE Futuristic Wordmark.png"), used as a mask so it can take any colour. */
+:root {
+  --j-black: #0D1315;
+  --j-deep: #123B48;
+  --j-aqua: #307C82;
+  --j-light: #62AEB3;
+  --j-porcelain: #EDF4F4;
+  --j-email: "connect.joule@gmail.com";
+}
+.j-word {
+  display: inline-block;
+  aspect-ratio: 1702 / 303;
+  height: 1em;
+  background: currentColor;
+  -webkit-mask: url("wordmark-mask.webp") center / contain no-repeat;
+  mask: url("wordmark-mask.webp") center / contain no-repeat;
+}
+.j-jewel { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

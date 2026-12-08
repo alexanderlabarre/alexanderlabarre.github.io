@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-tone="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joule · Digital Experience</title>
+  <link rel="icon" href="../../shared/brand/joule-jewel-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../../shared/brand/brand.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div class="loader" data-loader aria-hidden="true"><span data-loader-n>00</span></div>
+  <canvas class="field" data-field aria-hidden="true"></canvas>
+  <div class="cursor" data-cursor aria-hidden="true"><span class="c-dot"></span><span class="c-ring"><em data-cursor-label></em></span></div>
+
+  <header class="nav">
+    <a href="#top" class="brand" aria-label="Joule" data-hover="Top"><span class="j-word"></span></a>
+    <div class="nav-r">
+      <button type="button" class="sound" data-sound aria-pressed="false" data-hover="Sound"><span class="bars"><i></i><i></i><i></i><i></i></span><span data-sound-label>Sound off</span></button>
+      <button type="button" class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="menu" data-hover="Open">Menu</button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" data-menu inert>
+    <nav aria-label="Primary">
+      <a href="#top" style="--i:0"><small>00</small>Jewel</a>
+      <a href="#generate" style="--i:1"><small>01</small>Generate</a>
+      <a href="#store" style="--i:2"><small>02</small>Store</a>
+      <a href="#use" style="--i:3"><small>03</small>Use</a>
+      <a href="#charge" style="--i:4"><small>04</small>Charge</a>
+      <a href="#contact" style="--i:5"><small>05</small>Contact</a>
+    </nav>
+    <p class="menu-foot">Joule is in its research stage. No products are for sale yet.</p>
+  </div>
+
+  <main>
+    <section class="hero" id="top" data-shape="0" data-tone="light">
+      <p class="hero-k" data-reveal>Energy technology · Research stage</p>
+      <h1 class="hero-h"><span class="ln"><span>Energy,</span></span><span class="ln"><span>in motion.</span></span></h1>
+      <p class="hero-p" data-reveal style="--d:.5s">Joule wants to change how people generate, store, share and use energy. Move your cursor through the jewel.</p>
+      <p class="scroll-cue" data-reveal style="--d:.8s"><span></span>Scroll</p>
+      <img class="static-jewel" src="../../shared/brand/joule-jewel.webp" alt="" width="1219" height="1025">
+    </section>
+
+    <section class="chapter" id="generate" data-shape="1" data-tone="light">
+      <div class="ch-in">
+        <p class="ch-n" data-reveal>01 / Generate</p>
+        <h2 data-split>Sunlight, made at home.</h2>
+        <p class="ch-p" data-reveal style="--d:.2s">Our first research focus is accessible, small-scale residential solar: systems small enough for a balcony or a modest roof, and simple enough to understand.</p>
+        <span class="chip" data-reveal style="--d:.3s">Researching now</span>
+      </div>
+    </section>
+
+    <section class="chapter" id="store" data-shape="2" data-tone="dark">
+      <div class="ch-in">
+        <p class="ch-n" data-reveal>02 / Store</p>
+        <h2 data-split>Keep the afternoon for the evening.</h2>
+        <p class="ch-p" data-reveal style="--d:.2s">Next, we want to explore batteries and energy management, so the energy a home makes at noon can still be used after dark.</p>
+        <span class="chip" data-reveal style="--d:.3s">Exploring</span>
+      </div>
+    </section>
+
+    <section class="chapter" id="use" data-shape="3" data-tone="dark">
+      <div class="ch-in">
+        <p class="ch-n" data-reveal>03 / Use</p>
+        <h2 data-split>A whole home, rethought.</h2>
+        <p class="ch-p" data-reveal style="--d:.2s">In the long term: lighting, appliances, distribution and energy-generating products that work together as one system.</p>
+        <span class="chip" data-reveal style="--d:.3s">Long-term ambition</span>
+      </div>
+    </section>
+
+    <section class="charge" id="charge" data-shape="4" data-tone="light">
+      <div class="charge-in">
+        <p class="ch-n" data-reveal>04 / Feel a joule</p>
+        <h2 data-split>Hold to charge.</h2>
+        <p class="ch-p" data-reveal style="--d:.2s">Press and hold the button and the field stores energy. Let go and it releases. One joule is about the energy needed to lift an apple one metre.</p>
+        <button type="button" class="hold" data-hold data-hover="Hold">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="trk"/><circle cx="60" cy="60" r="54" class="prog" data-hold-ring pathLength="100"/></svg>
+          <span><strong data-hold-j>0.0</strong> J</span>
+        </button>
+        <p class="hold-msg" data-hold-msg aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="research" data-shape="4" data-tone="light">
+      <h2 data-split>Questions we’re working on.</h2>
+      <div class="qs">
+        <article class="q" data-tilt data-reveal><span>Q1</span><h3>How small can a useful solar system be?</h3><p>Compact systems for apartments, balconies and small roofs.</p></article>
+        <article class="q" data-tilt data-reveal style="--d:.08s"><span>Q2</span><h3>What makes going solar hard?</h3><p>The cost, paperwork and installation steps that stop people starting.</p></article>
+        <article class="q" data-tilt data-reveal style="--d:.16s"><span>Q3</span><h3>How should a home see its energy?</h3><p>Clear ways to understand what a system makes and where it goes.</p></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" data-shape="0" data-tone="light">
+      <p class="ch-n">05 / Contact</p>
+      <a class="big-mail" href="mailto:connect.joule@gmail.com" data-letters data-hover="Write">connect.joule@gmail.com</a>
+      <p class="foot">Founded by Alexander LaBarre, physics student at Georgia Tech. © 2026 Joule.</p>
+    </section>
+  </main>
+</body>
+</html>

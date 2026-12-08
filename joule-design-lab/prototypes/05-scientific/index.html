@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joule · Scientific Precision</title>
+  <link rel="icon" href="../../shared/brand/joule-jewel-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="../../shared/brand/brand.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a href="#top" class="logo" aria-label="Joule"><img src="../../shared/brand/joule-jewel-64.png" alt="" width="20" height="20"><span class="j-word"></span></a>
+    <span class="bar-meta mono">Research notes · <span data-now>—</span></span>
+    <button type="button" class="toc-btn mono" data-toc-btn aria-expanded="false" aria-controls="toc"><span data-toc-current>§0 Overview</span> ▾</button>
+    <a class="bar-mail mono" href="#contact">Contact →</a>
+  </header>
+
+  <nav class="toc" id="toc" aria-label="Contents" data-toc>
+    <p class="mono toc-h">Contents</p>
+    <a href="#top"><span>§0</span>Overview<i><b></b></i></a>
+    <a href="#sun"><span>§1</span>Where the sun is<i><b></b></i></a>
+    <a href="#cell"><span>§2</span>Inside a solar module<i><b></b></i></a>
+    <a href="#tilt"><span>§3</span>Angle and direction<i><b></b></i></a>
+    <a href="#units"><span>§4</span>Units of energy<i><b></b></i></a>
+    <a href="#contact"><span>§5</span>Approach and contact<i><b></b></i></a>
+  </nav>
+
+  <main>
+    <section class="hero" id="top" data-sec>
+      <p class="mono kicker">Joule · Energy technology · Research stage</p>
+      <h1>Energy is physics.<br><span>We’re starting by measuring it.</span></h1>
+      <div class="hero-cols">
+        <p>Joule is an early-stage initiative with a long-term aim: to change how people generate, store, distribute and consume energy. Our first research focus is small-scale residential solar. This page shows the physics we work from, as instruments you can use.</p>
+        <dl class="specs mono">
+          <div><dt>Stage</dt><dd>Research</dd></div>
+          <div><dt>Focus</dt><dd>Residential PV, &lt; 10 kW</dd></div>
+          <div><dt>Then</dt><dd>Storage · Management</dd></div>
+          <div><dt>Later</dt><dd>Appliances · Lighting</dd></div>
+        </dl>
+      </div>
+      <div class="const mono" aria-hidden="true">
+        <span>1 J = 1 kg·m²·s⁻²</span><span>1 kWh = 3.6 × 10⁶ J</span><span>S₀ ≈ 1361 W·m⁻²</span><span>c = 299 792 458 m·s⁻¹</span>
+      </div>
+    </section>
+
+    <section class="sec" id="sun" data-sec>
+      <header class="sec-h"><p class="mono">§1</p><h2>Where the sun is</h2><p>Solar output starts with geometry. The sun’s height and direction change every minute and every day. This is the sun’s path over Atlanta, Georgia, computed from standard solar-position equations.</p></header>
+      <figure class="fig">
+        <div class="fig-body sunfig">
+          <svg viewBox="0 0 640 340" class="sky" data-sky role="img" aria-label="Sun path across the sky">
+            <g class="sky-grid" data-sky-grid></g>
+            <path class="path-sum" data-path-sum/><path class="path-win" data-path-win/>
+            <path class="path-day" data-path-day/>
+            <line class="horizon" x1="20" x2="620" y1="300" y2="300"/>
+            <g data-sun-dot><line class="sun-drop" x1="0" x2="0" y1="0" y2="0" data-sun-drop/><circle r="9" class="sun"/><circle r="17" class="sun-halo"/></g>
+            <text x="20" y="324" class="ax">E 90°</text><text x="320" y="324" class="ax" text-anchor="middle">S 180°</text><text x="620" y="324" class="ax" text-anchor="end">W 270°</text>
+          </svg>
+          <div class="readings mono">
+            <div><span>Altitude</span><strong data-o="alt">—</strong></div>
+            <div><span>Azimuth</span><strong data-o="az">—</strong></div>
+            <div><span>Air mass</span><strong data-o="am">—</strong></div>
+            <div><span>Clear-sky irradiance</span><strong data-o="ghi">—</strong></div>
+            <div><span>Day length</span><strong data-o="len">—</strong></div>
+          </div>
+        </div>
+        <div class="controls mono">
+          <label>Date <output data-o="date">—</output><input type="range" min="1" max="365" step="1" data-in="doy"></label>
+          <label>Solar time <output data-o="time">—</output><input type="range" min="4" max="20" step="0.05" data-in="hour"></label>
+          <div class="btns"><button type="button" data-now-btn>Now</button><button type="button" data-sweep aria-pressed="false">Run day</button></div>
+        </div>
+        <figcaption class="mono"><b>Fig. 1</b> Sun path at 33.75° N, 84.39° W. Dashed: June and December solstices. Irradiance uses a simple clear-sky model; clouds and haze lower it.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" id="cell" data-sec>
+      <header class="sec-h"><p class="mono">§2</p><h2>Inside a solar module</h2><p>A solar module behaves like a current source that weakens as voltage rises. Its best working point, where current × voltage is largest, moves with light and temperature. Heat lowers voltage; light raises current.</p></header>
+      <figure class="fig">
+        <div class="fig-body ivfig">
+          <svg viewBox="0 0 640 380" class="iv" data-iv role="img" aria-label="Current-voltage and power-voltage curves">
+            <g data-iv-grid class="sky-grid"></g>
+            <path class="pv-area" data-pv-area/>
+            <path class="iv-line" data-iv-line/>
+            <path class="pv-line" data-pv-line/>
+            <g data-mpp><line class="mpp-v" data-mpp-v/><line class="mpp-h" data-mpp-h/><circle r="6" class="mpp"/></g>
+            <text class="ax" x="590" y="372" text-anchor="end">Voltage (V)</text>
+            <text class="ax" x="58" y="14">Current (A)</text>
+            <text class="ax pw" x="632" y="14" text-anchor="end">Power (W)</text>
+          </svg>
+          <div class="readings mono">
+            <div><span>Max power</span><strong data-o="pmp">—</strong></div>
+            <div><span>at V<sub>mp</sub></span><strong data-o="vmp">—</strong></div>
+            <div><span>at I<sub>mp</sub></span><strong data-o="imp">—</strong></div>
+            <div><span>Open-circuit V</span><strong data-o="voc">—</strong></div>
+            <div><span>Fill factor</span><strong data-o="ff">—</strong></div>
+          </div>
+        </div>
+        <div class="controls mono">
+          <label>Irradiance <output data-o="g">—</output><input type="range" min="100" max="1100" step="10" value="1000" data-in="g"></label>
+          <label>Cell temperature <output data-o="tc">—</output><input type="range" min="-10" max="75" step="1" value="25" data-in="tc"></label>
+          <div class="btns"><button type="button" data-preset="stc">Lab test</button><button type="button" data-preset="summer">Hot roof</button><button type="button" data-preset="winter">Cold, bright</button></div>
+        </div>
+        <figcaption class="mono"><b>Fig. 2</b> Single-diode approximation for a generic 72-cell, ~400 W module (not a Joule product). Coefficients: α<sub>Isc</sub> +0.05 %/°C, β<sub>Voc</sub> −0.29 %/°C.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" id="tilt" data-sec>
+      <header class="sec-h"><p class="mono">§3</p><h2>Angle and direction</h2><p>Which way a panel faces matters less than people expect. Click the map to try any tilt and direction. Brighter cells collect more sunlight over a year.</p></header>
+      <figure class="fig">
+        <div class="fig-body tiltfig">
+          <div class="heat-wrap">
+            <canvas class="heat" data-heat width="380" height="260" aria-label="Annual yield map: tilt against direction" role="img"></canvas>
+            <div class="heat-x mono"><span>E</span><span>SE</span><span>S</span><span>SW</span><span>W</span></div>
+            <div class="heat-y mono"><span>90°</span><span>45°</span><span>0°</span></div>
+            <div class="cross" data-cross></div>
+          </div>
+          <div class="tilt-side">
+            <svg viewBox="0 0 240 150" class="tilt-diag" aria-hidden="true">
+              <line x1="10" y1="130" x2="230" y2="130" class="horizon"/>
+              <g transform="translate(120 130)"><g data-panel><rect x="-70" y="-6" width="140" height="6" class="panel"/></g></g>
+              <path data-tilt-arc class="arc"/>
+              <text x="200" y="120" class="ax" data-tilt-t>30°</text>
+            </svg>
+            <div class="readings mono">
+              <div><span>Tilt</span><strong data-o="tilt">—</strong></div>
+              <div><span>Facing</span><strong data-o="face">—</strong></div>
+              <div><span>Relative to best</span><strong data-o="rel">—</strong></div>
+              <div><span>Idealised yield</span><strong data-o="yield">—</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="controls mono">
+          <label>Tilt <output data-o="tilt2">—</output><input type="range" min="0" max="90" step="1" value="30" data-in="tilt"></label>
+          <label>Direction <output data-o="az2">—</output><input type="range" min="90" max="270" step="1" value="180" data-in="paz"></label>
+        </div>
+        <figcaption class="mono"><b>Fig. 3</b> Annual sunlight on a tilted surface at 33.75° N, summed hourly over a year from the clear-sky model, then scaled by 0.56 for typical weather and system losses. Illustrative, not a site assessment.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" id="units" data-sec>
+      <header class="sec-h"><p class="mono">§4</p><h2>Units of energy</h2><p>The joule is the unit our name comes from. Bills use kilowatt-hours. Type an amount to see it both ways, and what it could do.</p></header>
+      <figure class="fig">
+        <div class="fig-body units">
+          <div class="u-in mono">
+            <label for="kwh">Energy</label>
+            <div class="u-field"><input id="kwh" type="number" min="0" max="100000" step="0.1" value="1" data-kwh inputmode="decimal"><span>kWh</span></div>
+            <p class="u-j" data-joules>= 3.60 × 10⁶ J</p>
+            <input type="range" min="-3" max="3" step="0.01" value="0" data-kwh-log aria-label="Energy on a logarithmic scale">
+            <div class="u-scale"><span>1 Wh</span><span>1 kWh</span><span>1 MWh</span></div>
+          </div>
+          <ul class="u-out mono" data-equiv></ul>
+        </div>
+        <figcaption class="mono"><b>Fig. 4</b> Rough equivalents: 10 W LED bulb; 15 Wh phone charge; 0.11 kWh to boil 1 L of water from 15 °C; 0.17 kWh per km for a typical electric car. 1 J lifts a 102 g apple by 1 m.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec contact" id="contact" data-sec>
+      <header class="sec-h"><p class="mono">§5</p><h2>Approach and contact</h2></header>
+      <div class="approach">
+        <ol class="mono">
+          <li><span>01</span>Start from measurement, not marketing.</li>
+          <li><span>02</span>Publish assumptions next to every number.</li>
+          <li><span>03</span>Begin small: one home, one roof, one system.</li>
+        </ol>
+        <div class="card">
+          <p>Joule was founded by Alexander LaBarre, a physics student at Georgia Tech. There are no products for sale yet. If you’d like to talk about the research, write to:</p>
+          <a class="mono mail" href="mailto:connect.joule@gmail.com">connect.joule@gmail.com</a>
+          <button type="button" class="mono" data-copy>Copy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot mono"><span class="j-word"></span><span>© 2026 Joule · All figures are models with stated assumptions.</span></footer>
+</body>
+</html>

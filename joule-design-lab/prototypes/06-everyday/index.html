@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joule · Everyday Energy</title>
+  <link rel="icon" href="../../shared/brand/joule-jewel-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Figtree:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../../shared/brand/brand.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="#home" class="logo" aria-label="Joule"><img src="../../shared/brand/joule-jewel-64.png" alt="" width="28" height="28"><span class="j-word"></span></a>
+    <a href="#hello" class="top-cta">Say hello</a>
+  </header>
+
+  <nav class="dock" aria-label="Sections" data-dock>
+    <span class="dock-ind" data-dock-ind aria-hidden="true"></span>
+    <a href="#home" data-dock-link="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/></svg><span>Home</span></a>
+    <a href="#day" data-dock-link="day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg><span>Your day</span></a>
+    <a href="#why" data-dock-link="why"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg><span>Why</span></a>
+    <a href="#estimate" data-dock-link="estimate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/></svg><span>Estimate</span></a>
+    <a href="#faq" data-dock-link="faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg><span>Questions</span></a>
+  </nav>
+
+  <main>
+    <section class="hero" id="home" data-sec>
+      <div class="hero-copy">
+        <p class="hello">Hello, neighbour.</p>
+        <h1>Energy that fits the way you live.</h1>
+        <p class="lede">Joule is a new, early-stage project. We’re researching how ordinary homes could make, keep and use their own clean energy, starting with small solar systems that are simple to understand.</p>
+        <div class="hero-act"><a class="btn" href="#day">See a day at home</a><a class="link" href="#faq">What is Joule?</a></div>
+      </div>
+      <div class="hero-art"><div class="house-frame" data-house="7.2" data-house-label="A home in the morning"></div></div>
+    </section>
+
+    <section class="day" id="day" data-sec>
+      <div class="day-sticky"><div class="house-frame big" data-house="7" data-house-live data-house-label="The same home through the day"></div><p class="clock-chip" data-day-clock>7:00 AM</p></div>
+      <div class="day-steps">
+        <header><p class="tag">A day at home</p><h2>What could your home’s energy do while you get on with your day?</h2><p class="muted">An illustration of the idea we’re researching: a small solar system and a home battery working quietly in the background.</p></header>
+        <article class="step" data-hour="7"><span class="time">7:00 AM</span><h3>Breakfast</h3><p>The kettle and the toaster go on. The sun is just coming up, so the home uses energy saved from yesterday afternoon.</p></article>
+        <article class="step" data-hour="12.5"><span class="time">12:30 PM</span><h3>Everyone’s out</h3><p>The house is quiet and the roof is busy. The panels make more than the home needs, and the extra fills the battery.</p></article>
+        <article class="step" data-hour="18.5"><span class="time">6:30 PM</span><h3>Back home</h3><p>Lights on, dinner cooking, homework at the table. The sun is going down, so the battery takes over.</p></article>
+        <article class="step" data-hour="23"><span class="time">11:00 PM</span><h3>Lights out</h3><p>The fridge hums along on what’s left. Tomorrow morning, it starts again.</p></article>
+      </div>
+    </section>
+
+    <section class="why" id="why" data-sec>
+      <header class="sec-h"><p class="tag">Why it matters</p><h2>Small changes you’d actually notice.</h2><p class="muted">These are the everyday benefits we’re designing toward. Joule hasn’t built a product yet; this is what we want one to do.</p></header>
+      <div class="cards">
+        <article class="card c1"><span class="ico">☼</span><h3>Use the sun on your roof</h3><p>Turn sunlight that already lands on your home into power for your home.</p></article>
+        <article class="card c2"><span class="ico">◐</span><h3>Keep daylight for later</h3><p>Store what you make at noon for the hours you’re actually home.</p></article>
+        <article class="card c3"><span class="ico">◎</span><h3>Understand it at a glance</h3><p>Plain answers to “Where did my energy go today?” Not charts you need a degree to read.</p></article>
+        <article class="card c4"><span class="ico">⌂</span><h3>Made for real homes</h3><p>Apartments, townhouses and small roofs, not only big houses with big budgets.</p></article>
+      </div>
+    </section>
+
+    <section class="estimate" id="estimate" data-sec>
+      <div class="est-card">
+        <div class="est-form">
+          <p class="tag">Rough estimate</p>
+          <h2>How much could the sun cover?</h2>
+          <fieldset class="seg"><legend>Your home</legend>
+            <label><input type="radio" name="home" value="balcony"><span>Apartment<small>balcony</small></span></label>
+            <label><input type="radio" name="home" value="town" checked><span>Townhouse<small>small roof</small></span></label>
+            <label><input type="radio" name="home" value="house"><span>House<small>full roof</small></span></label>
+          </fieldset>
+          <label class="bill">Monthly electricity bill <output data-bill-out>$120</output><input type="range" min="30" max="400" step="5" value="120" data-bill></label>
+          <fieldset class="seg"><legend>How sunny is it where you live?</legend>
+            <label><input type="radio" name="sun" value="1100"><span>Often cloudy</span></label>
+            <label><input type="radio" name="sun" value="1350" checked><span>About average</span></label>
+            <label><input type="radio" name="sun" value="1600"><span>Very sunny</span></label>
+          </fieldset>
+        </div>
+        <div class="est-out" aria-live="polite">
+          <div class="pie" data-pie><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="pie-bg"/><circle cx="60" cy="60" r="50" class="pie-val" pathLength="100" data-pie-val transform="rotate(-90 60 60)"/></svg><div><strong data-cover>—</strong><span>of your yearly use</span></div></div>
+          <dl>
+            <div><dt>Solar that could fit</dt><dd data-size>—</dd></div>
+            <div><dt>Made in a year (roughly)</dt><dd data-made>—</dd></div>
+            <div><dt>Your yearly use (from your bill)</dt><dd data-use>—</dd></div>
+          </dl>
+          <p class="disclaimer">A rough illustration only, assuming about $0.15 per kWh. It isn’t a quote or advice, and Joule doesn’t sell solar systems.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" data-sec>
+      <header class="sec-h"><p class="tag">Questions</p><h2>Straight answers.</h2></header>
+      <div class="qa">
+        <details open><summary>Is Joule selling solar panels?</summary><p>No. Joule is in its research stage. There’s nothing for sale yet, and we’d rather be clear about that than promise things we haven’t built.</p></details>
+        <details><summary>What is Joule working on right now?</summary><p>Accessible, small-scale solar for homes: what it costs, how it’s installed, and what stops people from getting started. Batteries and energy management come next.</p></details>
+        <details><summary>What’s the bigger idea?</summary><p>Over the long term, Joule wants to rethink how homes generate, store, distribute and use energy, including solar products, batteries, energy management, appliances and lighting that work together.</p></details>
+        <details><summary>I rent. Could this ever work for me?</summary><p>That’s one of the questions we care about most. Systems small enough for a balcony are part of what we’re researching.</p></details>
+        <details><summary>Who’s behind Joule?</summary><p>Joule was founded by Alexander LaBarre, a physics student at Georgia Tech.</p></details>
+      </div>
+    </section>
+
+    <section class="hello-sec" id="hello">
+      <div class="note-card">
+        <h2>Got a question, or an idea?</h2>
+        <p>Tell us about your home, your bills, or what you wish energy was like.</p>
+        <a class="btn" href="mailto:connect.joule@gmail.com">connect.joule@gmail.com</a>
+        <button type="button" class="link" data-copy>Copy address</button>
+      </div>
+    </section>
+    <footer class="foot"><span class="j-word"></span><span>© 2026 Joule · Early-stage research. No products for sale.</span></footer>
+  </main>
+</body>
+</html>

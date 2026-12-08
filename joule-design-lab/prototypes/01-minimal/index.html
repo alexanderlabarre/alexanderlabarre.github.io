@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joule · Pure Minimalism</title>
+  <link rel="icon" href="../../shared/brand/joule-jewel-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+  <link rel="stylesheet" href="../../shared/brand/brand.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="nav" data-nav>
+    <div class="nav-in">
+      <a class="logo" href="#top" aria-label="Joule">
+        <img src="../../shared/brand/joule-jewel-64.png" alt="" width="22" height="22"><span class="j-word"></span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="#research">Research</a>
+        <a href="#vision">Vision</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Contact</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="sheet" id="sheet" data-sheet inert>
+    <a href="#research">Research</a><a href="#vision">Vision</a><a href="#roadmap">Roadmap</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow" data-reveal>Joule</p>
+      <h1 data-reveal style="--d:.08s">Energy, made at home.</h1>
+      <p class="sub" data-reveal style="--d:.16s">An early-stage energy technology company. Our research starts with small-scale solar that any household can understand and own.</p>
+      <p class="ctas" data-reveal style="--d:.24s"><a href="#research">Learn more <span>›</span></a><a href="#contact">Get in touch <span>›</span></a></p>
+      <div class="hero-tile" data-hero-tile>
+        <img class="j-jewel" data-jewel src="../../shared/brand/joule-jewel.webp" alt="The Joule jewel" width="1219" height="1025" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="statement" data-lines>
+      <p><span>We make energy far away</span> <span>and send it to where we live.</span> <span>We think more of it</span> <span>should begin <em>at home.</em></span></p>
+    </section>
+
+    <section class="research" id="research">
+      <div class="story">
+        <div class="story-media"><div class="tile tile-art" data-reveal><img src="../../shared/art/generate.svg" alt="Concept illustration of a small solar panel" width="400" height="320"><span class="concept">Concept</span></div></div>
+        <div class="story-steps">
+          <div class="step" data-reveal><p class="kicker">Current research</p><h2>Starting small.</h2><p>Our first focus is residential solar small enough to be affordable and simple enough to set up.</p></div>
+          <div class="step" data-reveal><h3>Smaller systems</h3><p>Compact solar sized for apartments, balconies and small roofs, not only large houses.</p></div>
+          <div class="step" data-reveal><h3>Fewer obstacles</h3><p>Understanding the cost, paperwork and installation steps that stop people from starting.</p></div>
+          <div class="step" data-reveal><h3>Clearer information</h3><p>Ways for a home to see what it produces, what it uses and where the rest goes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vision" id="vision">
+      <header class="sec-head" data-reveal><h2>The whole system.<br><span>Eventually.</span></h2><p>Energy is generated, stored, distributed and consumed. Joule’s long-term ambition covers all four.</p></header>
+      <div class="bento">
+        <article class="b b-big" data-reveal><span class="tag tag-now">Researching now</span><h3>Generation</h3><p>Accessible, small-scale solar.</p><img src="../../shared/art/generate.svg" alt="" loading="lazy"></article>
+        <article class="b" data-reveal style="--d:.06s"><span class="tag">Exploring</span><h3>Storage</h3><p>Batteries for the evening.</p><img src="../../shared/art/store.svg" alt="" loading="lazy"></article>
+        <article class="b" data-reveal style="--d:.12s"><span class="tag">Long-term</span><h3>Distribution</h3><p>Homes that share.</p><img src="../../shared/art/distribute.svg" alt="" loading="lazy"></article>
+        <article class="b b-wide" data-reveal style="--d:.18s"><span class="tag">Long-term</span><h3>Consumption</h3><p>Lighting, appliances and energy management that waste less.</p><img src="../../shared/art/consume.svg" alt="" loading="lazy"></article>
+      </div>
+    </section>
+
+    <section class="roadmap" id="roadmap">
+      <h2 data-reveal>Where we are.</h2>
+      <ol>
+        <li data-reveal><span class="when now">Now</span><p>Research into small-scale residential solar.</p></li>
+        <li data-reveal style="--d:.08s"><span class="when">Next</span><p>Exploring storage and energy management.</p></li>
+        <li data-reveal style="--d:.16s"><span class="when">Later</span><p>Products across the whole home energy system.</p></li>
+      </ol>
+      <p class="fine" data-reveal>Joule is pre-launch. There are no products for sale.</p>
+    </section>
+
+    <section class="about" id="about">
+      <div class="tile about-tile" data-reveal>
+        <img class="mini-jewel" src="../../shared/brand/joule-jewel.webp" alt="" width="1219" height="1025" loading="lazy">
+        <h2>A physics question, turned into a company.</h2>
+        <p>Joule was founded by Alexander LaBarre, a physics student at Georgia Tech, around a simple question: what would it take for anyone to generate, store and use their own clean energy?</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 data-reveal>Let’s talk.</h2>
+      <a class="email" href="mailto:connect.joule@gmail.com" data-reveal>connect.joule@gmail.com</a>
+      <p data-reveal><button type="button" class="pill" data-copy>Copy address</button></p>
+    </section>
+  </main>
+
+  <footer class="foot"><span class="j-word" aria-label="Joule"></span><span>© 2026 Joule · In development</span></footer>
+</body>
+</html>

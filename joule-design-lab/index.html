@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joule Design Lab</title>
+  <link rel="icon" href="shared/brand/joule-jewel-64.png">
+  <link rel="stylesheet" href="shared/brand/brand.css">
+  <link rel="stylesheet" href="lab/lab.css">
+  <script type="module" src="lab/lab.js"></script>
+</head>
+<body data-view="gallery">
+  <header class="lab-bar">
+    <div class="lab-brand">
+      <img src="shared/brand/joule-jewel-64.png" alt="" width="24" height="24">
+      <span class="j-word" aria-label="Joule"></span>
+      <span class="lab-tag">Design Lab</span>
+    </div>
+
+    <nav class="lab-views" aria-label="Lab views">
+      <button type="button" data-view-btn="gallery">Gallery</button>
+      <button type="button" data-view-btn="preview">Preview</button>
+      <button type="button" data-view-btn="compare">Compare</button>
+    </nav>
+
+    <div class="lab-tools">
+      <div class="seg" role="radiogroup" aria-label="Device" data-devices>
+        <button type="button" role="radio" data-device="desktop" title="Desktop (1)">Desktop</button>
+        <button type="button" role="radio" data-device="tablet" title="Tablet (2)">Tablet</button>
+        <button type="button" role="radio" data-device="mobile" title="Mobile (3)">Mobile</button>
+      </div>
+      <button type="button" class="tool" data-prev title="Previous prototype (←)" aria-label="Previous prototype">←</button>
+      <button type="button" class="tool" data-next title="Next prototype (→)" aria-label="Next prototype">→</button>
+      <button type="button" class="tool" data-reload title="Reload prototype (R)" aria-label="Reload prototype">↻</button>
+      <button type="button" class="tool tool-wide" data-fullscreen title="Full-screen preview (F)">Full screen</button>
+      <a class="tool tool-wide" data-newtab target="_blank" rel="noopener" title="Open on its own">Open ↗</a>
+      <button type="button" class="tool" data-drawer-toggle title="Evaluation panel (E)" aria-label="Toggle evaluation panel">✎</button>
+    </div>
+  </header>
+
+  <!-- Gallery -->
+  <main class="gallery" data-gallery>
+    <div class="gallery-head">
+      <h1>Eight directions for Joule</h1>
+      <p>Open each one and react to it. Star the ones you like, rate parts of them and leave notes. Everything is saved in this browser.</p>
+      <div class="gallery-actions">
+        <button type="button" class="btn" data-export>Export notes (JSON)</button>
+        <label class="btn btn-ghost">Import<input type="file" accept="application/json" data-import hidden></label>
+      </div>
+    </div>
+    <ol class="cards" data-cards></ol>
+  </main>
+
+  <!-- Preview -->
+  <section class="preview" data-preview>
+    <aside class="rail" data-rail aria-label="Prototypes"></aside>
+    <div class="stage" data-stage>
+      <div class="frame-wrap" data-frame-wrap>
+        <iframe data-frame title="Prototype preview" loading="eager"></iframe>
+      </div>
+      <p class="stage-label" data-stage-label></p>
+    </div>
+    <aside class="drawer" data-drawer aria-label="Evaluation">
+      <div class="drawer-head">
+        <div>
+          <p class="drawer-kicker" data-ev-kicker></p>
+          <h2 data-ev-title></h2>
+        </div>
+        <button type="button" class="fav" data-fav aria-pressed="false" title="Favorite (S)">☆</button>
+      </div>
+      <div class="ratings" data-ratings></div>
+      <form class="note-form" data-note-form>
+        <div class="note-kind" role="radiogroup" aria-label="Note type">
+          <button type="button" role="radio" data-kind="like" aria-checked="true">Like</button>
+          <button type="button" role="radio" data-kind="dislike" aria-checked="false">Dislike</button>
+          <button type="button" role="radio" data-kind="idea" aria-checked="false">Idea</button>
+        </div>
+        <select data-note-aspect aria-label="Which part"></select>
+        <textarea data-note-text rows="3" placeholder="What specifically? e.g. ‘the way the hero text sits low and left’"></textarea>
+        <button type="submit" class="btn">Add note</button>
+      </form>
+      <ol class="notes" data-notes></ol>
+    </aside>
+  </section>
+
+  <!-- Compare -->
+  <main class="compare" data-compare>
+    <div class="gallery-head">
+      <h1>Compare</h1>
+      <p>Your ratings and notes for every prototype in one place. Empty cells haven’t been rated yet.</p>
+    </div>
+    <div class="table-wrap"><table data-compare-table></table></div>
+    <div class="all-notes" data-all-notes></div>
+  </main>
+
+  <!-- Full-screen exit handle: part of the Lab, sits above the prototype, fades away -->
+  <div class="fs-handle" data-fs-handle>
+    <button type="button" data-fs-exit>← Lab</button>
+    <button type="button" data-fs-prev aria-label="Previous prototype">‹</button>
+    <span data-fs-name></span>
+    <button type="button" data-fs-next aria-label="Next prototype">›</button>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>
