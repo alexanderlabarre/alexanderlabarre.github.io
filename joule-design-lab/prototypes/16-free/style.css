@@ -1,0 +1,44 @@
+/* 16 · Creative Freedom — the opening frame is a live photovoltaic surface; the cursor is the sun. */
+:root { --font: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; --bg: #F5F7F7; }
+:root[data-theme="dark"] { --bg: #070B0D; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.04em; }
+
+.glass { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: #060A0D; color: #F2F7F7; cursor: default; touch-action: pan-y; }
+.pv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.glass-brand { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 3.4vh; pointer-events: none; text-align: center; }
+.glass-lockup { font-size: min(11.5vw, 21vh); gap: .2em; color: #F4F9F9; filter: drop-shadow(0 10px 40px rgba(0, 0, 0, .6)); }
+.glass-lockup .j-lockup-jewel { width: auto; height: 1.3em; aspect-ratio: 1219 / 1025; margin: -.16em -.08em -.12em -.16em; }
+.glass h1 { font-size: clamp(20px, 2.1vw, 32px); font-weight: 500; white-space: nowrap; color: rgba(242, 247, 247, .82); text-shadow: 0 2px 20px rgba(0, 0, 0, .7); }
+.meter { position: absolute; right: var(--pad); bottom: 4.5vh; display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 10px; justify-items: start; max-width: 300px; pointer-events: none; }
+.meter-n { font-size: clamp(30px, 3vw, 46px); font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: #9FE0E3; text-shadow: 0 0 24px rgba(98, 174, 179, .5); }
+.meter-u { font-size: 15px; color: rgba(242, 247, 247, .7); }
+.meter small { grid-column: 1 / -1; font-size: 12px; line-height: 1.45; color: rgba(242, 247, 247, .55); margin-top: 4px; }
+html.is-ready .glass-lockup { animation: up 1.4s var(--spring) both; }
+html.is-ready .glass h1 { animation: up 1s .3s var(--out) both; }
+html.is-ready .meter { animation: up 1s .7s var(--out) both; }
+@keyframes up { from { opacity: 0; transform: translateY(3vh); } }
+
+.truth { padding: 22vh 0 14vh; display: grid; gap: 30px; }
+.truth h2 { font-size: clamp(38px, 5.4vw, 88px); max-width: 15ch; }
+.truth p { font-size: 19px; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
+
+.tiles { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 20px; padding-bottom: 12vh; }
+.tile { display: grid; gap: 14px; align-content: start; }
+.tile .media { aspect-ratio: 4 / 3; --r: 26px; }
+.t-big { grid-row: span 2; } .t-big .media { aspect-ratio: auto; height: 100%; min-height: 420px; }
+.t-big { grid-template-rows: 1fr auto; }
+.tile-t { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tile-t h3 { font-size: 21px; } .tile-t .g2-chip { margin: 0; }
+
+.estimate { padding: 8vh 0 14vh; }
+.estimate h2 { font-size: clamp(34px, 4vw, 60px); margin-bottom: 44px; max-width: 18ch; }
+.contact { padding: 14vh 0; display: grid; gap: 26px; justify-items: center; text-align: center; }
+.contact h2 { font-size: clamp(36px, 5vw, 80px); max-width: 14ch; }
+.mail { font-size: clamp(20px, 2.6vw, 38px); color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--accent); padding-bottom: 4px; transition: color .3s; }
+.mail:hover { color: var(--accent); }
+
+@media (max-width: 900px) {
+  .glass h1 { white-space: normal; padding: 0 24px; }
+  .meter { left: var(--pad); right: auto; bottom: 88px; }
+  .tiles { grid-template-columns: minmax(0, 1fr); } .t-big { grid-row: auto; } .t-big .media { min-height: 0; aspect-ratio: 4 / 3; }
+}

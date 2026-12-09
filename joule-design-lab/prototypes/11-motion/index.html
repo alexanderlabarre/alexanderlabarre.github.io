@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joule · 11 Energy in Motion</title>
+<link rel="icon" href="../../shared/brand/joule-jewel-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../shared/g2/g2.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<div class="g2-loader" aria-hidden="true"><div class="g2-loader-mark"><img src="../../shared/brand/joule-jewel-192.png" alt=""><span class="j-word"></span><span class="g2-loader-bar"><i></i></span></div></div>
+<canvas class="ribbon" aria-hidden="true"></canvas>
+
+<main id="top">
+  <!-- The ribbon starts inside the jewel and flows through the empty spaces of every section.
+       Points marked data-rib are its route; they sit only in gaps, never over text. -->
+  <section class="hero" data-hero data-spy="Joule">
+    <div class="hero-in">
+      <div class="hero-jewel"><img src="../../shared/brand/joule-jewel.webp" alt="" width="1219" height="1025"><i data-rib="0" style="left:52%;top:52%"></i></div>
+      <div class="hero-text">
+        <span class="j-word hero-word" aria-hidden="true"></span>
+        <h1><span class="sr-only">Joule. </span>Energy that flows to where you live.</h1>
+      </div>
+    </div>
+    <i data-rib="1" style="left:70%;top:86%"></i>
+    <i data-rib="2" style="left:92%;top:104%"></i>
+  </section>
+
+  <section class="split" data-spy="Generate">
+    <div class="split-text">
+      <h2 data-reveal="words">It begins with light.</h2>
+      <p data-reveal>Our first product is a plug-in solar kit: a panel for a balcony, wall or garden that connects to an ordinary outlet where local rules allow.</p>
+      <span class="g2-chip" data-reveal>In development</span>
+    </div>
+    <i class="gap-anchor" data-rib="3" style="top:20%"></i>
+    <i class="gap-anchor" data-rib="4" style="top:78%"></i>
+    <figure class="media split-media" data-media data-depth="../../shared/art2/balcony-depth.webp"><img src="../../shared/art2/balcony.webp" alt="Concept render of a plug-in panel on an apartment balcony" loading="lazy"><figcaption class="concept">Concept render</figcaption></figure>
+  </section>
+  <i class="between" data-rib="5" style="left:50%"></i>
+
+  <section class="split flip" data-spy="Store">
+    <figure class="media split-media" data-media data-depth="../../shared/art2/battery-depth.webp"><img src="../../shared/art2/battery.webp" alt="Concept render of a slim home battery" loading="lazy"><figcaption class="concept">Concept</figcaption></figure>
+    <i class="gap-anchor" data-rib="6" style="top:22%"></i>
+    <i class="gap-anchor" data-rib="7" style="top:80%"></i>
+    <div class="split-text">
+      <h2 data-reveal="words">Then it waits for evening.</h2>
+      <p data-reveal>Storage is next: a quiet battery that keeps the day's sunlight for after dark.</p>
+      <span class="g2-chip" data-reveal>Planned</span>
+    </div>
+  </section>
+  <i class="between" data-rib="8" style="left:96%"></i>
+
+  <section class="flowline wrap" data-spy="The idea">
+    <h2 data-reveal="words">Generate. Store. Distribute. Use.</h2>
+    <p data-reveal>Four parts of one system. We are building them in that order.</p>
+  </section>
+  <i class="between" data-rib="9" style="left:97%"></i>
+
+  <section class="estimate wrap" data-spy="Estimate">
+    <h2 data-reveal>Follow one panel for a year.</h2>
+    <div data-demo></div>
+  </section>
+  <i class="between" data-rib="10" style="left:97%"></i>
+
+  <section class="contact wrap" data-spy="Contact">
+    <h2 data-reveal="words">Let's keep it moving.</h2>
+    <a class="mail" href="mailto:connect.joule@gmail.com" data-reveal>connect.joule@gmail.com</a>
+    <i data-rib="11" style="left:calc(100% + 3vw);top:100%"></i>
+  </section>
+</main>
+</body>
+</html>

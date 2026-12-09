@@ -1,6 +1,6 @@
 // Joule Design Lab: gallery, preview with device sizes, full screen,
 // favorites, aspect ratings and notes. Everything persists in localStorage.
-import { PROTOTYPES, ASPECTS } from './prototypes.js';
+import { PROTOTYPES, ASPECTS, ASPECTS_G2, ALL_ASPECTS, GENERATIONS } from './prototypes.js';
 
 const KEY = 'jouleDesignLab.v1';
 const DEVICES = { desktop: null, tablet: [834, 1112], mobile: [390, 844] };
@@ -15,7 +15,10 @@ function load() {
   } catch { return { favorites: {}, ratings: {}, notes: {}, ui: {} }; }
 }
 const state = load();
-const ui = Object.assign({ view: 'gallery', current: PROTOTYPES[0].id, device: 'desktop', drawer: true }, state.ui);
+const ui = Object.assign({ view: 'gallery', current: PROTOTYPES[0].id, device: 'desktop', drawer: true, gen: 'all', cols: 'all', sideA: '06-everyday', sideB: '09-pure' }, state.ui);
+// Generation filter: 'all', 1 or 2. Applies to the gallery, the rail, arrow keys and the compare table.
+const shown = () => (ui.gen === 'all' ? PROTOTYPES : PROTOTYPES.filter((p) => p.gen === +ui.gen));
+const genName = (g) => GENERATIONS.find(([n]) => n === g)?.[1] || '';
 function save() { state.ui = ui; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { toast('Could not save: storage is full or blocked'); } }
 
 const byId = (id) => PROTOTYPES.find((p) => p.id === id) || PROTOTYPES[0];
@@ -43,6 +46,7 @@ function setView(v) {
   else { exitFs(); }
   if (v === 'gallery') renderGallery();
   if (v === 'compare') renderCompare();
+  else $$('[data-side-frame]').forEach((f) => { if (f.dataset.src) { f.src = 'about:blank'; f.dataset.src = ''; } }); // stop live previews
   save();
 }
 $$('[data-view-btn]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.viewBtn)));
@@ -51,7 +55,14 @@ $$('[data-view-btn]').forEach((b) => b.addEventListener('click', () => setView(b
 function renderGallery() {
   const list = $('[data-cards]');
   list.textContent = '';
-  for (const p of PROTOTYPES) {
+  let lastGen = 0;
+  for (const p of shown()) {
+    if (ui.gen === 'all' && p.gen !== lastGen) {
+      const h = document.createElement('li'); h.className = 'gen-head';
+      h.innerHTML = `<h2>${genName(p.gen)}</h2><span>${p.gen === 1 ? 'Prototypes 1–8 · the first round' : 'Prototypes 9–16 · built from your feedback on the first round'}</span>`;
+      list.appendChild(h);
+    }
+    lastGen = p.gen;
     const li = document.createElement('li');
     li.className = 'card';
     const a = avg(p.id), notes = (state.notes[p.id] || []).length;
@@ -63,6 +74,7 @@ function renderGallery() {
       </button>
       <div class="card-body">
         <div class="card-title"><h2>${p.n}. ${p.name}</h2><span class="insp">${p.inspiration}</span></div>
+        <span class="gen-tag g${p.gen}">Gen ${p.gen}</span>
         <p>${p.summary}</p>
         <div class="chips">${p.keywords.map((k) => `<span>${k}</span>`).join('')}</div>
       </div>
@@ -115,8 +127,9 @@ function setDevice(d) {
 $$('[data-device]').forEach((b) => b.addEventListener('click', () => setDevice(b.dataset.device)));
 
 function go(delta) {
-  const i = PROTOTYPES.findIndex((p) => p.id === ui.current);
-  ui.current = PROTOTYPES[(i + delta + PROTOTYPES.length) % PROTOTYPES.length].id;
+  const list = shown().some((p) => p.id === ui.current) ? shown() : PROTOTYPES;
+  const i = list.findIndex((p) => p.id === ui.current);
+  ui.current = list[(i + delta + list.length) % list.length].id;
   save();
   if (ui.view !== 'preview') setView('preview'); else loadFrame();
 }
@@ -127,7 +140,9 @@ $('[data-reload]').addEventListener('click', () => loadFrame(true));
 function renderRail() {
   const rail = $('[data-rail]');
   rail.textContent = '';
+  let lastGen = 0;
   for (const p of PROTOTYPES) {
+    if (p.gen !== lastGen) { const h = document.createElement('p'); h.className = 'rail-gen'; h.textContent = genName(p.gen); rail.appendChild(h); lastGen = p.gen; }
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-current', String(p.id === ui.current));
@@ -199,7 +214,13 @@ function renderEval() {
   const box = $('[data-ratings]');
   box.textContent = '';
   const r = state.ratings[p.id] || {};
-  for (const [key, label] of [['overall', 'Overall'], ...ASPECTS]) {
+  const groups = p.gen === 2
+    ? [['', [['overall', 'Overall']]], ['Generation 2 criteria', ASPECTS_G2], ['Original criteria', ASPECTS]]
+    : [['', [['overall', 'Overall']]], ['Original criteria', ASPECTS], ['Generation 2 criteria', ASPECTS_G2]];
+  const rows = [];
+  for (const [title, list] of groups) { if (title) rows.push([null, title]); rows.push(...list); }
+  for (const [key, label] of rows) {
+    if (key === null) { const h = document.createElement('p'); h.className = 'rating-group'; h.textContent = label; box.appendChild(h); continue; }
     const row = document.createElement('div');
     row.className = 'rating';
     row.innerHTML = `<span>${label}</span><div class="stars" role="radiogroup" aria-label="${label}"></div>`;
@@ -226,7 +247,7 @@ function renderEval() {
 
   const sel = $('[data-note-aspect]');
   if (!sel.options.length) {
-    sel.innerHTML = `<option value="">General</option>${ASPECTS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}`;
+    sel.innerHTML = `<option value="">General</option>${ALL_ASPECTS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}`;
   }
   const list = $('[data-notes]');
   list.textContent = '';
@@ -236,7 +257,7 @@ function renderEval() {
 function noteEl(id, n) {
   const li = document.createElement('li');
   li.className = `note ${n.kind}`;
-  const aspect = ASPECTS.find(([k]) => k === n.aspect)?.[1] || 'General';
+  const aspect = ALL_ASPECTS.find(([k]) => k === n.aspect)?.[1] || 'General';
   const when = new Date(n.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   li.innerHTML = `<small>${n.kind[0].toUpperCase() + n.kind.slice(1)} · ${aspect} · ${when}</small><p></p><button type="button" class="del" aria-label="Delete note">×</button>`;
   li.querySelector('p').textContent = n.text;
@@ -275,13 +296,14 @@ $('[data-drawer-toggle]').addEventListener('click', () => setDrawer(!ui.drawer))
 /* ---------- Compare ---------- */
 function renderCompare() {
   const t = $('[data-compare-table]');
-  const cols = [['overall', 'Overall'], ...ASPECTS];
+  const cols = [['overall', 'Overall'], ...(ui.cols === 'orig' ? ASPECTS : ui.cols === 'g2' ? ASPECTS_G2 : ALL_ASPECTS)];
+  renderGenSummary(); renderSide();
   const shade = (v) => (v ? `background:rgba(48,124,130,${0.08 + v * 0.1});color:${v >= 4 ? '#fff' : 'inherit'}` : '');
   t.innerHTML = `<thead><tr><th>Prototype</th><th>★</th>${cols.map(([, l]) => `<th>${l}</th>`).join('')}<th>Avg</th><th>Notes</th></tr></thead><tbody>${
-    PROTOTYPES.map((p) => {
+    shown().map((p) => {
       const r = state.ratings[p.id] || {};
       const a = avg(p.id);
-      return `<tr><td><button type="button" data-open="${p.id}">${p.n}. ${p.name}</button></td><td>${state.favorites[p.id] ? '★' : ''}</td>${
+      return `<tr><td><button type="button" data-open="${p.id}">${p.n}. ${p.name}</button> <span class="gen-tag g${p.gen}">G${p.gen}</span></td><td>${state.favorites[p.id] ? '★' : ''}</td>${
         cols.map(([k]) => `<td><span class="cell" style="${shade(r[k])}">${r[k] || '·'}</span></td>`).join('')
       }<td><strong>${a ? a.toFixed(1) : '·'}</strong></td><td>${(state.notes[p.id] || []).length}</td></tr>`;
     }).join('')
@@ -290,7 +312,7 @@ function renderCompare() {
 
   const all = $('[data-all-notes]');
   all.textContent = '';
-  for (const p of PROTOTYPES) {
+  for (const p of shown()) {
     const sec = document.createElement('section');
     sec.innerHTML = `<h3>${p.n}. ${p.name}</h3>`;
     const notes = state.notes[p.id] || [];
@@ -305,9 +327,64 @@ function renderCompare() {
   }
 }
 
+// Cross-generation summary: one card per generation.
+function renderGenSummary() {
+  const box = $('[data-gen-summary]'); if (!box) return;
+  box.innerHTML = GENERATIONS.map(([g, name]) => {
+    const ps = PROTOTYPES.filter((p) => p.gen === g);
+    const rated = ps.filter((p) => avg(p.id));
+    const overall = ps.map((p) => state.ratings[p.id]?.overall).filter(Boolean);
+    const best = rated.slice().sort((a, b) => avg(b.id) - avg(a.id))[0];
+    const favs = ps.filter((p) => state.favorites[p.id]).length;
+    const mean = (a) => (a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1) : '·');
+    return `<article class="gen-card"><h3>${name}</h3><dl>
+      <div><dt>Average overall</dt><dd>${mean(overall)}</dd></div>
+      <div><dt>Average of all ratings</dt><dd>${mean(rated.map((p) => avg(p.id)))}</dd></div>
+      <div><dt>Favorites</dt><dd>${favs}</dd></div>
+      <div><dt>Highest rated</dt><dd>${best ? `${best.n}. ${best.name}` : '·'}</dd></div>
+      <div><dt>Rated</dt><dd>${rated.length} of ${ps.length}</dd></div></dl></article>`;
+  }).join('');
+}
+// Side by side: any two prototypes, from either generation, live at desktop size.
+function renderSide() {
+  const box = $('[data-side]'); if (!box) return;
+  const opts = (sel) => PROTOTYPES.map((p) => `<option value="${p.id}"${p.id === sel ? ' selected' : ''}>${p.n}. ${p.name} (Gen ${p.gen})</option>`).join('');
+  for (const k of ['A', 'B']) {
+    const s = $(`[data-side-sel="${k}"]`, box), f = $(`[data-side-frame="${k}"]`, box);
+    if (!s.options.length) { s.innerHTML = opts(ui['side' + k]); s.addEventListener('change', () => { ui['side' + k] = s.value; save(); renderSide(); }); }
+    const src = urlOf(byId(ui['side' + k]));
+    if (f.dataset.src !== src) { f.dataset.src = src; f.src = src; }
+  }
+  layoutSide();
+}
+function layoutSide() {
+  $$('[data-side-frame]').forEach((f) => {
+    const w = f.parentElement.clientWidth, s = w / 1440;
+    f.style.transform = `scale(${s})`; f.parentElement.style.height = `${900 * s}px`;
+  });
+}
+addEventListener('resize', () => { if (ui.view === 'compare') layoutSide(); });
+
+// Generation filter and compare column controls.
+function setGen(g) {
+  ui.gen = g; save();
+  $$('[data-gen]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.gen === String(g))));
+  const n = shown().length;
+  $('[data-gallery-title]').textContent = ui.gen === 'all' ? `${PROTOTYPES.length} directions for Joule` : `${genName(+ui.gen)}: ${n} directions`;
+  if (ui.view === 'gallery') renderGallery();
+  if (ui.view === 'compare') renderCompare();
+}
+$$('[data-gen]').forEach((b) => b.addEventListener('click', () => setGen(b.dataset.gen === 'all' ? 'all' : b.dataset.gen)));
+function setCols(c) {
+  ui.cols = c; save();
+  $$('[data-cols]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.cols === c)));
+  if (ui.view === 'compare') renderCompare();
+}
+$$('[data-cols]').forEach((b) => b.addEventListener('click', () => setCols(b.dataset.cols)));
+
 /* ---------- Export / import ---------- */
 $('[data-export]').addEventListener('click', () => {
-  const data = { exported: new Date().toISOString(), prototypes: PROTOTYPES.map(({ id, name }) => ({ id, name })), favorites: state.favorites, ratings: state.ratings, notes: state.notes };
+  const data = { exported: new Date().toISOString(), prototypes: PROTOTYPES.map(({ id, name, gen }) => ({ id, name, gen })), favorites: state.favorites, ratings: state.ratings, notes: state.notes };
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
   a.download = `joule-design-lab-notes-${new Date().toISOString().slice(0, 10)}.json`;
@@ -356,4 +433,5 @@ frame.addEventListener('load', () => {
 /* ---------- Boot ---------- */
 setDevice(ui.device);
 setDrawer(ui.drawer !== false);
+setGen(ui.gen); setCols(ui.cols);
 setView(ui.view);

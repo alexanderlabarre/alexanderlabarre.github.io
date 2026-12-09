@@ -42,9 +42,10 @@
   <!-- Gallery -->
   <main class="gallery" data-gallery>
     <div class="gallery-head">
-      <h1>Eight directions for Joule</h1>
+      <h1 data-gallery-title>Sixteen directions for Joule</h1>
       <p>Open each one and react to it. Star the ones you like, rate parts of them and leave notes. Everything is saved in this browser.</p>
       <div class="gallery-actions">
+        <div class="seg" role="radiogroup" aria-label="Generation"><button type="button" role="radio" data-gen="all">All</button><button type="button" role="radio" data-gen="1">Generation 1</button><button type="button" role="radio" data-gen="2">Generation 2</button></div>
         <button type="button" class="btn" data-export>Export notes (JSON)</button>
         <label class="btn btn-ghost">Import<input type="file" accept="application/json" data-import hidden></label>
       </div>
@@ -88,9 +89,21 @@
   <main class="compare" data-compare>
     <div class="gallery-head">
       <h1>Compare</h1>
-      <p>Your ratings and notes for every prototype in one place. Empty cells haven’t been rated yet.</p>
+      <p>Your ratings and notes for every prototype in one place. Empty cells haven’t been rated yet. The Generation 2 criteria can be rated for both generations, so they compare on the same terms.</p>
+      <div class="gallery-actions">
+        <div class="seg" role="radiogroup" aria-label="Generation"><button type="button" role="radio" data-gen="all">All</button><button type="button" role="radio" data-gen="1">Generation 1</button><button type="button" role="radio" data-gen="2">Generation 2</button></div>
+        <div class="seg" role="radiogroup" aria-label="Columns"><button type="button" role="radio" data-cols="all">All criteria</button><button type="button" role="radio" data-cols="orig">Original</button><button type="button" role="radio" data-cols="g2">Generation 2</button></div>
+      </div>
     </div>
+    <div class="gen-summary" data-gen-summary></div>
     <div class="table-wrap"><table data-compare-table></table></div>
+    <section class="side" data-side>
+      <h2>Side by side</h2>
+      <div class="side-grid">
+        <div class="side-col"><select data-side-sel="A" aria-label="Left prototype"></select><div class="side-view"><iframe data-side-frame="A" title="Left prototype" loading="lazy"></iframe></div></div>
+        <div class="side-col"><select data-side-sel="B" aria-label="Right prototype"></select><div class="side-view"><iframe data-side-frame="B" title="Right prototype" loading="lazy"></iframe></div></div>
+      </div>
+    </section>
     <div class="all-notes" data-all-notes></div>
   </main>
 

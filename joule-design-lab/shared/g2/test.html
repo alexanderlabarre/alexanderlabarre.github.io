@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joule G2 · motion test bench</title>
+<link rel="stylesheet" href="g2.css">
+<style>
+  main { padding-top: 120px; }
+  section { min-height: 90vh; display: grid; gap: 40px; align-content: center; }
+  .row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; }
+  .media { aspect-ratio: 16/10; }
+  h1 { font-size: 64px; }
+  #hud { position: fixed; right: 16px; bottom: 16px; z-index: 80; font: 12px ui-monospace, monospace; background: var(--surface); padding: 10px 12px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); white-space: pre; }
+</style>
+</head>
+<body>
+<div class="g2-loader" aria-hidden="true"><div class="g2-loader-mark"><img src="../brand/joule-jewel-192.png" alt=""><span class="j-word"></span><span class="g2-loader-bar"><i></i></span></div></div>
+<main id="top">
+  <section class="wrap" data-hero data-spy="Opening"><h1>Motion test bench</h1><p>Wheel glide, curved media, focus pull, depth, scrollspy.</p></section>
+  <section class="wrap" data-spy="Pair"><div class="row">
+    <figure class="media" data-media data-depth="../../../Joule/assets/art/house-noon-depth.webp"><img src="../../../Joule/assets/art/house-noon.webp" alt=""></figure>
+    <figure class="media" data-media><img src="../../../Joule/assets/art/balcony.webp" alt=""></figure>
+  </div></section>
+  <section class="wrap" data-spy="Wide"><figure class="media" data-media style="aspect-ratio:21/9"><img src="../../../Joule/assets/art/house-evening.webp" alt=""></figure></section>
+  <section class="wrap" data-spy="Text"><h2 data-reveal="words" style="font-size:56px">Words should become readable quickly.</h2><p data-reveal>A paragraph that reveals early.</p></section>
+  <section class="wrap" data-spy="Last"><figure class="media" data-media><img src="../../../Joule/assets/art/product-kit.webp" alt=""></figure></section>
+</main>
+<div id="hud"></div>
+<script type="module">
+  import { boot, scroll } from './boot.js';
+  import { media } from './media.js';
+  import { ticker } from './core.js';
+  boot();
+  const hud = document.getElementById('hud');
+  ticker.add(() => { hud.textContent = `input ${scroll.input}\ny ${scrollY.toFixed(0)}  v ${scroll.v.toFixed(0)}\ncurve ${media.curve.toFixed(3)}\ngliding ${scroll.gliding}`; }, 50);
+</script>
+</body>
+</html>

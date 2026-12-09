@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joule · 12 One Joule</title>
+<link rel="icon" href="../../shared/brand/joule-jewel-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="../../shared/g2/g2.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<div class="g2-loader" aria-hidden="true"><div class="g2-loader-mark"><img src="../../shared/brand/joule-jewel-192.png" alt=""><span class="j-word"></span><span class="g2-loader-bar"><i></i></span></div></div>
+<canvas class="trail" aria-hidden="true"></canvas>
+
+<main id="top">
+  <!-- A single packet of energy (one joule) lives in the right-hand margin. As each section
+       passes the middle of the window it leaves the margin, powers that section's object
+       (never the text), then returns. -->
+  <section class="hero" data-hero data-spy="One joule">
+    <div class="hero-in">
+      <span class="j-lockup hero-lockup" aria-hidden="true"><img class="j-lockup-jewel" src="../../shared/brand/joule-jewel.webp" alt="" width="1219" height="1025"><span class="j-word"></span></span>
+      <h1><span class="sr-only">Joule. </span>Follow one joule home.</h1>
+    </div>
+    <i class="hero-home" data-power="hero"></i>
+  </section>
+
+  <section class="beat" data-spy="Sunlight">
+    <div class="beat-text">
+      <span class="n">01</span>
+      <h2 data-reveal="words">It leaves the sun as light.</h2>
+      <p data-reveal>Eight minutes later, it lands on a roof.</p>
+    </div>
+    <div class="obj obj-sun" data-power="sun"><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="beat" data-spy="Panel">
+    <div class="beat-text">
+      <span class="n">02</span>
+      <h2 data-reveal="words">A panel turns it into electricity.</h2>
+      <p data-reveal>Our first product: a plug-in solar kit. <span class="g2-chip">In development</span></p>
+    </div>
+    <figure class="media obj obj-img" data-power="panel" data-media data-depth="../../shared/art2/kit-hero-depth.webp"><img src="../../shared/art2/kit-hero.webp" alt="Concept render of an all-black plug-in panel" loading="lazy"><span class="lit over"></span><figcaption class="concept">Concept</figcaption></figure>
+  </section>
+
+  <section class="beat" data-spy="Battery">
+    <div class="beat-text">
+      <span class="n">03</span>
+      <h2 data-reveal="words">It can wait for evening.</h2>
+      <p data-reveal>Home storage is planned next. <span class="g2-chip">Planned</span></p>
+    </div>
+    <figure class="media obj obj-img tall" data-power="battery" data-media data-depth="../../shared/art2/battery-depth.webp"><img src="../../shared/art2/battery.webp" alt="Concept render of a slim home battery" loading="lazy"><span class="lit over"></span><figcaption class="concept">Concept</figcaption></figure>
+  </section>
+
+  <section class="beat" data-spy="Home">
+    <div class="beat-text">
+      <span class="n">04</span>
+      <h2 data-reveal="words">Then it turns on a light.</h2>
+      <p data-reveal>One joule keeps a small LED lit for about a tenth of a second.</p>
+    </div>
+    <div class="obj obj-lamp" data-power="lamp"><svg viewBox="0 0 120 180"><path class="shade" d="M30 70 L90 70 L76 24 L44 24 Z"/><path class="stem" d="M60 70 V160 M38 162 H82"/><circle class="bulb" cx="60" cy="78" r="9"/></svg><i class="pool"></i></div>
+  </section>
+
+  <section class="story wrap" data-spy="The story">
+    <figure class="media story-media" data-media data-depth="../../shared/art2/home-night-depth.webp"><img src="../../shared/art2/home-night.webp" alt="Concept render of a home at night with its lights on" loading="lazy"><figcaption class="concept">Concept render</figcaption></figure>
+    <div class="story-text">
+      <h2 data-reveal>The whole journey, in six short chapters.</h2>
+      <a class="g2-btn" href="../08-free/" data-reveal>Read the One Joule story<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="estimate wrap" data-spy="Estimate">
+    <h2 data-reveal>Now count them for a year.</h2>
+    <div data-demo></div>
+  </section>
+
+  <section class="contact wrap" data-spy="Contact">
+    <h2 data-reveal="words">Say hello.</h2>
+    <a class="mail" href="mailto:connect.joule@gmail.com" data-reveal><i class="mail-dot" data-power="mail"></i>connect.joule@gmail.com</a>
+  </section>
+</main>
+</body>
+</html>

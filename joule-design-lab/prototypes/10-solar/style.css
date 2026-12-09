@@ -1,0 +1,62 @@
+/* 10 · Solar Journey — the sun is a fixed object in the sky; the page scrolls past like the ground.
+   The sky canvas sits behind everything; text lives in the left column, the sun on the right. */
+:root { --font: "Manrope", ui-sans-serif, system-ui, sans-serif; --sx: 0px; --sy: 30px; --sb: 60px; --sc: rgba(80, 60, 30, .18); }
+html { background: #F4F1EA; }
+body { background: transparent; }
+.sky { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+html.sky-dark { --ink: #F2F5F5; --ink-2: #C3CDD2; --ink-3: #8C9AA0; --line: rgba(242, 245, 245, .16); --glass: rgba(16, 24, 34, .55); --accent: #7CC3C7; --accent-ink: #0D1315; --surface: #172230; --bg-2: #172230; }
+body, .g2-head, .g2-spy, h1, h2, p { transition: color .8s var(--out); }
+
+.hero { position: relative; height: 100svh; min-height: 640px; }
+.hero-line { position: absolute; left: var(--pad); top: 20vh; font-size: clamp(30px, 4vw, 60px); font-weight: 700; letter-spacing: -.04em; white-space: nowrap; }
+.horizon { position: absolute; left: 0; right: 0; bottom: 14vh; padding: 0 var(--pad); }
+.hero-lockup { font-size: min(11.6vw, 26vh); gap: .2em; color: var(--ink); }
+.hero-lockup .j-lockup-jewel { width: auto; height: 1.3em; aspect-ratio: 1219 / 1025; margin: -.18em -.1em -.12em -.16em; }
+.hero-lockup .j-word { height: 1em; }
+.horizon-line { display: block; height: 1px; margin-top: 3.2vh; background: linear-gradient(90deg, transparent, var(--ink) 12%, var(--ink) 88%, transparent); opacity: .25; transform-origin: center; }
+html.is-ready .hero-lockup { animation: settle 1.4s var(--spring) both; }
+html.is-ready .horizon-line { animation: draw 1.4s .2s var(--out) both; }
+html.is-ready .hero-line { animation: up .9s .4s var(--out) both; }
+@keyframes settle { from { opacity: 0; transform: translateY(5vh); } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes up { from { opacity: 0; transform: translateY(16px); } }
+
+.sec { position: relative; padding: 18vh var(--pad) 10vh; display: grid; gap: 7vh; }
+.col { max-width: min(640px, 54vw); display: grid; gap: 22px; justify-items: start; }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.sec h2 { font-size: clamp(36px, 5vw, 78px); font-weight: 700; letter-spacing: -.045em; }
+.lede { font-size: clamp(18px, 1.4vw, 21px); color: var(--ink-2); max-width: 40ch; line-height: 1.55; }
+.wide { aspect-ratio: 21 / 9; width: 100%; }
+.shade { box-shadow: var(--sx) var(--sy) var(--sb) var(--sc); transition: box-shadow .2s linear; }
+.media { --r: 30px; }
+
+.cards { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: end; }
+.card { border-radius: 30px; }
+.card .media { aspect-ratio: 5 / 4; }
+.card:nth-child(2) .media { aspect-ratio: 4 / 4.2; }
+.card-t { display: flex; align-items: center; gap: 12px; padding: 18px 4px 0; }
+.card-t h3 { font-size: 22px; letter-spacing: -.02em; }
+.card-t .g2-chip { margin: 0; }
+.card { box-shadow: none; }
+.card.shade .media { box-shadow: var(--sx) var(--sy) var(--sb) var(--sc); }
+
+.demo-wrap { box-shadow: none; }
+.demo-wrap .g2-demo-media { box-shadow: var(--sx) var(--sy) var(--sb) var(--sc); }
+.pair { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 24px; }
+.pair .media { aspect-ratio: 4 / 5; }
+.pair .media + .media { aspect-ratio: auto; }
+
+.night { padding-bottom: 6vh; }
+.night-col { max-width: none; justify-items: center; text-align: center; margin: 4vh auto 0; }
+.mail { font-size: clamp(24px, 3.6vw, 52px); font-weight: 700; letter-spacing: -.04em; color: var(--ink); text-decoration: none; border-bottom: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); padding-bottom: 4px; transition: color .3s, border-color .3s; }
+.mail:hover { color: var(--accent); border-color: var(--accent); }
+.stars { position: absolute; inset: 0; pointer-events: none; opacity: var(--stars, 0); background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 26% 42%, #fff, transparent), radial-gradient(1.4px 1.4px at 44% 12%, #fff, transparent), radial-gradient(1px 1px at 63% 30%, #fff, transparent), radial-gradient(1.3px 1.3px at 78% 8%, #fff, transparent), radial-gradient(1px 1px at 88% 36%, #fff, transparent), radial-gradient(1px 1px at 35% 70%, #fff, transparent), radial-gradient(1.2px 1.2px at 70% 64%, #fff, transparent), radial-gradient(1px 1px at 92% 78%, #fff, transparent), radial-gradient(1px 1px at 6% 82%, #fff, transparent); }
+.g2-foot { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .col { max-width: none; }
+  .cards, .pair { grid-template-columns: minmax(0, 1fr); }
+  .pair .media + .media { aspect-ratio: 16 / 10; }
+  .wide { aspect-ratio: 16 / 10; }
+  .hero-line { white-space: normal; max-width: 12ch; }
+}
