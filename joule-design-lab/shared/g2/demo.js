@@ -20,7 +20,7 @@ export function mountDemo(el, { img = 'art2/home-day.webp', depth = 'art2/home-d
     <figure class="media g2-demo-media" data-media data-depth="${SHARED}${depth}" data-parallax="0.03">
       <img src="${SHARED}${img}" alt="${alt}" loading="lazy">
       <svg class="g2-demo-sky over" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
-        <path class="g2-demo-arc" d="M6 54 Q50 -8 94 54" pathLength="1"/>
+        <path class="g2-demo-arc" d="M6 54 Q50 -8 94 54"/>
       </svg>
       <span class="g2-demo-sun over" aria-hidden="true"></span>
       <figcaption class="concept">Concept render</figcaption>
@@ -48,12 +48,22 @@ export function mountDemo(el, { img = 'art2/home-day.webp', depth = 'art2/home-d
     el.classList.remove('is-done'); el.classList.add('is-running');
     btn.textContent = 'Calculating…'; sound.tick();
     const dur = prefs.reduced ? 1 : 2600, t0 = performance.now(), len = arc.getTotalLength();
+    // The stroke is non-scaling, so its dashes are measured on screen: measure the arc in pixels.
+    const box = el.querySelector('.g2-demo-sky').getBoundingClientRect();
+    let px = 0, prev = null;
+    for (let i = 0; i <= 64; i++) {
+      const q = arc.getPointAtLength((len * i) / 64), cur = { x: (q.x / 100) * box.width, y: (q.y / 60) * box.height };
+      if (prev) px += Math.hypot(cur.x - prev.x, cur.y - prev.y);
+      prev = cur;
+    }
+    px = Math.ceil(px) + 2;
+    arc.style.strokeDasharray = `${px} ${px * 2}`;
     const ease = (t) => 1 - Math.pow(1 - t, 3);
     (function step(now) {
       const t = Math.min(1, (now - t0) / dur), e = ease(t);
       const p = arc.getPointAtLength(len * t);
       sun.style.left = p.x + '%'; sun.style.top = (p.y / 60) * 100 + '%';
-      arc.style.strokeDashoffset = 1 - t;
+      arc.style.strokeDashoffset = px * (1 - t);
       nums.kwh.textContent = fmt.kwh(KWH * e); nums.j.textContent = fmt.j(JOULES * e); nums.usd.textContent = fmt.usd(DOLLARS * e);
       if (t < 1) requestAnimationFrame(step);
       else { running = false; el.classList.remove('is-running'); el.classList.add('is-done'); btn.textContent = 'Calculate again'; sound.chime(); }

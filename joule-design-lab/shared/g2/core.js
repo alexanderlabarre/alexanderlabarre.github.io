@@ -88,26 +88,15 @@ function enableSmooth() { scroll.smooth = !prefs.reduced; }
 enableSmooth();
 prefs.on((k) => { if (k === 'motion') enableSmooth(); });
 
-// Mouse wheels report whole notches: deltaMode 1 (lines, Firefox) or wheelDelta in multiples of 120.
-// Trackpads report many small or fractional deltas. Once a trackpad is seen, stay native briefly.
-let trackpadUntil = 0;
-function isMouseWheel(e) {
-  if (e.deltaMode === 1 || e.deltaMode === 2) return true;
-  const wd = e.wheelDeltaY;
-  // Real wheels report wheelDelta in multiples of 120; synthetic events report 0, so fall back to
-  // "a large whole-number delta".
-  const notch = wd ? Math.abs(wd) % 120 === 0 : Math.abs(e.deltaY) >= 50;
-  const now = performance.now();
-  if (!notch || Math.abs(e.deltaY) < 24) { trackpadUntil = now + 400; return false; }
-  return now > trackpadUntil;
-}
-
+// Every wheel event is smoothed, like the main Joule site. (An earlier version tried to tell mouse
+// wheels from trackpads by wheelDelta multiples of 120; many Windows mice — high-resolution and
+// "smooth scrolling" wheels — failed that test and fell back to abrupt native scrolling.)
+// Touch, keyboard and scrollbar dragging stay native.
 addEventListener('wheel', (e) => {
   if (scroll.locked) { if (!canScrollInside(e.target, e.deltaY)) e.preventDefault(); return; }
   if (!scroll.smooth || e.ctrlKey || e.defaultPrevented) return;
   if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
   if (canScrollInside(e.target, e.deltaY)) return;
-  if (!isMouseWheel(e)) { scroll.input = 'trackpad'; if (scroll.gliding) { scroll.gliding = false; scroll.sync(); } return; }
   scroll.input = 'wheel';
   e.preventDefault();
   let d = e.deltaY;

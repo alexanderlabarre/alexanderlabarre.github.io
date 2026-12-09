@@ -130,22 +130,32 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .g2-spy { position: fixed; left: 26px; top: 50%; transform: translateY(-50%); z-index: 40; opacity: 0; transition: opacity .6s var(--out); pointer-events: none; }
 .g2-spy.is-shown { opacity: 1; pointer-events: auto; }
 .g2-spy ol { list-style: none; margin: 0; padding: 6px 0; display: grid; gap: 2px; }
-.g2-spy a { display: flex; align-items: center; height: 22px; gap: 12px; text-decoration: none; color: var(--ink); padding-right: 12px; }
-.g2-spy-mark { position: relative; width: 6px; height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 22%, transparent); overflow: hidden; flex: none;
-  transition: width .5s var(--spring), height .45s var(--out), border-radius .45s var(--out), background-color .3s, transform .45s var(--spring); }
+.g2-spy a { display: flex; align-items: center; height: 22px; text-decoration: none; color: var(--ink); padding-right: 12px; }
+/* The slot keeps the label at the same distance from every indicator, whatever the bar length. */
+.g2-spy-slot { display: flex; align-items: center; width: 8px; flex: none; margin-right: 12px; transition: width .45s var(--out); }
+.g2-spy.is-open .g2-spy-slot { width: 36px; }
+.g2-spy-mark { position: relative; width: 6px; height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 22%, transparent); overflow: hidden; flex: none; transform-origin: left center;
+  transition: width .45s var(--out), height .3s var(--out), border-radius .3s, transform .3s var(--out), background .3s; }
 .g2-spy-mark i { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(0); transition: transform .3s; }
 .g2-spy li.is-done .g2-spy-mark { background: color-mix(in srgb, var(--ink) 45%, transparent); }
 .g2-spy li.is-active .g2-spy-mark { transform: scale(1.55); background: var(--ink); }
-.g2-spy-label { font-size: 12.5px; font-weight: 500; letter-spacing: -.005em; white-space: nowrap; opacity: 0; transform: translateX(-8px); color: var(--ink-2); transition: opacity .3s, transform .45s var(--out), color .3s; pointer-events: none; }
-.g2-spy.is-open .g2-spy-mark { width: 26px; height: 2px; border-radius: 2px; transform: none; background: color-mix(in srgb, var(--ink) 16%, transparent); }
-.g2-spy.is-open li.is-active .g2-spy-mark { width: 44px; }
+.g2-spy-label { font-size: 12.5px; font-weight: 500; letter-spacing: -.005em; white-space: nowrap; opacity: 0; transform: translateX(-8px); transform-origin: left center; color: var(--ink-2); -webkit-text-stroke: 0 currentColor;
+  transition: opacity .3s, transform .35s var(--out), color .25s, -webkit-text-stroke-width .25s; pointer-events: none; }
+/* Open: every indicator is a short line and a progress bar (muted track, dark fill). The active one
+   is only ~25% longer (35 px against 28 px). */
+.g2-spy.is-open .g2-spy-mark, .g2-spy.is-open li.is-active .g2-spy-mark, .g2-spy.is-open li.is-done .g2-spy-mark {
+  width: 28px; height: 2px; border-radius: 2px; transform: none; background: color-mix(in srgb, var(--ink) 16%, transparent); }
+.g2-spy.is-open li.is-active .g2-spy-mark { width: 35px; }
 .g2-spy.is-open .g2-spy-mark i { transform: scaleX(var(--p, 0)); transition: none; }
 .g2-spy.is-open .g2-spy-label { opacity: 1; transform: none; pointer-events: auto; }
 .g2-spy.is-open li:nth-child(2) .g2-spy-label { transition-delay: .02s; } .g2-spy.is-open li:nth-child(3) .g2-spy-label { transition-delay: .04s; }
 .g2-spy.is-open li:nth-child(4) .g2-spy-label { transition-delay: .06s; } .g2-spy.is-open li:nth-child(5) .g2-spy-label { transition-delay: .08s; }
 .g2-spy.is-open li:nth-child(6) .g2-spy-label { transition-delay: .1s; } .g2-spy.is-open li:nth-child(7) .g2-spy-label { transition-delay: .12s; }
 .g2-spy.is-open li.is-active .g2-spy-label { color: var(--ink); font-weight: 600; }
-.g2-spy a:hover .g2-spy-label { color: var(--ink); }
+/* Hover: label grows slightly and gains weight (a stroke, so it animates smoothly and never
+   reflows), the line thickens. Scaling from the left keeps neighbours still. */
+.g2-spy.is-open a:hover .g2-spy-label, .g2-spy.is-open a:focus-visible .g2-spy-label { color: var(--ink); transform: scale(1.07); -webkit-text-stroke-width: .35px; transition-delay: 0s; }
+.g2-spy.is-open a:hover .g2-spy-mark, .g2-spy.is-open a:focus-visible .g2-spy-mark { height: 3px; transform: scaleX(1.08); }
 
 .g2-pill { position: fixed; left: 50%; bottom: 16px; z-index: 45; transform: translate(-50%, 20px); opacity: 0; transition: opacity .4s, transform .5s var(--spring); display: none; pointer-events: none; }
 .g2-pill.is-shown { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
@@ -213,10 +223,11 @@ html.reduce-motion [data-reveal], html.reduce-motion [data-reveal] .w > span { o
 /* ---------- calculate-energy demo ---------- */
 .g2-demo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 .g2-demo-media { aspect-ratio: 16 / 10; }
-.g2-demo-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.g2-demo-arc { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: .35; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px rgba(255, 210, 150, .8)); }
-.g2-demo-sun { position: absolute; left: 6%; top: 90%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: radial-gradient(circle, #fff 0 30%, #FFE2B0 45%, rgba(255, 196, 120, 0) 70%); box-shadow: 0 0 40px 14px rgba(255, 200, 130, .55); opacity: 0; transition: opacity .4s; pointer-events: none; }
-.g2-demo.is-running .g2-demo-sun, .g2-demo.is-done .g2-demo-sun { opacity: 1; }
+.g2-demo-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .7s; }
+.g2-demo-arc { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 1.4; stroke-dasharray: 0 100000; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px rgba(255, 210, 150, .8)); }
+.g2-demo-sun { position: absolute; left: 6%; top: 90%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: radial-gradient(circle, #fff 0 30%, #FFE2B0 45%, rgba(255, 196, 120, 0) 70%); box-shadow: 0 0 40px 14px rgba(255, 200, 130, .55); opacity: 0; transition: opacity .7s; pointer-events: none; }
+/* The sun and its path exist only while the calculation runs, then fade out completely. */
+.g2-demo.is-running .g2-demo-sun, .g2-demo.is-running .g2-demo-sky { opacity: 1; transition-duration: .3s; }
 .g2-demo-panel { display: grid; gap: 28px; justify-items: start; }
 .g2-demo-out { display: grid; gap: 0; width: 100%; }
 .g2-demo-out > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }

@@ -17,7 +17,7 @@ export function initSpy({ startAfter = null } = {}) {
   const nav = document.createElement('nav');
   nav.className = 'g2-spy';
   nav.setAttribute('aria-label', 'Sections on this page');
-  nav.innerHTML = `<ol>${secs.map((s) => `<li><a href="#${s.id}"><span class="g2-spy-mark"><i></i></span><span class="g2-spy-label">${s.dataset.spy}</span></a></li>`).join('')}</ol>`;
+  nav.innerHTML = `<ol>${secs.map((s) => `<li><a href="#${s.id}"><span class="g2-spy-slot"><span class="g2-spy-mark"><i></i></span></span><span class="g2-spy-label">${s.dataset.spy}</span></a></li>`).join('')}</ol>`;
   document.body.appendChild(nav);
   const marks = [...nav.querySelectorAll('li')];
 

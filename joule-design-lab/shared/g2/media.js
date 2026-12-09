@@ -4,13 +4,13 @@
 // exactly over the figure's box. When the page is still, the mesh is flat and pixel-aligned with the
 // layout, so the figure looks like an ordinary rounded rectangle.
 //
-// Scroll curvature (cylindrical carousel): the viewport is treated as the front of a drum whose
-// axis is horizontal. Its radius shrinks as scroll speed rises: R = H / (1.7·c), c = |v| / 1800.
-// Each vertex is wrapped onto the drum (θ = dy / R, y' = R·sinθ, z = R·(1 − cosθ)) and projected
-// with a real perspective divide. Rows far from the centre recede and narrow, so the left and right
-// edges visibly curve; images move as if they ride the surface of a turning cylinder. A small
-// direction-dependent bow makes the middle of each image trail the edges. The curvature value is a
-// spring, so when scrolling stops the sheets settle back to perfectly flat rectangles.
+// Scroll curvature (concave cylindrical carousel): the viewer stands INSIDE a drum whose axis is
+// horizontal. Its radius shrinks as scroll speed rises: R = H / (1.7·c), c = |v| / 1800. Each vertex
+// is wrapped onto the drum's inner surface (θ = dy / R, y' = R·sinθ, z = −R·(1 − cosθ)) and
+// projected with a real perspective divide, so rows above and below the middle come toward the
+// viewer and widen. Each sheet also bows inward: its centre recedes, its top and bottom come forward.
+// The curvature value is a spring, so when scrolling stops the sheets settle back to perfectly flat
+// rounded rectangles.
 //
 // Also: elastic reveal (the leading edge stretches in, then settles with overshoot), internal image
 // parallax (the picture drifts inside its frame, the frame stays put), cursor depth (pixels shift by
@@ -37,19 +37,20 @@ void main() {
   p.y += lag * 140.0;
   vec2 px = uRect.xy + p;
   vec2 d = px - uView * 0.5;
-  // Drum curvature.
+  // Concave drum: the viewer is INSIDE a cylinder with a horizontal axis. Rows above and below
+  // the middle of the screen come toward the viewer (z < 0, larger), the middle recedes.
   float c = abs(uCurve);
   float R = uView.y / max(c * 1.7, 1e-4);
   float th = d.y / R;
   float y = R * sin(th);
-  float z = R * (1.0 - cos(th));
-  float lx = aPos.x * 2.0 - 1.0;
-  float span = min(1.0, size.x / (0.6 * uView.x));
-  z += c * 0.06 * uView.y * span * lx * lx;           // a little horizontal wrap
+  float z = -R * (1.0 - cos(th));
+  // Each sheet also bows: its centre curves away, its top and bottom edges toward the viewer.
+  float ly = aPos.y * 2.0 - 1.0;
+  float spanY = min(1.0, size.y / (0.55 * uView.y));
+  z += c * 0.16 * uView.y * spanY * (0.4 - ly * ly);
   float D = max(uView.x, uView.y) * 1.15;
   float s = D / (D + z);
   vec2 q = vec2(d.x * s, y * s);
-  q.y += uCurve * 30.0 * span * (1.0 - lx * lx);       // centre trails the edges
   vec2 o = q + uView * 0.5;
   gl_Position = vec4(o.x / uView.x * 2.0 - 1.0, 1.0 - o.y / uView.y * 2.0, 0.0, 1.0);
   vUv = aPos; vLocal = local;
@@ -59,7 +60,7 @@ const FRAG = `#version 300 es
 precision highp float;
 uniform sampler2D uTex; uniform sampler2D uDepth;
 uniform float uHasDepth, uBlur, uRadius, uZoom, uImgAspect, uOpacity, uDepthAmt, uPar;
-uniform vec4 uRect; uniform vec2 uMouse;
+uniform vec4 uRect; uniform vec2 uMouse; uniform vec2 uShake;
 in vec2 vUv; in vec2 vLocal;
 out vec4 outColor;
 float sdRound(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
@@ -70,6 +71,7 @@ void main() {
   if (ra > uImgAspect) uv.y = (uv.y - 0.5) * (uImgAspect / ra) + 0.5; else uv.x = (uv.x - 0.5) * (ra / uImgAspect) + 0.5;
   uv = (uv - 0.5) / uZoom + 0.5;
   uv.y += uPar;
+  uv += uShake;
   if (uHasDepth > 0.5) {
     float dep = texture(uDepth, uv).r;
     uv -= uMouse * (dep - 0.45) * uDepthAmt;
@@ -143,19 +145,26 @@ async function add(fig) {
       fig, tex: texture(im), depth: dm ? texture(dm) : null, aspect: im.naturalWidth / im.naturalHeight,
       flat: fig.hasAttribute('data-flat'), depthAmt: +(fig.dataset.depthAmount || 0.02), par: +(fig.dataset.parallax ?? 0.05),
       rev: { x: instant ? 1 : 0, v: 0 }, revealed: instant, c: { x: 0, v: 0 }, blur: { x: 0, v: 0 }, m: { x: 0, y: 0 },
-      visible: true, lastFocus: 0, radius: 0, liveRadius: fig.hasAttribute('data-live-radius'),
+      visible: true, lastFocus: 0, shakeT: -1e9, inside: false, radius: 0, liveRadius: fig.hasAttribute('data-live-radius'),
     };
     it.radius = parseFloat(getComputedStyle(fig).borderTopLeftRadius) || 0;
     items.push(it);
     fig.classList.add('is-gl');
     io.observe(fig);
-    if (fig.dataset.focus !== 'off') fig.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const now = performance.now();
-      if (now - it.lastFocus < 1100 || !it.revealed) return;
-      it.lastFocus = now; it.blur.x = 1; it.blur.v = 0; idle = 0;
-      sound.focus();
-    });
+    // Hover: a lens adjusting itself. The picture inside the frame gives a tiny shake, loses focus and
+    // sharpens, with a soft focus sound and item pop. Every new entry triggers it (no cooldown);
+    // staying inside never retriggers it. The frame itself does not move.
+    if (fig.dataset.focus !== 'off') {
+      fig.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse' || it.inside || !it.revealed) return;
+        it.inside = true;
+        const now = performance.now();
+        it.lastFocus = now; it.shakeT = now; it.shakeA = Math.random() * 6.283;
+        it.blur.x = 0.62; it.blur.v = 0; idle = 0;
+        sound.focus();
+      });
+      fig.addEventListener('pointerleave', () => { it.inside = false; });
+    }
     idle = 0;
   } catch (e) { /* plain image stays */ }
 }
@@ -187,7 +196,8 @@ function draw(now, dt) {
   for (const it of items) {
     spring(it.rev, it.revealed ? 1 : 0, dt, 110, 12);
     spring(it.c, it.flat ? 0 : target, dt, 140, 15);
-    spring(it.blur, 0, dt, 320, 30);
+    spring(it.blur, 0, dt, 170, 26);
+    if (now - it.shakeT < 420) moving = true;
     if (Math.abs(it.rev.v) > 1e-3 || Math.abs(it.rev.x - (it.revealed ? 1 : 0)) > 1e-3 || Math.abs(it.c.x) > 1e-4 || Math.abs(it.c.v) > 1e-3 || it.blur.x > 1e-3) moving = true;
   }
   media.curve = items.length ? items[0].c.x : 0;
@@ -221,6 +231,12 @@ function draw(now, dt) {
     gl.uniform1f(U.uBlur, Math.max(0, it.blur.x));
     gl.uniform1f(U.uDepthAmt, it.depthAmt);
     gl.uniform2f(U.uMouse, it.m.x, it.m.y);
+    // Damped shake of the image content: ~0.35% of the frame, gone within 0.4 s.
+    const st = now - it.shakeT;
+    if (st < 420 && !prefs.reduced) {
+      const amp = 0.0035 * Math.exp(-st / 95), w = st / 1000 * 2 * Math.PI * 17;
+      gl.uniform2f(U.uShake, amp * Math.sin(w + it.shakeA), amp * 0.7 * Math.sin(w * 1.31 + it.shakeA * 2));
+    } else gl.uniform2f(U.uShake, 0, 0);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, it.tex); gl.uniform1i(U.uTex, 0);
     gl.uniform1f(U.uHasDepth, it.depth ? 1 : 0);
     if (it.depth) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, it.depth); gl.uniform1i(U.uDepth, 1); }
@@ -248,7 +264,7 @@ export function initMedia() {
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
   } catch (e) { console.warn('Curved media off:', e); return; }
-  for (const n of ['uRect', 'uView', 'uCurve', 'uReveal', 'uTex', 'uDepth', 'uHasDepth', 'uBlur', 'uRadius', 'uZoom', 'uImgAspect', 'uOpacity', 'uMouse', 'uDepthAmt', 'uPar']) U[n] = gl.getUniformLocation(prog, n);
+  for (const n of ['uRect', 'uView', 'uCurve', 'uReveal', 'uTex', 'uDepth', 'uHasDepth', 'uBlur', 'uRadius', 'uZoom', 'uImgAspect', 'uOpacity', 'uMouse', 'uDepthAmt', 'uPar', 'uShake']) U[n] = gl.getUniformLocation(prog, n);
   buildMesh();
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   document.body.appendChild(canvas);
