@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>One Joule — Joule</title>
+  <meta name="description" content="A short scrolling story that follows a single joule of energy through a home.">
+  <link rel="canonical" href="https://alexanderlabarre.github.io/Joule/one-joule/">
+  <meta name="theme-color" content="#F5F4F0" id="meta-theme">
+  <meta property="og:title" content="One Joule — Joule">
+  <meta property="og:description" content="A short scrolling story that follows a single joule of energy through a home.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alexanderlabarre.github.io/Joule/one-joule/">
+  <meta property="og:image" content="https://alexanderlabarre.github.io/Joule/assets/art/house-evening.webp">
+  <link rel="icon" href="../assets/brand/joule-jewel-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/brand/joule-jewel-192.png">
+  <script>
+    (function () {
+      var d = document.documentElement, p = {};
+      try { p = JSON.parse(localStorage.getItem('joule.prefs') || '{}'); } catch (e) {}
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      d.dataset.theme = p.theme === 'dark' ? 'dark' : 'light';
+      d.dataset.motion = p.motion || (reduce ? 'reduced' : 'full');
+      try { if (sessionStorage.getItem('joule.seen')) d.classList.add('seen'); } catch (e) {}
+      d.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
+  <link rel="stylesheet" href="../assets/css/joule.css">
+  <script type="module" src="../assets/js/main.js"></script>
+</head>
+<body class="page-story">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="head" data-head>
+    <div class="head-bar">
+      <a class="brand" href="../" aria-label="Joule, home">
+        <img class="brand-jewel" src="../assets/brand/joule-jewel-64.png" alt="" width="64" height="64">
+        <span class="j-word" aria-hidden="true"></span>
+      </a>
+      <nav class="primary" aria-label="Main">
+        <ul>
+          <li><button type="button" class="nav-btn" data-mega="products" aria-expanded="false" aria-controls="mega-products">Products</button></li>
+          <li><button type="button" class="nav-btn" data-mega="tools" aria-expanded="false" aria-controls="mega-tools">Tools</button></li>
+          <li><button type="button" class="nav-btn" data-mega="company" aria-expanded="false" aria-controls="mega-company">Company</button></li>
+        </ul>
+      </nav>
+      <div class="head-actions">
+        <button type="button" class="icon-btn" data-settings-btn aria-label="Display and sound settings" aria-expanded="false" aria-controls="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>
+        </button>
+        <a class="btn btn-ink btn-sm btn-contact" href="../#contact"><span class="label">Contact</span></a>
+        <button type="button" class="menu-btn" data-menu-btn aria-label="Open menu" aria-expanded="false" aria-controls="mega-wrap"><span></span><span></span></button>
+      </div>
+    </div>
+
+    <div class="mega" id="mega-wrap" data-mega-wrap>
+      <div class="mega-inner" data-mega-inner>
+        <section class="mega-panel" id="mega-products" data-panel="products" aria-label="Products" hidden>
+          <p class="mega-kicker">Products</p>
+          <ul class="mega-links">
+            <li><a href="../products/#solar-kit"><span class="ml-title">Plug-in solar kit</span><span class="tag tag-dev">In development</span><span class="ml-desc">A small panel for a balcony, wall or garden that plugs into an outlet.</span></a></li>
+            <li><a href="../products/#battery"><span class="ml-title">Home battery</span><span class="tag tag-plan">Planned</span><span class="ml-desc">Keep midday sunlight for the evening.</span></a></li>
+            <li><a href="../products/#energy-management"><span class="ml-title">Energy management</span><span class="tag tag-plan">Planned</span><span class="ml-desc">One calm view of what your home makes and uses.</span></a></li>
+            <li><a href="../products/#future"><span class="ml-title">Beyond</span><span class="tag tag-explore">Exploring</span><span class="ml-desc">Distribution, appliances and new energy technology.</span></a></li>
+          </ul>
+          <a class="mega-feature" href="../products/">
+            <img src="../assets/art/detail-panels-sm.webp" alt="Concept render of two plug-in solar panels hung on a roof-terrace railing" width="600" height="450" loading="lazy">
+            <span class="mf-text"><span>See the roadmap</span><small>Concept render</small></span>
+          </a>
+        </section>
+        <section class="mega-panel" id="mega-tools" data-panel="tools" aria-label="Tools" hidden>
+          <p class="mega-kicker">Tools</p>
+          <ul class="mega-links">
+            <li><a href="../#demo"><span class="ml-title">10-second solar demo</span><span class="tag tag-live">Try it</span><span class="ml-desc">One button, one balcony, a clearly explained estimate.</span></a></li>
+            <li><a href="../tools/#estimator"><span class="ml-title">Solar estimator</span><span class="tag tag-dev">In development</span><span class="ml-desc">The full tool for your own address and setup.</span></a></li>
+            <li><a href="../tools/#converter"><span class="ml-title">Joule converter</span><span class="tag tag-live">Available</span><span class="ml-desc">Energy in joules, kilowatt-hours and everyday terms.</span></a></li>
+            <li><a href="../one-joule/"><span class="ml-title">One Joule</span><span class="tag">Story</span><span class="ml-desc">Follow a single joule through a home.</span></a></li>
+          </ul>
+          <a class="mega-feature" href="../#demo">
+            <img src="../assets/art/balcony-sm.webp" alt="Concept render of a plug-in solar panel on an apartment balcony railing" width="800" height="550" loading="lazy">
+            <span class="mf-text"><span>Calculate a balcony’s energy</span><small>Illustrative estimate</small></span>
+          </a>
+        </section>
+        <section class="mega-panel" id="mega-company" data-panel="company" aria-label="Company" hidden>
+          <p class="mega-kicker">Company</p>
+          <ul class="mega-links">
+            <li><a href="../company/#about"><span class="ml-title">About Joule</span><span class="ml-desc">Who we are and why energy.</span></a></li>
+            <li><a href="../company/#approach"><span class="ml-title">Approach</span><span class="ml-desc">Simple products, honest numbers.</span></a></li>
+            <li><a href="../company/#progress"><span class="ml-title">Progress</span><span class="ml-desc">What is done, what is next, what is later.</span></a></li>
+            <li><a href="../#contact"><span class="ml-title">Contact</span><span class="ml-desc">connect.joule@gmail.com</span></a></li>
+          </ul>
+          <a class="mega-feature" href="../company/">
+            <img src="../assets/art/house-evening-sm.webp" alt="Concept render of a home at dusk with its windows lit" width="800" height="500" loading="lazy">
+            <span class="mf-text"><span>Our story so far</span><small>Concept render</small></span>
+          </a>
+        </section>
+        <div class="mobile-extras">
+          <a class="btn btn-ink btn-lg" href="../#contact"><span class="label">Contact Joule</span></a>
+          <div class="set-row"><span>Appearance</span><div class="seg"><button type="button" data-pref="theme" data-value="light">Light</button><button type="button" data-pref="theme" data-value="dark">Dark</button></div></div>
+          <div class="set-row"><span>Motion</span><div class="seg"><button type="button" data-pref="motion" data-value="full">Full</button><button type="button" data-pref="motion" data-value="reduced">Reduced</button></div></div>
+          <div class="set-row"><span>Sound</span><div class="seg"><button type="button" data-pref="sound" data-value="false">Off</button><button type="button" data-pref="sound" data-value="true">On</button></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings" id="settings" role="group" aria-label="Display and sound" hidden>
+      <div class="set-row"><span>Appearance</span><div class="seg"><button type="button" data-pref="theme" data-value="light">Light</button><button type="button" data-pref="theme" data-value="dark">Dark</button></div></div>
+      <div class="set-row"><span>Motion</span><div class="seg"><button type="button" data-pref="motion" data-value="full">Full</button><button type="button" data-pref="motion" data-value="reduced">Reduced</button></div></div>
+      <div class="set-row"><span>Sound</span><div class="seg"><button type="button" data-pref="sound" data-value="false">Off</button><button type="button" data-pref="sound" data-value="true">On</button></div></div>
+    </div>
+  </header>
+  <div class="scrim" data-scrim></div>
+  <div class="sky" aria-hidden="true"><div class="sun"></div></div>
+
+  <main id="main" data-thread>
+    <section class="beat beat-intro" id="start" data-spy="One joule">
+      <span class="node node-start" data-node style="--x:50%; --y:72%"><i></i></span>
+      <p class="kicker" data-reveal>A short story</p>
+      <h1 class="display" data-split>This is one joule.</h1>
+      <p class="lede" data-reveal style="--d:.2s">A tiny, exact amount of energy. Scroll to follow it through a home.</p>
+    </section>
+
+    <section class="beat" id="sun" data-spy="Sunlight">
+      <span class="node" data-node style="--x:80%; --y:50%"><i></i></span>
+      <div class="beat-text">
+        <p class="beat-k" data-reveal>It starts as sunlight</p>
+        <p class="beat-big" data-split>About a thousandth of a second of midday sun, landing on one square metre.</p>
+        <p class="beat-note" data-reveal>Clear midday sunlight delivers roughly 1,000 joules per second to each square metre of ground.</p>
+      </div>
+      <div class="meter" data-reveal aria-hidden="true"><span class="meter-l">0.001 s</span><span class="meter-bar"><i style="--w:.1%"></i></span><span class="meter-r">1 s</span></div>
+    </section>
+
+    <section class="beat beat-right" id="panel" data-spy="The panel">
+      <span class="node" data-node style="--x:20%; --y:50%"><i></i></span>
+      <div class="beat-text">
+        <p class="beat-k" data-reveal>A panel catches it</p>
+        <p class="beat-big" data-split>A typical solar panel turns about a fifth of the sunlight into electricity.</p>
+        <p class="beat-note" data-reveal>So one joule of electricity takes about five joules of sunlight. The rest warms the panel.</p>
+      </div>
+      <div class="split-five" data-reveal aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="beat" id="apple" data-spy="Lift">
+      <span class="node" data-node style="--x:80%; --y:50%"><i></i></span>
+      <div class="beat-text">
+        <p class="beat-k" data-reveal>What can it do?</p>
+        <p class="beat-big" data-split>Lift an apple one metre.</p>
+        <p class="beat-note" data-reveal>A 102 g apple, raised 1 m against gravity, gains almost exactly one joule.</p>
+      </div>
+    </section>
+
+    <section class="beat beat-right" id="led" data-spy="Light">
+      <span class="node node-led" data-node style="--x:20%; --y:50%"><i></i></span>
+      <div class="beat-text">
+        <p class="beat-k" data-reveal>Or</p>
+        <p class="beat-big" data-split>Keep a small LED lit for one second.</p>
+        <p class="beat-note" data-reveal>A 1 watt LED uses one joule every second. Watch the dot: that’s the glow the thread gives each stop.</p>
+      </div>
+      <div class="meter" data-reveal aria-hidden="true"><span class="meter-l">1 s</span><span class="meter-bar"><i style="--w:100%"></i></span><span class="meter-r">1 s</span></div>
+    </section>
+
+    <section class="beat" id="phone" data-spy="Phone">
+      <span class="node" data-node style="--x:80%; --y:50%"><i></i></span>
+      <div class="beat-text">
+        <p class="beat-k" data-reveal>Or</p>
+        <p class="beat-big" data-split>Run a phone for about half a second.</p>
+        <p class="beat-note" data-reveal>A phone in use draws around 2 watts. A full charge holds about 54,000 joules.</p>
+      </div>
+      <div class="meter" data-reveal aria-hidden="true"><span class="meter-l">0.5 s</span><span class="meter-bar"><i style="--w:50%"></i></span><span class="meter-r">1 s</span></div>
+    </section>
+
+    <section class="beat beat-right" id="kettle" data-spy="Kettle">
+      <span class="node" data-node style="--x:20%; --y:50%"><i></i></span>
+      <div class="beat-text">
+        <p class="beat-k" data-reveal>But a kettle</p>
+        <p class="beat-big" data-split>uses it up in half a thousandth of a second.</p>
+        <p class="beat-note" data-reveal>A 2,000 watt kettle spends 2,000 joules every second.</p>
+      </div>
+      <div class="meter" data-reveal aria-hidden="true"><span class="meter-l">0.0005 s</span><span class="meter-bar"><i style="--w:.05%"></i></span><span class="meter-r">1 s</span></div>
+    </section>
+
+    <section class="beat beat-home" id="home" data-spy="A home">
+      <span class="node node-end" data-node style="--x:50%; --y:18%"><i></i></span>
+      <div class="beat-text center">
+        <p class="beat-k" data-reveal>And a whole home</p>
+        <p class="beat-big" data-split>uses about 1,200 of them every second.</p>
+        <p class="beat-note" data-reveal>An average US home uses around 10,500 kWh a year, or roughly 1.2 kilowatts, day and night.</p>
+      </div>
+      <div class="swarm" aria-hidden="true" data-reveal></div>
+      <div class="beat-end" data-reveal>
+        <p class="body center">Energy is made of many small, exact pieces. That’s why we’re called Joule.</p>
+        <div class="cta-row center">
+          <a class="btn btn-aqua" href="../#demo"><span class="label">See what a balcony could make</span></a>
+          <a class="btn btn-ghost" href="../"><span class="label">Back to Joule</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="foot-top">
+      <a class="foot-brand" href="../" aria-label="Joule, home">
+        <img src="../assets/brand/joule-jewel-192.png" alt="" width="192" height="192">
+        <span class="j-word" aria-hidden="true"></span>
+      </a>
+      <p class="foot-line">Energy, made simple.</p>
+    </div>
+    <div class="foot-cols">
+      <div><p>Products</p><ul><li><a href="../products/#solar-kit">Plug-in solar kit</a></li><li><a href="../products/#battery">Home battery</a></li><li><a href="../products/#energy-management">Energy management</a></li><li><a href="../products/#future">Beyond</a></li></ul></div>
+      <div><p>Tools</p><ul><li><a href="../#demo">Solar demo</a></li><li><a href="../tools/#estimator">Solar estimator</a></li><li><a href="../tools/#converter">Joule converter</a></li><li><a href="../one-joule/">One Joule</a></li></ul></div>
+      <div><p>Company</p><ul><li><a href="../company/#about">About</a></li><li><a href="../company/#approach">Approach</a></li><li><a href="../company/#progress">Progress</a></li><li><a href="mailto:connect.joule@gmail.com">connect.joule@gmail.com</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <p>© 2026 Joule. Images marked “concept” are computer-generated illustrations, not photographs of products.</p>
+      <p>Nothing on this site is for sale yet.</p>
+    </div>
+  </footer>
+</body>
+</html>
+

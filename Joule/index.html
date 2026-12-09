@@ -3,461 +3,394 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Joule — Energy, refined.</title>
-  <meta name="description" content="Joule is an early-stage energy technology company founded by Alexander LaBarre. We're researching accessible, small-scale solar for homes.">
+  <title>Joule — Energy, made simple</title>
+  <meta name="description" content="Joule is a new energy technology company, starting with plug-in solar and building toward storage, home energy management and more.">
   <link rel="canonical" href="https://alexanderlabarre.github.io/Joule/">
-  <meta name="theme-color" content="#F6F9F9" id="meta-theme">
-  <meta property="og:title" content="Joule — Energy, refined.">
-  <meta property="og:description" content="An energy technology company in its research stage, starting with small-scale solar for homes.">
+  <meta name="theme-color" content="#F5F4F0" id="meta-theme">
+  <meta property="og:title" content="Joule — Energy, made simple">
+  <meta property="og:description" content="Joule is a new energy technology company, starting with plug-in solar and building toward storage, home energy management and more.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alexanderlabarre.github.io/Joule/">
-  <meta property="og:image" content="https://alexanderlabarre.github.io/Joule/assets/brand/joule-jewel.png">
+  <meta property="og:image" content="https://alexanderlabarre.github.io/Joule/assets/art/house-evening.webp">
   <link rel="icon" href="assets/brand/joule-jewel-64.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/joule-jewel-192.png">
   <script>
-    /* Apply saved preferences before first paint so there is no theme flash. */
     (function () {
       var d = document.documentElement, p = {};
       try { p = JSON.parse(localStorage.getItem('joule.prefs') || '{}'); } catch (e) {}
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       d.dataset.theme = p.theme === 'dark' ? 'dark' : 'light';
       d.dataset.motion = p.motion || (reduce ? 'reduced' : 'full');
-      d.dataset.effects = p.effects || 'high';
+      try { if (sessionStorage.getItem('joule.seen')) d.classList.add('seen'); } catch (e) {}
       d.classList.add('js');
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap">
-  <link rel="preload" as="image" href="assets/brand/joule-jewel.webp" type="image/webp">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
   <link rel="stylesheet" href="assets/css/joule.css">
   <script type="module" src="assets/js/main.js"></script>
 </head>
-<body>
-  <!-- Wordmark (concept #6). See README: replace with the original vector file when available. -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="s-word" viewBox="320 132 1360 236">
-      <path d="M324 364c14-27 30-50 60-53h46c31 0 55-20 55-50V152c0-8 6-14 14-14h51v124c0 60-45 102-112 102z"/>
-      <path fill-rule="evenodd" d="M725 138c78 0 140 50 140 113s-62 113-140 113-140-50-140-113 62-113 140-113zm0 46c-44 0-79 30-79 67s35 67 79 67 79-30 79-67-35-67-79-67z"/>
-      <path d="M900 152c0-8 6-14 14-14h51v102c0 48 26 78 67 78s68-30 68-78V152c0-8 6-14 14-14h51v102c0 75-55 124-133 124s-132-49-132-124z"/>
-      <path d="M1210 152c0-8 6-14 14-14h51v124c0 29 21 49 50 49h53c30 3 46 26 60 53h-168c-35 0-60-27-60-64z"/>
-      <path d="M1432 138h244c-13 28-25 50-50 52h-146c-27 0-45-22-48-52z"/>
-      <path d="M1440 228h221c0 28-12 50-38 50h-135c-28 0-46-21-48-50z"/>
-      <path d="M1453 315h223v49h-175c-27 0-46-20-48-49z"/>
-    </symbol>
-  </svg>
-
+<body class="page-home">
+  <div class="loader" data-loader aria-hidden="true">
+    <div class="loader-mark">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="trk"/><circle cx="60" cy="60" r="54" class="val" pathLength="100" data-loader-ring/></svg>
+      <img src="assets/brand/joule-jewel-192.png" alt="" width="192" height="192">
+    </div>
+    <p class="loader-n"><span data-loader-n>0.00</span> J</p>
+  </div>
   <a class="skip" href="#main">Skip to content</a>
-  <canvas class="warp-layer" data-warp-layer aria-hidden="true"></canvas>
-
-  <!-- ============ Navigation ============ -->
-  <header class="nav" data-nav>
-    <div class="nav-bar">
-      <a class="nav-brand" href="#top" aria-label="Joule, back to top">
-        <img class="nav-mark" src="assets/brand/joule-jewel-64.png" srcset="assets/brand/joule-jewel-64.png 1x, assets/brand/joule-jewel-192.png 3x" alt="" width="32" height="32">
-        <svg class="nav-word" aria-hidden="true"><use href="#s-word"/></svg>
+  <header class="head" data-head>
+    <div class="head-bar">
+      <a class="brand" href="" aria-label="Joule, home">
+        <img class="brand-jewel" src="assets/brand/joule-jewel-64.png" alt="" width="64" height="64">
+        <span class="j-word" aria-hidden="true"></span>
       </a>
-
-      <nav class="nav-links" aria-label="Primary">
-        <span class="nav-pill" aria-hidden="true"></span>
-        <button class="nav-link" type="button" data-menu="technology" aria-expanded="false" aria-controls="panel-technology">Technology</button>
-        <button class="nav-link" type="button" data-menu="mission" aria-expanded="false" aria-controls="panel-mission">Mission</button>
-        <button class="nav-link" type="button" data-menu="company" aria-expanded="false" aria-controls="panel-company">Company</button>
-        <a class="nav-link" href="#contact" data-nav-plain>Contact</a>
+      <nav class="primary" aria-label="Main">
+        <ul>
+          <li><button type="button" class="nav-btn" data-mega="products" aria-expanded="false" aria-controls="mega-products">Products</button></li>
+          <li><button type="button" class="nav-btn" data-mega="tools" aria-expanded="false" aria-controls="mega-tools">Tools</button></li>
+          <li><button type="button" class="nav-btn" data-mega="company" aria-expanded="false" aria-controls="mega-company">Company</button></li>
+        </ul>
       </nav>
-
-      <div class="nav-actions">
-        <button class="icon-btn" type="button" data-settings-toggle aria-expanded="false" aria-controls="settings" aria-label="Display settings">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/></svg>
+      <div class="head-actions">
+        <button type="button" class="icon-btn" data-settings-btn aria-label="Display and sound settings" aria-expanded="false" aria-controls="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>
         </button>
-        <button class="icon-btn nav-burger" type="button" data-burger aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-          <span></span><span></span>
-        </button>
+        <a class="btn btn-ink btn-sm btn-contact" href="#contact"><span class="label">Contact</span></a>
+        <button type="button" class="menu-btn" data-menu-btn aria-label="Open menu" aria-expanded="false" aria-controls="mega-wrap"><span></span><span></span></button>
       </div>
     </div>
 
-    <!-- Mega menu (desktop). Inactive panels are inert: not focusable, hidden from assistive tech. -->
-    <div class="mega" data-mega inert>
-      <div class="mega-inner">
-        <section class="mega-panel" id="panel-technology" data-panel="technology" aria-label="Technology" inert>
-          <div class="mega-cols">
-            <div class="mega-list">
-              <p class="mega-label">The energy ecosystem</p>
-              <a class="mega-item" href="#research" data-preview="generate">
-                <img class="mega-thumb" src="assets/art/generate.svg" alt="" width="56" height="45">
-                <span><strong>Generation</strong><small>Small-scale residential solar</small></span>
-                <span class="chip chip-now">Researching</span>
-              </a>
-              <a class="mega-item" href="#vision" data-preview="store">
-                <img class="mega-thumb" src="assets/art/store.svg" alt="" width="56" height="45">
-                <span><strong>Storage</strong><small>Keeping sunlight for later</small></span>
-                <span class="chip chip-explore">Exploring</span>
-              </a>
-              <a class="mega-item" href="#vision" data-preview="distribute">
-                <img class="mega-thumb" src="assets/art/distribute.svg" alt="" width="56" height="45">
-                <span><strong>Distribution</strong><small>Energy shared between homes</small></span>
-                <span class="chip chip-later">Long-term</span>
-              </a>
-              <a class="mega-item" href="#vision" data-preview="consume">
-                <img class="mega-thumb" src="assets/art/consume.svg" alt="" width="56" height="45">
-                <span><strong>Consumption</strong><small>Lighting, appliances, control</small></span>
-                <span class="chip chip-later">Long-term</span>
-              </a>
-            </div>
-            <a class="mega-preview" href="#home-energy" data-preview-card>
-              <img class="mega-preview-art" data-preview-art src="assets/art/generate.svg" alt="">
-              <span class="mega-preview-text">
-                <strong data-preview-title>Generation · Researching</strong>
-                <small data-preview-body>Accessible, small-scale solar that a household can own.</small>
-              </span>
-            </a>
-          </div>
+    <div class="mega" id="mega-wrap" data-mega-wrap>
+      <div class="mega-inner" data-mega-inner>
+        <section class="mega-panel" id="mega-products" data-panel="products" aria-label="Products" hidden>
+          <p class="mega-kicker">Products</p>
+          <ul class="mega-links">
+            <li><a href="products/#solar-kit"><span class="ml-title">Plug-in solar kit</span><span class="tag tag-dev">In development</span><span class="ml-desc">A small panel for a balcony, wall or garden that plugs into an outlet.</span></a></li>
+            <li><a href="products/#battery"><span class="ml-title">Home battery</span><span class="tag tag-plan">Planned</span><span class="ml-desc">Keep midday sunlight for the evening.</span></a></li>
+            <li><a href="products/#energy-management"><span class="ml-title">Energy management</span><span class="tag tag-plan">Planned</span><span class="ml-desc">One calm view of what your home makes and uses.</span></a></li>
+            <li><a href="products/#future"><span class="ml-title">Beyond</span><span class="tag tag-explore">Exploring</span><span class="ml-desc">Distribution, appliances and new energy technology.</span></a></li>
+          </ul>
+          <a class="mega-feature" href="products/">
+            <img src="assets/art/detail-panels-sm.webp" alt="Concept render of two plug-in solar panels hung on a roof-terrace railing" width="600" height="450" loading="lazy">
+            <span class="mf-text"><span>See the roadmap</span><small>Concept render</small></span>
+          </a>
         </section>
-        <section class="mega-panel" id="panel-mission" data-panel="mission" aria-label="Mission" inert>
-          <div class="mega-cols">
-            <div class="mega-list">
-              <p class="mega-label">Why Joule exists</p>
-              <a class="mega-item" href="#mission"><span><strong>Why home energy</strong><small>Making energy closer to where it's used</small></span></a>
-              <a class="mega-item" href="#research"><span><strong>Our current research</strong><small>Small-scale residential solar</small></span></a>
-              <a class="mega-item" href="#home-energy"><span><strong>Interactive energy model</strong><small>Watch a home's energy move</small></span></a>
-              <a class="mega-item" href="#roadmap"><span><strong>Roadmap</strong><small>Now, next, and later</small></span></a>
-            </div>
-            <a class="mega-preview mega-preview-quote" href="#mission">
-              <span class="mega-quote">“More energy should be made, stored and used right at home.”</span>
-            </a>
-          </div>
+        <section class="mega-panel" id="mega-tools" data-panel="tools" aria-label="Tools" hidden>
+          <p class="mega-kicker">Tools</p>
+          <ul class="mega-links">
+            <li><a href="#demo"><span class="ml-title">10-second solar demo</span><span class="tag tag-live">Try it</span><span class="ml-desc">One button, one balcony, a clearly explained estimate.</span></a></li>
+            <li><a href="tools/#estimator"><span class="ml-title">Solar estimator</span><span class="tag tag-dev">In development</span><span class="ml-desc">The full tool for your own address and setup.</span></a></li>
+            <li><a href="tools/#converter"><span class="ml-title">Joule converter</span><span class="tag tag-live">Available</span><span class="ml-desc">Energy in joules, kilowatt-hours and everyday terms.</span></a></li>
+            <li><a href="one-joule/"><span class="ml-title">One Joule</span><span class="tag">Story</span><span class="ml-desc">Follow a single joule through a home.</span></a></li>
+          </ul>
+          <a class="mega-feature" href="#demo">
+            <img src="assets/art/balcony-sm.webp" alt="Concept render of a plug-in solar panel on an apartment balcony railing" width="800" height="550" loading="lazy">
+            <span class="mf-text"><span>Calculate a balcony’s energy</span><small>Illustrative estimate</small></span>
+          </a>
         </section>
-        <section class="mega-panel" id="panel-company" data-panel="company" aria-label="Company" inert>
-          <div class="mega-cols">
-            <div class="mega-list">
-              <p class="mega-label">Company</p>
-              <a class="mega-item" href="#about"><span><strong>About Joule</strong><small>Who we are and where we stand</small></span></a>
-              <a class="mega-item" href="#contact"><span><strong>Contact</strong><small>connect.joule@gmail.com</small></span></a>
-              <a class="mega-item" href="/"><span><strong>Alexander LaBarre ↗</strong><small>The founder's personal site</small></span></a>
-            </div>
-            <a class="mega-preview mega-preview-status" href="#roadmap">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span class="mega-preview-text"><strong>Pre-launch</strong><small>Joule is in its research stage. There are no products for sale.</small></span>
-            </a>
-          </div>
+        <section class="mega-panel" id="mega-company" data-panel="company" aria-label="Company" hidden>
+          <p class="mega-kicker">Company</p>
+          <ul class="mega-links">
+            <li><a href="company/#about"><span class="ml-title">About Joule</span><span class="ml-desc">Who we are and why energy.</span></a></li>
+            <li><a href="company/#approach"><span class="ml-title">Approach</span><span class="ml-desc">Simple products, honest numbers.</span></a></li>
+            <li><a href="company/#progress"><span class="ml-title">Progress</span><span class="ml-desc">What is done, what is next, what is later.</span></a></li>
+            <li><a href="#contact"><span class="ml-title">Contact</span><span class="ml-desc">connect.joule@gmail.com</span></a></li>
+          </ul>
+          <a class="mega-feature" href="company/">
+            <img src="assets/art/house-evening-sm.webp" alt="Concept render of a home at dusk with its windows lit" width="800" height="500" loading="lazy">
+            <span class="mf-text"><span>Our story so far</span><small>Concept render</small></span>
+          </a>
         </section>
+        <div class="mobile-extras">
+          <a class="btn btn-ink btn-lg" href="#contact"><span class="label">Contact Joule</span></a>
+          <div class="set-row"><span>Appearance</span><div class="seg"><button type="button" data-pref="theme" data-value="light">Light</button><button type="button" data-pref="theme" data-value="dark">Dark</button></div></div>
+          <div class="set-row"><span>Motion</span><div class="seg"><button type="button" data-pref="motion" data-value="full">Full</button><button type="button" data-pref="motion" data-value="reduced">Reduced</button></div></div>
+          <div class="set-row"><span>Sound</span><div class="seg"><button type="button" data-pref="sound" data-value="false">Off</button><button type="button" data-pref="sound" data-value="true">On</button></div></div>
+        </div>
       </div>
+    </div>
+
+    <div class="settings" id="settings" role="group" aria-label="Display and sound" hidden>
+      <div class="set-row"><span>Appearance</span><div class="seg"><button type="button" data-pref="theme" data-value="light">Light</button><button type="button" data-pref="theme" data-value="dark">Dark</button></div></div>
+      <div class="set-row"><span>Motion</span><div class="seg"><button type="button" data-pref="motion" data-value="full">Full</button><button type="button" data-pref="motion" data-value="reduced">Reduced</button></div></div>
+      <div class="set-row"><span>Sound</span><div class="seg"><button type="button" data-pref="sound" data-value="false">Off</button><button type="button" data-pref="sound" data-value="true">On</button></div></div>
     </div>
   </header>
-  <div class="nav-scrim" data-scrim aria-hidden="true"></div>
+  <div class="scrim" data-scrim></div>
+  <div class="sky" aria-hidden="true"><div class="sun"></div></div>
 
-  <!-- Mobile menu -->
-  <div class="mobile-menu" id="mobile-menu" data-mobile-menu inert>
-    <nav aria-label="Mobile">
-      <p class="mega-label">Technology</p>
-      <a href="#research">Current solar research</a>
-      <a href="#home-energy">Home energy model</a>
-      <a href="#vision">Energy ecosystem</a>
-      <p class="mega-label">Mission</p>
-      <a href="#mission">Why home energy</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#joule-scale">How much is a joule?</a>
-      <p class="mega-label">Company</p>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-
-  <!-- Settings -->
-  <div class="settings" id="settings" data-settings role="dialog" aria-label="Display settings" inert>
-    <div class="settings-row">
-      <span>Appearance</span>
-      <div class="seg" role="radiogroup" aria-label="Appearance">
-        <button type="button" role="radio" data-pref="theme" data-value="light">Light</button>
-        <button type="button" role="radio" data-pref="theme" data-value="dark">Dark</button>
-      </div>
-    </div>
-    <div class="settings-row">
-      <span>Motion</span>
-      <div class="seg" role="radiogroup" aria-label="Motion">
-        <button type="button" role="radio" data-pref="motion" data-value="full">Full</button>
-        <button type="button" role="radio" data-pref="motion" data-value="reduced">Reduced</button>
-      </div>
-    </div>
-    <div class="settings-row">
-      <span>Visual effects</span>
-      <div class="seg" role="radiogroup" aria-label="Visual effects">
-        <button type="button" role="radio" data-pref="effects" data-value="high">High</button>
-        <button type="button" role="radio" data-pref="effects" data-value="low">Low</button>
-      </div>
-    </div>
-    <div class="settings-row">
-      <span>Sound</span>
-      <button type="button" class="switch" role="switch" aria-checked="false" aria-label="Sound" data-pref-toggle="sound"><span></span></button>
-    </div>
-    <p class="settings-note">Saved on this device. Low effects turns off the WebGL image warping.</p>
-  </div>
-
-  <main id="main">
-    <!-- ============ 1. Hero: what Joule is ============ -->
-    <section class="hero" id="top" data-hero>
-      <div class="hero-grid wrap">
-        <div class="hero-copy">
-          <p class="hero-badge"><span class="status-dot" aria-hidden="true"></span>Pre-launch · Research stage</p>
-          <h1 class="hero-title" data-type="hero">Energy, refined.</h1>
-          <p class="hero-sub" data-type>Joule is an energy technology company in its research stage. We're starting with accessible, small-scale solar for homes, the first step toward a complete home energy system.</p>
-          <div class="hero-cta" data-reveal style="--d:.5s">
-            <a class="btn btn-primary" href="#research" data-magnetic>Our solar research</a>
-            <a class="btn btn-ghost" href="#home-energy" data-magnetic>Try the energy model</a>
-          </div>
+  <main id="main" data-thread>
+    <section class="hero" id="top" data-spy="Joule">
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal><span class="dot"></span>Energy technology · Early stage</p>
+        <h1 class="display" data-split>Energy, made simple.</h1>
+        <p class="lede" data-reveal style="--d:.18s">Joule is a new energy technology company. We’re starting with plug-in solar, a panel you hang on a balcony and plug into the wall, and building toward batteries, home energy management and what comes after.</p>
+        <div class="cta-row" data-reveal style="--d:.28s">
+          <a class="btn btn-aqua" href="#demo"><span class="label">Try the solar demo</span></a>
+          <a class="btn btn-ghost" href="#building"><span class="label">See what we’re building</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </div>
+      </div>
+      <figure class="hero-media media" data-media data-bend data-depth="assets/art/house-morning-depth.webp" data-depth-amount="0.03" data-no-reveal>
+        <img data-hero-img src="assets/art/house-morning.webp" srcset="assets/art/house-morning-sm.webp 800w, assets/art/house-morning.webp 1600w" sizes="(max-width: 899px) 100vw, 62vw" alt="Concept render of a family home on a small green plot, with two plug-in solar panels on its roof terrace and a wall battery by the garden door" width="1600" height="1000" fetchpriority="high">
+        <figcaption class="concept">Concept render</figcaption>
+      </figure>
+      <span class="node" data-node style="--x:50%; --y:100%"><i></i></span>
+    </section>
 
-        <div class="hero-scene" data-hero-scene>
-          <svg class="orbit" viewBox="0 0 600 600" aria-hidden="true">
-            <ellipse class="orbit-ring" cx="300" cy="300" rx="270" ry="150" transform="rotate(-24 300 300)"/>
-            <ellipse class="orbit-ring orbit-ring-2" cx="300" cy="300" rx="226" ry="226"/>
-            <ellipse class="orbit-flow" cx="300" cy="300" rx="270" ry="150" transform="rotate(-24 300 300)" pathLength="100"/>
-          </svg>
-          <button class="jewel" type="button" data-jewel aria-label="Charge the jewel">
-            <img class="jewel-img" data-warp="hero" src="assets/brand/joule-jewel.webp" alt="" width="1219" height="1025" decoding="async" fetchpriority="high">
-          </button>
-          <div class="orbit-chip chip-a" data-depth="1.2"><span class="dot dot-sun"></span><span><strong>Generate</strong><small>Researching</small></span></div>
-          <div class="orbit-chip chip-b" data-depth="0.8"><span class="dot dot-store"></span><span><strong>Store</strong><small>Exploring</small></span></div>
-          <div class="orbit-chip chip-c" data-depth="1.6"><span class="dot dot-use"></span><span><strong>Use</strong><small>Long-term</small></span></div>
-          <p class="jewel-hint" data-jewel-hint aria-hidden="true"><span class="hint-ring"></span>Tap the jewel</p>
-          <p class="jewel-meter" data-jewel-meter aria-live="polite"></p>
+    <section class="idea" id="idea" data-spy="The idea">
+      <span class="node" data-node style="--x:12%; --y:6%"><i></i></span>
+      <p class="statement" data-split>Most homes could make some of their own energy. Few do, because it still feels complicated. We think it can be as easy as plugging in a lamp.</p>
+      <div class="units" data-reveal>
+        <div class="unit"><p class="unit-n">1 <span>joule</span></p><p>keeps a 1 watt LED lit for one second.</p></div>
+        <div class="unit"><p class="unit-n">54,000 <span>joules</span></p><p>charge a phone, roughly.</p></div>
+        <div class="unit"><p class="unit-n">1.4 <span>billion joules</span></p><p>is about what one balcony panel could collect in a year in Atlanta.</p></div>
+      </div>
+      <p class="units-note" data-reveal>The joule is the unit of energy, and the one we’re named after.</p>
+    </section>
+
+    <section class="solar" id="solar" data-spy="Plug-in solar">
+      <span class="node" data-node style="--x:88%; --y:4%"><i></i></span>
+      <div class="split">
+        <div class="split-copy">
+          <p class="kicker" data-reveal>First up</p>
+          <h2 class="h2" data-split>Solar that plugs in.</h2>
+          <p class="body" data-reveal>A plug-in solar kit is one or two panels and a small inverter. Mount it on a railing, a wall or in the garden, plug it into an outdoor outlet, and it feeds your home’s circuits. Whatever is running at the time, the fridge, the router, a laptop, uses that power first, so less comes from the grid.</p>
+          <ol class="steps" data-reveal>
+            <li><span>01</span><strong>Hang it.</strong> No roof work, no drilling into tiles.</li>
+            <li><span>02</span><strong>Plug it in.</strong> A standard outdoor outlet.</li>
+            <li><span>03</span><strong>Use it.</strong> Sunlight goes straight to what’s on.</li>
+          </ol>
         </div>
+        <figure class="media solar-media" data-media data-bend data-depth="assets/art/detail-panels-depth.webp">
+          <img src="assets/art/detail-panels.webp" srcset="assets/art/detail-panels-sm.webp 600w, assets/art/detail-panels.webp 1200w" sizes="(max-width: 899px) 100vw, 50vw" alt="Concept render: two plug-in solar panels hung on the outside of a roof-terrace railing above a timber-clad room" width="1200" height="900" loading="lazy">
+          <figcaption class="concept">Concept render</figcaption>
+        </figure>
+      </div>
+      <div class="facts" data-reveal>
+        <h3 class="h3">Plug-in solar at a glance</h3>
+        <table>
+          <tbody>
+            <tr><th scope="row">Typical size</th><td>300 to 800 watts, usually one or two panels</td></tr>
+            <tr><th scope="row">Installation</th><td>Railing, wall or ground mounts. No roof work.</td></tr>
+            <tr><th scope="row">Connection</th><td>A standard outdoor outlet, through a micro-inverter</td></tr>
+            <tr><th scope="row">Good for</th><td>Renters, apartments, and anyone who wants to start small</td></tr>
+            <tr><th scope="row">Rules</th><td>Differ by country and state, and are changing quickly. We’ll make them clear for every kit we offer.</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">General characteristics of plug-in solar as a category. Joule’s kit is in development and its specifications are not final.</p>
       </div>
     </section>
 
-    <!-- ============ 2. Why home energy ============ -->
-    <section class="section why" id="mission">
-      <div class="wrap why-grid">
-        <div class="why-lead">
-          <p class="kicker" data-type>Why home energy</p>
-          <p class="statement" data-type>Most energy is made far away and sent to us. We think more of it should be made, stored and used <em>right at home</em>.</p>
-        </div>
-        <ol class="why-list">
-          <li data-reveal style="--d:.05s">
-            <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="9" cy="28" r="4"/><circle cx="31" cy="28" r="4"/><path d="M13 28h14"/><circle class="hot" cx="24" cy="12" r="4"/><circle class="hot" cx="34" cy="12" r="4"/><path class="hot-line" d="M28 12h2"/></svg></span>
-            <div><h3>Closer to use</h3><p>Power made a few metres from where it's needed doesn't travel hundreds of kilometres to get there.</p></div>
-          </li>
-          <li data-reveal style="--d:.12s">
-            <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 34V18L20 8l12 10v16z"/><circle class="hot" cx="20" cy="23" r="4.5"/></svg></span>
-            <div><h3>Owned, not rented</h3><p>A system you own turns energy from a monthly bill into something you have a stake in.</p></div>
-          </li>
-          <li data-reveal style="--d:.19s">
-            <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 40 40"><rect class="hot-fill" x="6" y="26" width="7" height="8" rx="2"/><rect x="16.5" y="19" width="7" height="15" rx="2"/><rect x="27" y="10" width="7" height="24" rx="2"/></svg></span>
-            <div><h3>Starts small</h3><p>Small systems lower the cost of getting started, and can grow with a home over time.</p></div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ 3. Current research ============ -->
-    <section class="section research" id="research">
-      <div class="wrap">
-        <div class="research-panel">
-          <div class="research-copy">
-            <p class="kicker kicker-light"><span class="status-dot" aria-hidden="true"></span><span data-type>Current focus · Generation</span></p>
-            <h2 class="title" data-type>Small-scale solar, made simple.</h2>
-            <p class="lede" data-type>Our first research area is residential solar that's small enough to be affordable and simple enough to understand. These are the questions we're working on.</p>
-            <ol class="questions">
-              <li data-reveal style="--d:.05s"><span class="q-num">01</span><div><h3>How small can a useful system be?</h3><p>Exploring compact systems sized for apartments, balconies and small roofs.</p></div></li>
-              <li data-reveal style="--d:.12s"><span class="q-num">02</span><div><h3>What makes going solar hard?</h3><p>Understanding the cost, paperwork and installation steps that stop people starting.</p></div></li>
-              <li data-reveal style="--d:.19s"><span class="q-num">03</span><div><h3>How should a home see its energy?</h3><p>Designing clear ways to understand what a system produces and where it goes.</p></div></li>
-            </ol>
-          </div>
-          <figure class="research-art">
-            <img data-warp src="assets/art/generate.svg" alt="Concept illustration of a small solar panel on a platform under the sun" width="400" height="320">
-            <figcaption class="concept-tag">Concept illustration</figcaption>
+    <section class="demo" id="demo" data-spy="Solar demo" data-demo>
+      <span class="node" data-node style="--x:6%; --y:10%"><i></i></span>
+      <header class="sec-head">
+        <p class="kicker" data-reveal>10-second demo</p>
+        <h2 class="h2" data-split>How much could a balcony make?</h2>
+        <p class="body" data-reveal>Everything is set up. Press the button.</p>
+      </header>
+      <div class="demo-grid">
+        <div class="demo-stage" data-demo-stage>
+          <figure class="media demo-media" data-media data-depth="assets/art/balcony-depth.webp" data-depth-amount="0.018">
+            <img src="assets/art/balcony.webp" srcset="assets/art/balcony-sm.webp 800w, assets/art/balcony.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="Concept render of an apartment balcony with one plug-in solar panel hung on the railing, a small table, a chair and plants" width="1600" height="1100" loading="lazy">
+            <figcaption class="concept">Concept render</figcaption>
           </figure>
+          <svg class="demo-sky" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+            <path data-demo-arc d="M 40 290 Q 500 -150 960 290" class="arc"/>
+          </svg>
+          <div class="demo-sun" data-demo-sun aria-hidden="true"></div>
+          <div class="panel-glint" aria-hidden="true"></div>
+        </div>
+        <div class="demo-panel">
+          <ul class="preset" aria-label="Preset">
+            <li><span>Panel</span><strong>400 W</strong></li>
+            <li><span>Mounted</span><strong>South-facing railing</strong></li>
+            <li><span>Place</span><strong>Atlanta, Georgia</strong></li>
+            <li><span>Electricity</span><strong>$0.15 per kWh</strong></li>
+          </ul>
+          <button type="button" class="btn btn-aqua btn-lg btn-run" data-demo-run><span class="label">Calculate energy</span><span class="prog" aria-hidden="true"></span></button>
+          <div class="result" data-demo-result hidden aria-live="polite">
+            <p class="r-main"><span class="r-n" data-kwh>0</span> <span class="r-u">kWh a year</span></p>
+            <p class="r-sub">That’s about <strong><span data-gj>0</span> billion joules</strong>, and roughly <strong>$<span data-usd>0</span> a year</strong> off an electricity bill.</p>
+            <a class="btn btn-ghost btn-sm" href="tools/#estimator"><span class="label">Full solar estimator</span><span class="tag tag-dev">In development</span></a>
+          </div>
+          <details class="how">
+            <summary>How this estimate works</summary>
+            <p>Panel size (0.4 kW) × 1,400 kWh per kW per year, typical for Atlanta at the best angle × 0.78 for a steep railing angle × 0.86 for inverter, wiring and heat losses ≈ 376 kWh, shown rounded. Savings assume every kWh replaces grid power at $0.15. Real results depend on shade, weather, the exact angle, your rate, and whether the power is used when it’s made. This is an illustration, not a quote.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- ============ 4. Interactive model ============ -->
-    <section class="section demo" id="home-energy">
-      <div class="wrap">
-        <header class="section-head section-head-split">
-          <div>
-            <p class="kicker" data-type>Interactive model</p>
-            <h2 class="title" data-type>See how a home's energy moves.</h2>
+    <section class="day" id="day" data-spy="A day">
+      <span class="node" data-node style="--x:92%; --y:6%"><i></i></span>
+      <header class="sec-head">
+        <p class="kicker" data-reveal>One house, one day</p>
+        <h2 class="h2" data-split>Where the sunlight goes.</h2>
+      </header>
+      <div class="acc" data-accordion data-reveal>
+        <article class="acc-item t-morning is-open" data-acc-item>
+          <button type="button" class="acc-btn" data-acc-btn aria-expanded="true" aria-controls="acc-1"><span class="acc-time">07:00</span><span class="acc-title">Morning</span></button>
+          <div class="acc-body" id="acc-1">
+            <img src="assets/art/house-morning-sm.webp" alt="" width="800" height="500" loading="lazy">
+            <p>The panels wake up. The first light covers the fridge, the router and the coffee machine.</p>
           </div>
-          <p class="lede" data-type>Sunlight, panels, a battery, your appliances and the grid. Pick a scenario, drag through the day, or cut the grid and watch the energy reroute.</p>
-        </header>
-
-        <div class="demo-shell" data-demo data-reveal>
-          <div class="demo-stage">
-            <div class="demo-scene">
-              <svg class="scene-svg" data-scene viewBox="70 26 870 640" role="img" aria-label="Isometric illustration of a home with concept solar panels, a concept battery, a heat pump, an electric car and a grid connection, with animated energy flows"></svg>
-              <p class="scene-banner" data-scene-banner aria-hidden="true"></p>
-            </div>
-            <div class="demo-readouts" aria-live="polite">
-              <div class="readout r-solar"><span>Solar</span><strong data-r-solar>0.0 kW</strong></div>
-              <div class="readout r-home"><span>Home</span><strong data-r-home>0.0 kW</strong></div>
-              <div class="readout r-batt"><span>Battery</span><strong data-r-batt>0%</strong><small data-r-batt-sub></small></div>
-              <div class="readout r-grid"><span>Grid</span><strong data-r-grid>0.0 kW</strong><small data-r-grid-sub></small></div>
-            </div>
+        </article>
+        <article class="acc-item t-noon" data-acc-item>
+          <button type="button" class="acc-btn" data-acc-btn aria-expanded="false" aria-controls="acc-2"><span class="acc-time">13:00</span><span class="acc-title">Midday</span></button>
+          <div class="acc-body" id="acc-2">
+            <img src="assets/art/house-noon-sm.webp" alt="" width="800" height="500" loading="lazy">
+            <p>Peak sunlight. A small system can cover a home’s steady background use, and sometimes more than it needs.</p>
           </div>
-
-          <div class="demo-controls">
-            <div class="demo-presets" role="radiogroup" aria-label="Scenario">
-              <button type="button" role="radio" data-preset="noon">Sunny noon</button>
-              <button type="button" role="radio" data-preset="evening">Evening</button>
-              <button type="button" role="radio" data-preset="cloudy">Cloudy day</button>
-              <button type="button" role="radio" data-preset="outage">Grid outage</button>
-            </div>
-
-            <div class="demo-time">
-              <button class="round-btn play" type="button" data-play aria-label="Play the day">
-                <svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M8 5.5v13l10-6.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M8 5.5v13M16 5.5v13"/></svg>
-              </button>
-              <label class="slider">
-                <span class="slider-label">Time of day <output data-time-out>1:00 PM</output></span>
-                <input type="range" min="0" max="24" step="0.05" value="13" data-time aria-label="Time of day">
-              </label>
-            </div>
-
-            <details class="demo-more" data-demo-more open>
-              <summary>Appliances &amp; conditions</summary>
-              <div class="demo-loads" role="group" aria-label="Appliances and conditions">
-                <button type="button" class="load" data-load="lights" aria-pressed="false"><span class="load-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V17h5v-1.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3zM10 20.5h4"/></svg></span><span>Lights<small>0.3 kW</small></span></button>
-                <button type="button" class="load" data-load="fridge" aria-pressed="true"><span class="load-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M6 10h12M9.5 5.5v2M9.5 13v3"/></svg></span><span>Fridge<small>0.15 kW</small></span></button>
-                <button type="button" class="load" data-load="heat" aria-pressed="false"><span class="load-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg></span><span>Heat pump<small>2.0 kW</small></span></button>
-                <button type="button" class="load" data-load="ev" aria-pressed="false"><span class="load-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3.5l2-5h12l2 5V16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 12.5h16M7 17v2M17 17v2"/></svg></span><span>EV charging<small>7.2 kW</small></span></button>
-                <button type="button" class="load load-toggle" data-cloud aria-pressed="false"><span class="load-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg></span><span>Clouds<small>Less sun</small></span></button>
-                <button type="button" class="load load-toggle" data-outage-toggle aria-pressed="false"><span class="load-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg></span><span>Grid<small data-grid-state>Connected</small></span></button>
-              </div>
-            </details>
-
-            <p class="demo-caption" data-caption aria-live="polite"></p>
-            <p class="demo-note">Illustrative model, not a Joule product. Panels and battery are concepts. Assumes a 5 kW solar array, a 13.5 kWh battery, and about 0.3 kW of always-on use. Real systems vary.</p>
+        </article>
+        <article class="acc-item t-evening" data-acc-item>
+          <button type="button" class="acc-btn" data-acc-btn aria-expanded="false" aria-controls="acc-3"><span class="acc-time">19:00</span><span class="acc-title">Evening</span></button>
+          <div class="acc-body" id="acc-3">
+            <img src="assets/art/house-evening-sm.webp" alt="" width="800" height="500" loading="lazy">
+            <p>The sun sets just as the house gets busy. This is where storage starts to matter.</p>
           </div>
+        </article>
+        <article class="acc-item t-night" data-acc-item>
+          <button type="button" class="acc-btn" data-acc-btn aria-expanded="false" aria-controls="acc-4"><span class="acc-time">23:00</span><span class="acc-title">Night</span></button>
+          <div class="acc-body" id="acc-4">
+            <img src="assets/art/house-night-sm.webp" alt="" width="800" height="500" loading="lazy">
+            <p>The grid takes over until morning. With a battery, the afternoon could run the night. That’s the next thing we plan to build.</p>
+          </div>
+        </article>
+      </div>
+      <p class="fine center" data-reveal>Concept renders of an illustrative home, not a real installation.</p>
+    </section>
+
+    <section class="building" id="building" data-spy="What we’re building">
+      <span class="node" data-node style="--x:8%; --y:4%"><i></i></span>
+      <header class="sec-head">
+        <p class="kicker" data-reveal>Roadmap</p>
+        <h2 class="h2" data-split>What we’re building.</h2>
+        <p class="body" data-reveal>Nothing is for sale yet. Here is exactly where each piece stands.</p>
+        <ul class="legend" data-reveal>
+          <li><span class="tag tag-live">Available</span> on this site today</li>
+          <li><span class="tag tag-dev">In development</span> being designed now</li>
+          <li><span class="tag tag-plan">Planned</span> next on the list</li>
+          <li><span class="tag tag-explore">Exploring</span> early research</li>
+        </ul>
+      </header>
+      <div class="cards">
+        <a class="card card-wide" href="products/#solar-kit" data-reveal>
+          <figure class="media card-media" data-media data-bend data-depth="assets/art/product-kit-depth.webp">
+            <img src="assets/art/product-kit.webp" srcset="assets/art/product-kit-sm.webp 600w, assets/art/product-kit.webp 1200w" sizes="(max-width: 899px) 100vw, 55vw" alt="Concept render of a solar panel on a stand with a micro-inverter and cable on a light studio background" width="1200" height="900" loading="lazy">
+            <figcaption class="concept">Concept render</figcaption>
+          </figure>
+          <div class="card-text">
+            <span class="tag tag-dev">In development</span>
+            <h3 class="h3">Plug-in solar kit</h3>
+            <p>A panel, a micro-inverter and mounts for railings, walls and gardens. Designed to be set up in an afternoon by one person.</p>
+            <span class="more">Details<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+        <a class="card" href="products/#battery" data-reveal style="--d:.06s">
+          <figure class="media card-media" data-media data-depth="assets/art/detail-battery-depth.webp">
+            <img src="assets/art/detail-battery-sm.webp" alt="Concept render of a slim white wall battery with an aqua light, beside a lit sliding door at dusk" width="600" height="450" loading="lazy">
+            <figcaption class="concept">Concept render</figcaption>
+          </figure>
+          <div class="card-text">
+            <span class="tag tag-plan">Planned</span>
+            <h3 class="h3">Home battery</h3>
+            <p>Keep midday sunlight for the evening.</p>
+          </div>
+        </a>
+        <a class="card" href="products/#energy-management" data-reveal style="--d:.12s">
+          <div class="ui-mock" aria-hidden="true">
+            <div class="ui-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="trk"/><circle cx="60" cy="60" r="50" class="val" pathLength="100"/></svg><div><strong>62%</strong><span>from sun</span></div></div>
+            <ul><li><i class="c1"></i>Made<span>2.4 kWh</span></li><li><i class="c2"></i>Used<span>3.9 kWh</span></li></ul>
+          </div>
+          <div class="card-text">
+            <span class="tag tag-plan">Planned</span>
+            <h3 class="h3">Energy management</h3>
+            <p>One calm view of what your home makes and uses. <em>Concept interface, sample numbers.</em></p>
+          </div>
+        </a>
+        <a class="card" href="tools/" data-reveal style="--d:.18s">
+          <div class="tool-mock" aria-hidden="true"><span class="tm-n">380</span><span class="tm-u">kWh / yr</span><span class="tm-bar"><i></i></span></div>
+          <div class="card-text">
+            <span class="tag tag-live">Available</span> <span class="tag tag-dev">In development</span>
+            <h3 class="h3">Solar and energy tools</h3>
+            <p>The demo and joule converter work today. The full estimator is in development.</p>
+          </div>
+        </a>
+      </div>
+      <div class="beyond" data-reveal>
+        <span class="tag tag-explore">Exploring</span>
+        <p>Further out: <strong>energy distribution</strong>, <strong>efficient appliances</strong> and <strong>new energy technology</strong>. Joule isn’t only a solar company. Solar is just the simplest place to start.</p>
+      </div>
+    </section>
+
+    <section class="joules" id="joules" data-spy="Joules">
+      <span class="node" data-node style="--x:90%; --y:8%"><i></i></span>
+      <div class="split split-rev">
+        <div class="split-copy">
+          <p class="kicker" data-reveal>The unit</p>
+          <h2 class="h2" data-split>Think in joules.</h2>
+          <p class="body" data-reveal>A joule is a small, exact amount of energy. Each kilowatt-hour on your bill is 3.6 million of them. Try any amount.</p>
+        </div>
+        <div class="converter" data-converter data-reveal>
+          <div class="conv-in">
+            <label class="sr-only" for="conv-amt">Amount</label>
+            <input id="conv-amt" type="number" inputmode="decimal" min="0" step="any" value="1" data-amt>
+            <label class="sr-only" for="conv-unit">Unit</label>
+            <select id="conv-unit" data-unit><option>J</option><option>kJ</option><option>MJ</option><option>GJ</option><option>Wh</option><option selected>kWh</option><option>kcal</option></select>
+          </div>
+          <input type="range" min="0" max="12" step="0.01" value="6.556" data-range aria-label="Energy, on a logarithmic scale">
+          <p class="conv-out"><span data-out-j>0 J</span><span data-out-wh>0 Wh</span></p>
+          <ul class="equiv" data-equiv></ul>
+          <p class="fine">Reference values: 10 W LED bulb; 15 Wh per phone charge; 0.11 kWh to boil 1 litre from 15 °C in a kettle; 0.17 kWh per km for an electric car; 10,500 kWh a year for an average US home.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ Interlude: sense of scale ============ -->
-    <section class="section scale" id="joule-scale">
-      <div class="wrap">
-        <div class="scale-shell" data-scale data-reveal>
-          <div class="scale-head">
-            <p class="kicker" data-type>A sense of scale</p>
-            <h2 class="title title-sm" data-type>How much is a joule?</h2>
-          </div>
-          <div class="scale-readout">
-            <p class="scale-value"><span data-scale-num>1</span><span class="scale-unit" data-scale-unit>J</span></p>
-            <p class="scale-desc" data-scale-desc>Lifting a small apple one metre.</p>
-            <p class="scale-sub" data-scale-sub></p>
-          </div>
-          <div class="scale-track">
-            <input type="range" min="0" max="5" step="1" value="0" data-scale-input aria-label="Energy scale" aria-valuetext="1 joule">
-            <ol class="scale-ticks" data-scale-ticks></ol>
-          </div>
-        </div>
-      </div>
+    <section class="progress" id="progress" data-spy="Progress">
+      <span class="node" data-node style="--x:10%; --y:10%"><i></i></span>
+      <header class="sec-head">
+        <p class="kicker" data-reveal>Progress</p>
+        <h2 class="h2" data-split>Early, and honest about it.</h2>
+      </header>
+      <ol class="nnl">
+        <li data-reveal><p class="nnl-k">Now</p><h3 class="h3">Research and tools</h3><p>Plug-in solar hardware, safety, rules and cost. Building the solar estimator.</p></li>
+        <li data-reveal style="--d:.08s"><p class="nnl-k">Next</p><h3 class="h3">A first kit</h3><p>A first plug-in kit design, and a public version of the estimator.</p></li>
+        <li data-reveal style="--d:.16s"><p class="nnl-k">Later</p><h3 class="h3">The rest of the home</h3><p>Storage, energy management, and products for every part of a home’s energy.</p></li>
+      </ol>
+      <p class="founder" data-reveal>Joule was founded by <strong>Alexander LaBarre</strong>, a physics student at Georgia Tech. <a href="company/">More about Joule</a></p>
     </section>
 
-    <!-- ============ 5. Long-term vision ============ -->
-    <section class="section vision" id="vision">
-      <div class="wrap">
-        <header class="section-head section-head-split">
-          <div>
-            <p class="kicker" data-type>The long view</p>
-            <h2 class="title" data-type>One home. Four movements.</h2>
-          </div>
-          <p class="lede" data-type>Energy is generated, stored, distributed and consumed. Joule's long-term vision spans all four. Today we're researching the first.</p>
-        </header>
+    <section class="contact" id="contact" data-spy="Contact">
+      <span class="node node-end" data-node style="--x:50%; --y:12%"><i></i></span>
+      <h2 class="display-2" data-split>Let’s talk energy.</h2>
+      <p class="body center" data-reveal>Questions, ideas, partnerships, or simply curious. We read everything.</p>
+      <div class="cta-row center" data-reveal>
+        <a class="btn btn-ink btn-lg" href="mailto:connect.joule@gmail.com"><span class="label">connect.joule@gmail.com</span></a>
+        <button type="button" class="btn btn-ghost btn-lg" data-copy="connect.joule@gmail.com"><span class="label">Copy address</span></button>
       </div>
-      <div class="carousel" data-carousel id="ecosystem">
-        <div class="carousel-track" data-track tabindex="0" aria-label="Energy ecosystem, scroll horizontally">
-          <article class="eco-card is-now">
-            <div class="eco-art"><img data-warp src="assets/art/generate.svg" alt="" width="400" height="320" loading="lazy"></div>
-            <div class="eco-body"><span class="chip chip-now">Researching now</span><h3>Generation</h3><p>Accessible, small-scale solar that a household can install, understand and own.</p></div>
-          </article>
-          <article class="eco-card">
-            <div class="eco-art"><img data-warp src="assets/art/store.svg" alt="" width="400" height="320" loading="lazy"></div>
-            <div class="eco-body"><span class="chip chip-explore">Exploring</span><h3>Storage</h3><p>Batteries that keep the afternoon sun for the evening, and the lights on when the grid can't.</p></div>
-          </article>
-          <article class="eco-card">
-            <div class="eco-art"><img data-warp src="assets/art/distribute.svg" alt="" width="400" height="320" loading="lazy"></div>
-            <div class="eco-body"><span class="chip chip-later">Long-term</span><h3>Distribution</h3><p>Smarter ways for homes to share energy with each other and with the grid.</p></div>
-          </article>
-          <article class="eco-card">
-            <div class="eco-art"><img data-warp src="assets/art/consume.svg" alt="" width="400" height="320" loading="lazy"></div>
-            <div class="eco-body"><span class="chip chip-later">Long-term</span><h3>Consumption</h3><p>Lighting, appliances and energy management that make every kilowatt-hour count.</p></div>
-          </article>
-        </div>
-        <div class="carousel-ui wrap">
-          <div class="carousel-dots" data-dots role="tablist" aria-label="Choose a card"></div>
-          <div class="carousel-btns">
-            <button class="round-btn" type="button" data-prev aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
-            <button class="round-btn" type="button" data-next aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="wrap" id="roadmap">
-        <ol class="timeline">
-          <li class="tl-now" data-reveal style="--d:.04s">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-when">Now</p><h3>Researching</h3>
-            <ul><li>Small-scale residential solar</li><li>Why home solar is hard to start</li><li>Simple, affordable system design</li></ul>
-          </li>
-          <li data-reveal style="--d:.12s">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-when">Next</p><h3>Exploring</h3>
-            <ul><li>Home battery storage</li><li>Energy management systems</li><li>Pairing generation with storage</li></ul>
-          </li>
-          <li data-reveal style="--d:.2s">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-when">Later</p><h3>Long-term ambition</h3>
-            <ul><li>Distribution between homes and the grid</li><li>Efficient lighting and appliances</li><li>A complete home energy ecosystem</li></ul>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ 6. Who + contact ============ -->
-    <section class="section closing">
-      <div class="wrap closing-grid">
-        <div class="about" id="about">
-          <div class="about-mark"><img data-warp src="assets/brand/joule-jewel.webp" alt="" width="1219" height="1025" loading="lazy"></div>
-          <p class="kicker" data-type>About</p>
-          <h2 class="title title-sm" data-type>A physics question, turned into a company.</h2>
-          <p class="about-text" data-reveal>Joule was founded by Alexander LaBarre, a physics student at Georgia Tech. It started with a simple question: what would it take for anyone to generate, store and use their own clean energy?</p>
-          <p class="about-text" data-reveal>We're early. Right now that means research and design, not products. When there's something real to show, it'll be here first.</p>
-          <a class="text-link" href="/" data-reveal>Meet Alexander <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="contact-card" id="contact" data-reveal>
-          <p class="kicker kicker-light" data-type>Contact</p>
-          <h2 class="title title-sm" data-type>Let's talk energy.</h2>
-          <p class="contact-lede">Questions, ideas, or want to follow along? We read every message.</p>
-          <a class="contact-email" href="mailto:connect.joule@gmail.com" data-magnetic>connect.joule@gmail.com</a>
-          <div class="contact-actions">
-            <a class="btn btn-light" href="mailto:connect.joule@gmail.com">Write to us</a>
-            <button class="btn btn-ghost-light" type="button" data-copy="connect.joule@gmail.com">Copy address</button>
-          </div>
-        </div>
-      </div>
+      <a class="one-joule-link" href="one-joule/" data-reveal><span class="oj-dot" aria-hidden="true"></span>Follow one joule through a home</a>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-top">
-        <svg class="footer-word" aria-label="Joule" role="img"><use href="#s-word"/></svg>
-        <p class="sun-counter" data-sun-counter>Since you arrived, the midday sun has delivered about <strong data-sun-j>0 kJ</strong> to every square metre of ground it reaches.</p>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Joule · In development</span>
-        <nav aria-label="Footer">
-          <a href="#research">Research</a>
-          <a href="#home-energy">Energy model</a>
-          <a href="#contact">Contact</a>
-          <a href="/">Alexander LaBarre ↗</a>
-        </nav>
-      </div>
+  <footer class="foot">
+    <div class="foot-top">
+      <a class="foot-brand" href="" aria-label="Joule, home">
+        <img src="assets/brand/joule-jewel-192.png" alt="" width="192" height="192">
+        <span class="j-word" aria-hidden="true"></span>
+      </a>
+      <p class="foot-line">Energy, made simple.</p>
+    </div>
+    <div class="foot-cols">
+      <div><p>Products</p><ul><li><a href="products/#solar-kit">Plug-in solar kit</a></li><li><a href="products/#battery">Home battery</a></li><li><a href="products/#energy-management">Energy management</a></li><li><a href="products/#future">Beyond</a></li></ul></div>
+      <div><p>Tools</p><ul><li><a href="#demo">Solar demo</a></li><li><a href="tools/#estimator">Solar estimator</a></li><li><a href="tools/#converter">Joule converter</a></li><li><a href="one-joule/">One Joule</a></li></ul></div>
+      <div><p>Company</p><ul><li><a href="company/#about">About</a></li><li><a href="company/#approach">Approach</a></li><li><a href="company/#progress">Progress</a></li><li><a href="mailto:connect.joule@gmail.com">connect.joule@gmail.com</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <p>© 2026 Joule. Images marked “concept” are computer-generated illustrations, not photographs of products.</p>
+      <p>Nothing on this site is for sale yet.</p>
     </div>
   </footer>
-
-  <div class="toast" data-toast role="status" aria-live="polite"></div>
 </body>
 </html>
+
