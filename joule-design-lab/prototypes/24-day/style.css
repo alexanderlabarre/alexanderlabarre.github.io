@@ -1,0 +1,26 @@
+/* 24 · A Day — one day with Joule, morning to night. Normal scrolling; the page colour follows the hour. */
+:root { --font: "DM Sans", ui-sans-serif, system-ui, sans-serif; --bg: #F4EEE3; --bg-2: #EAE2D4; }
+:root[data-theme="dark"] { --bg: #0D0C0A; --bg-2: #181613; }
+body { background: var(--sky, var(--bg)); transition: color .6s; }
+:root[data-theme="dark"] body { background: var(--bg); }
+h1, h2 { font-weight: 600; letter-spacing: -.045em; }
+.hero { min-height: 90svh; display: grid; justify-items: center; align-content: start; gap: 2.2vh; text-align: center; padding: calc(var(--head-h) + 7vh) var(--pad) 0; overflow: clip; }
+.hero .g3-brand { --brand-size: min(5.8vw, 9.4vh); }
+.hero h1 { font-size: clamp(24px, 2.6vw, 42px); color: var(--ink-2); font-weight: 500; white-space: nowrap; }
+.hero-art { width: min(78vw, 60vh * 1.68, 1040px); margin-top: 1vh; }
+html.is-ready .hero h1 { animation: d-up .9s .35s var(--out) both; }
+html.is-ready .hero-art { animation: d-lift 1.5s .25s var(--spring) both; }
+@keyframes d-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes d-lift { from { opacity: 0; transform: translateY(70px); } }
+.ch { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 5vw; align-items: center; padding: 14vh 0 0; }
+.ch.flip .ch-copy { order: 2; }
+.ch-copy { display: grid; gap: 14px; justify-items: start; }
+.ch-time { font-size: 15px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.ch-media { aspect-ratio: 16 / 10; --r: 30px; }
+.ch-cut { display: grid; place-items: center; }
+.ch-cut img { width: min(100%, 520px); }
+.energy { padding: 18vh 0 14vh; display: grid; gap: 5vh; }
+@media (max-width: 900px) {
+  .hero h1 { white-space: normal; }
+  .ch, .ch.flip { grid-template-columns: 1fr; } .ch.flip .ch-copy { order: 0; }
+}

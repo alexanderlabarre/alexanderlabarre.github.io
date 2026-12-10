@@ -1,0 +1,36 @@
+/* 21 · System — an ecosystem told through one diagram that moves on its own. */
+:root { --font: "Sora", ui-sans-serif, system-ui, sans-serif; --bg: #F4F7F7; --bg-2: #E8EFEF; }
+:root[data-theme="dark"] { --bg: #091012; --bg-2: #111B1E; }
+h1, h2 { font-weight: 600; letter-spacing: -.05em; }
+.hero { min-height: 90svh; display: grid; justify-items: center; align-content: start; gap: 2.2vh; text-align: center; padding: calc(var(--head-h) + 6vh) var(--pad) 0; overflow: clip; }
+.hero .g3-brand { --brand-size: min(5.6vw, 9vh); }
+.hero h1 { font-size: clamp(24px, 2.6vw, 42px); color: var(--ink-2); font-weight: 500; white-space: nowrap; }
+.hero-art { width: min(80vw, 62vh * 1.68, 1080px); margin-top: 1vh; }
+html.is-ready .hero h1 { animation: y-up .9s .3s var(--out) both; }
+html.is-ready .hero-art { animation: y-lift 1.5s .25s var(--spring) both; }
+@keyframes y-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes y-lift { from { opacity: 0; transform: translateY(70px); } }
+.system { padding: 12vh 0 0; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 4vw; align-items: center; }
+.system-copy { display: grid; gap: 16px; }
+.orbit { position: relative; aspect-ratio: 1; width: 100%; max-width: 620px; justify-self: center; }
+.flows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.flows path { fill: none; stroke: var(--j-light); stroke-width: 2.5px; stroke-linecap: round; stroke-dasharray: 2 7; vector-effect: non-scaling-stroke; opacity: .6; animation: y-flow 1.1s linear infinite; transition: opacity .3s, stroke .3s; }
+.orbit.is-focus .flows path { opacity: .15; } .orbit.is-focus .flows path.is-on { opacity: 1; stroke: var(--accent); }
+@keyframes y-flow { to { stroke-dashoffset: -9; } }
+.node { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; display: grid; justify-items: center; gap: 8px; width: 22%; text-decoration: none; font-size: 13px; font-weight: 600; color: var(--ink-2); opacity: 0; scale: .8; transition: opacity .6s var(--out), scale .9s var(--spring), color .3s; }
+.orbit.is-in .node { opacity: 1; scale: 1; }
+.orbit.is-in .node:nth-of-type(2) { transition-delay: .08s; } .orbit.is-in .node:nth-of-type(3) { transition-delay: .16s; } .orbit.is-in .node:nth-of-type(4) { transition-delay: .24s; } .orbit.is-in .node:nth-of-type(5) { transition-delay: .32s; }
+.node-art { width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--surface); box-shadow: 0 20px 40px -26px rgba(13, 19, 21, .35), inset 0 0 0 1px var(--line); display: grid; place-items: center; overflow: hidden; transition: transform .6s var(--spring), box-shadow .4s; }
+.node-art img { width: 70%; height: 70%; object-fit: contain; }
+.node:hover { color: var(--accent); } .node:hover .node-art { transform: scale(1.07); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent), 0 24px 44px -26px rgba(13, 19, 21, .45); }
+.n-hub { width: 26%; } .n-hub .node-art { box-shadow: 0 0 0 10px color-mix(in srgb, var(--j-light) 14%, transparent), 0 24px 50px -26px rgba(13, 19, 21, .4); }
+.each { padding: 14vh 0 0; }
+.each-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.each-grid .g3-tile { grid-column: span 2; min-height: 500px; }
+.each-grid .g3-tile:nth-child(1), .each-grid .g3-tile:nth-child(2) { grid-column: span 3; }
+.energy { padding: 16vh 0 14vh; display: grid; gap: 5vh; }
+@media (max-width: 900px) {
+  .hero h1 { white-space: normal; }
+  .system { grid-template-columns: 1fr; }
+  .each-grid { grid-template-columns: 1fr; } .each-grid .g3-tile { grid-column: auto !important; }
+}

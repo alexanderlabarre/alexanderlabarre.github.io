@@ -1,0 +1,49 @@
+/* 20 · Store — product first, shop-like: hero product, family filters, cards, bundles. */
+:root { --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; --bg: #F3F4F4; --bg-2: #E9ECEC; }
+:root[data-theme="dark"] { --bg: #0C0F10; --bg-2: #161B1D; }
+h1, h2 { font-weight: 700; letter-spacing: -.045em; }
+.hero { min-height: 84svh; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 3vw; padding: calc(var(--head-h) + 2vh) 0 0; }
+.hero-copy { display: grid; gap: 22px; justify-items: start; }
+.hero-lockup { font-size: clamp(34px, 3.6vw, 56px); }
+.hero h1 { font-size: clamp(40px, 4.6vw, 74px); line-height: 1; max-width: 11ch; }
+.hero-name { color: var(--ink-2); font-weight: 600; font-size: 18px; }
+.hero-art { position: relative; display: grid; place-items: center; }
+.hero-disc { position: absolute; width: 82%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, color-mix(in srgb, var(--j-light) 26%, var(--bg-2)) 72%); }
+:root[data-theme="dark"] .hero-disc { background: radial-gradient(circle at 40% 35%, #1d2a2d, #0f1517 72%); }
+.hero-art img { position: relative; width: 100%; }
+html.is-ready .hero-copy > * { animation: s-up .9s var(--out) both; }
+html.is-ready .hero-copy > :nth-child(2) { animation-delay: .08s; } html.is-ready .hero-copy > :nth-child(3) { animation-delay: .16s; } html.is-ready .hero-copy > :nth-child(4) { animation-delay: .24s; }
+html.is-ready .hero-disc { animation: s-disc 1.4s var(--spring) both; }
+@keyframes s-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes s-disc { from { transform: scale(.7); opacity: 0; } }
+.store { padding: 4vh 0 0; display: grid; gap: 28px; }
+.cats { display: flex; gap: 8px; flex-wrap: wrap; }
+.cats button { height: 40px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; cursor: pointer; transition: background-color .3s, color .3s, transform .4s var(--spring); }
+.cats button:hover { transform: translateY(-1px); }
+.cats button.is-on { background: var(--ink); color: var(--bg); box-shadow: none; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { position: relative; display: grid; gap: 6px; padding: 18px 18px 22px; border-radius: 26px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; transition: transform .5s var(--spring), box-shadow .5s; }
+.card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--line), 0 30px 50px -34px rgba(0, 0, 0, .35); }
+.card.is-out { display: none; }
+.card-art { aspect-ratio: 1; border-radius: 18px; background: var(--tint); display: grid; place-items: center; overflow: hidden; margin-bottom: 10px; }
+:root[data-theme="dark"] .card-art { background: color-mix(in srgb, var(--tint) 10%, #141c1f); }
+.card-art img, .card-art .g3-tt { width: 80%; transition: scale .7s var(--spring); }
+.card:hover .card-art img { scale: 1.05; }
+.card .g3-fam { font-size: 11px; }
+.card b { font-size: 21px; letter-spacing: -.02em; }
+.card p { color: var(--ink-2); font-size: 15px; }
+.card .g3-more { margin-top: 8px; font-size: 15px; }
+.bundles { padding: 14vh 0 14vh; display: grid; gap: 4vh; }
+.bundle-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+.bundle { display: grid; grid-template-rows: 1fr auto; gap: 14px; padding: 26px; border-radius: 28px; background: var(--bg-2); text-decoration: none; min-height: 380px; transition: transform .5s var(--spring); }
+.bundle:hover { transform: translateY(-4px); }
+.bundle > img { width: 100%; height: 100%; max-height: 300px; object-fit: contain; }
+.bundle-pair { display: flex; align-items: end; justify-content: center; gap: 4%; }
+.bundle-pair img { width: 44%; }
+.bundle b { display: block; font-size: 22px; } .bundle span { color: var(--ink-2); }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-top: calc(var(--head-h) + 4vh); }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .bundle-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }

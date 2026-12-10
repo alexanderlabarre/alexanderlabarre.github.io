@@ -1,6 +1,6 @@
 # Joule Design Lab
 
-A workspace for comparing sixteen directions for the Joule website, in two generations.
+A workspace for comparing twenty-four directions for the Joule website, in three generations.
 It's separate from the live Joule site. It's published at <https://alexanderlabarre.github.io/joule-design-lab/> and can also be run locally.
 
 ## Launch
@@ -87,7 +87,7 @@ They share one foundation in `shared/g2/`.
 
 | File | What it does |
 | --- | --- |
-| `core.js` | Preferences (theme, sound, motion), a single frame loop, pointer, helpers. Inertial scrolling: mouse-wheel notches glide with an exponential ease (time constant 140 ms, about 15% more glide than the main site). Trackpads and touch stay native. Reduced motion turns the glide off. |
+| `core.js` | Preferences (theme, sound, motion), a single frame loop, pointer, helpers. Inertial scrolling: every wheel event glides with an exponential ease (time constant 140 ms). Touch stays native. Reduced motion turns the glide off. |
 | `media.js` | One shared WebGL2 canvas for every `figure[data-media]`. Each image is a mesh that bends into a drum shape as scroll speed rises, then springs back flat when scrolling stops. Also handles the elastic reveal, internal parallax, cursor depth from a depth map, and focus pull. Offscreen images are skipped. Idle frames aren't redrawn. |
 | `nav.js` | Top bar with blurred mega dropdowns showing imagery (real destinations only), a settings popover (light/dark, sound, motion) and a mobile sheet |
 | `spy.js` | Left scrollspy. Dots fill with section progress; labels appear as the cursor approaches. On small screens it becomes a bottom pill with a section list. |
@@ -99,6 +99,49 @@ They share one foundation in `shared/g2/`.
 The artwork in `shared/art2/` is a set of computer-generated concept renders, path-traced in a separate local studio. They're labelled as concept renders wherever they appear.
 
 All numbers shown in the prototypes come from simple, labelled models. None of them describes a Joule product.
+
+## Generation 3
+
+This generation is product first. Each page treats Joule as a company with a lineup ready to sell. The lineup is a panel, battery, Hub, lamp and plug, and every product has its own page. Copy is short, and the hero is cut off at the bottom so the next section shows. Scrolling glides, the image curvature is subtle, and no section is pinned. At most one demo appears per page.
+
+| # | Folder | Direction |
+| --- | --- | --- |
+| 17 | `17-flagship` | Flagship: the lockup glides into the nav, then Joule Panel owns the first screen. Lineup tiles, the whole home and one estimate follow. |
+| 18 | `18-lineup` | Lineup: all five products stand on one shelf in the first screen. Then one row per product, then three starting bundles. |
+| 19 | `19-home` | Warm Home: a sunlit room with pulsing points on the products in it. The lockup sits on its own porcelain card. |
+| 20 | `20-store` | Store: a shop-like home with a hero product, family filters, cards (the lamp card turns) and bundles. |
+| 21 | `21-system` | System: the kit, then a diagram with the Hub at the centre and energy flowing to every product. Hover a product to trace it. |
+| 22 | `22-night` | Night Studio: always dark. A soft light follows the cursor over the panel, and tiles glow where you point. |
+| 23 | `23-blocks` | Color Blocks: a big lockup, then a bento in the brand colours where every block is a product. |
+| 24 | `24-day` | A Day: chapters from morning to night. The page colour follows the hour as you scroll. |
+
+`prototypes/products/?p=<slug>` is the shared product page. Its sections are hero, key facts, a scene, "works with" and a compare row. Every concept links to it.
+
+### Shared layer (`shared/g3/`)
+
+`g3.js` and `g3.css` sit on top of `shared/g2/` and add:
+- product data
+- tiles and buttons
+- the logo handoff, where the hero lockup glides into the nav slot over exactly the distance it must rise
+- cursor tilt, sprite turntables, float parallax
+- product hotspots
+
+The logo is always the canonical jewel and wordmark, uniformly scaled. Contrast is handled by layout (cards, backgrounds), never by transparency.
+
+### Renders (`shared/art3/`)
+
+New Blender renders (Cycles, AgX) come from a separate local studio. They include:
+- cut-outs of each product with soft shadows
+- a studio panel and a dark-studio panel
+- a living room
+- a terrace
+- a lamp turntable sprite
+
+The terrace is the weakest render, so it is used only beside the estimate.
+
+### What is and isn't real
+
+Prices, reviews, customers and certifications are left out. "Order" opens an email to connect.joule@gmail.com. The footer says the pages are a design concept and that names, specifications and images are illustrative.
 
 ## Structure
 

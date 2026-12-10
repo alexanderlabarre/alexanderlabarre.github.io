@@ -99,9 +99,57 @@ export const PROTOTYPES = [
     keywords: ['Shader', 'Play', 'Glass', 'Unexpected'],
     swatch: 'radial-gradient(circle at 65% 35%,#FFF4DC 0%,#E9B872 4%,#1A2630 16%,#060A0D 100%)', ink: '#F2F7F7',
   },
+  {
+    id: '17-flagship', n: 17, gen: 3, name: 'Flagship', inspiration: 'One hero product',
+    summary: 'Apple-style: the Joule lockup glides into the nav, then Joule Panel owns the first screen. The lineup follows as large tiles, then the whole home and a one-button estimate.',
+    keywords: ['Flagship', 'Handoff', 'Tiles', 'Clean'],
+    swatch: 'linear-gradient(180deg,#F5F6F6 0%,#F5F6F6 58%,#1a1d20 58%,#2a2d31 100%)', ink: '#0D1315',
+  },
+  {
+    id: '18-lineup', n: 18, gen: 3, name: 'Lineup', inspiration: 'The whole family at once',
+    summary: 'All five products stand on one shelf in the first screen, each a link. Below, one row per product with three key facts, then three starting bundles.',
+    keywords: ['Shelf', 'Family', 'Rows', 'Bundles'],
+    swatch: 'linear-gradient(180deg,#F7F7F5 0%,#F7F7F5 70%,#d9d9d4 70%,#F7F7F5 72%)', ink: '#0D1315',
+  },
+  {
+    id: '19-home', n: 19, gen: 3, name: 'Warm Home', inspiration: 'Products where they live',
+    summary: 'The hero is a sunlit living room. Pulsing points name the battery, Hub and lamp in it. The lockup sits on its own porcelain card, so it never fights the image.',
+    keywords: ['Warm', 'Room', 'Hotspots', 'Places'],
+    swatch: 'linear-gradient(135deg,#d8c3a5 0%,#a98158 60%,#F6F2EC 60%)', ink: '#0D1315',
+  },
+  {
+    id: '20-store', n: 20, gen: 3, name: 'Store', inspiration: 'Prototype 14, as a shop',
+    summary: 'A shop-like homepage from the Product First direction: hero product with Order, family filters, product cards (the lamp card turns), and bundles.',
+    keywords: ['Shop', 'Filters', 'Cards', 'Turntable'],
+    swatch: 'radial-gradient(circle at 68% 45%,#cfe5e6 0 24%,#F3F4F4 25%)', ink: '#0D1315',
+  },
+  {
+    id: '21-system', n: 21, gen: 3, name: 'System', inspiration: 'The ecosystem',
+    summary: 'Starts with the kit, then one diagram: the Hub at the centre, energy flowing along the links to every product. Hover a product to trace its connection.',
+    keywords: ['Ecosystem', 'Hub', 'Flow', 'Diagram'],
+    swatch: 'radial-gradient(circle at 50% 50%,#ffffff 0 12%,#62AEB3 12.5% 13.5%,#F4F7F7 14%)', ink: '#0D1315',
+  },
+  {
+    id: '22-night', n: 22, gen: 3, name: 'Night Studio', inspiration: 'Cinematic, dark',
+    summary: 'Always dark. Joule Panel in a dark studio with a soft light that follows your cursor; products lit like jewellery on dark tiles that glow where you point.',
+    keywords: ['Dark', 'Cinematic', 'Spotlight', 'Premium'],
+    swatch: 'radial-gradient(circle at 70% 40%,#2a2f33 0%,#0A0C0D 60%)', ink: '#EDF4F4',
+  },
+  {
+    id: '23-blocks', n: 23, gen: 3, name: 'Color Blocks', inspiration: 'Bold, modern bento',
+    summary: 'A big lockup, then a bento of brand colours: every block is one product and a link. A band of three numbers, then the kit.',
+    keywords: ['Bento', 'Colour', 'Bold', 'Modern'],
+    swatch: 'linear-gradient(90deg,#123B48 0 50%,#307C82 50% 75%,#62AEB3 75%)', ink: '#EDF4F4',
+  },
+  {
+    id: '24-day', n: 24, gen: 3, name: 'A Day', inspiration: 'Morning to night',
+    summary: 'One day with Joule: the panel wakes, the battery fills, the lamp comes on, the Hub keeps watch. Normal scrolling; the page colour follows the hour.',
+    keywords: ['Story', 'Day', 'Warm', 'Products'],
+    swatch: 'linear-gradient(180deg,#F6EEDF 0%,#EEF4F4 40%,#F2E5D6 70%,#DCE3E6 100%)', ink: '#0D1315',
+  },
 ];
 
-export const GENERATIONS = [[1, 'Generation 1'], [2, 'Generation 2']];
+export const GENERATIONS = [[1, 'Generation 1'], [2, 'Generation 2'], [3, 'Generation 3']];
 
 // Aspects the user can rate (1–5) for each prototype.
 export const ASPECTS = [

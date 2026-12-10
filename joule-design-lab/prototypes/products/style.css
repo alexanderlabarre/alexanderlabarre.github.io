@@ -1,0 +1,31 @@
+/* Shared product page for the Generation 3 concepts. */
+:root { --font: "Inter", ui-sans-serif, system-ui, sans-serif; --bg: #F6F7F7; }
+:root[data-theme="dark"] { --bg: #0B0F11; }
+h1, h2 { font-weight: 650; letter-spacing: -.045em; }
+.pp-hero { min-height: 92svh; display: grid; justify-items: center; align-content: start; gap: 12px; padding: calc(var(--head-h) + 7vh) var(--pad) 0; text-align: center; }
+.pp-back { justify-self: center; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
+.pp-back:hover { color: var(--accent); }
+.pp-hero h1 { font-size: clamp(48px, 8vw, 124px); line-height: .95; }
+.pp-line { font-size: clamp(19px, 1.8vw, 26px); color: var(--ink-2); }
+.pp-ctas { justify-content: center; margin-top: 14px; }
+.pp-art { width: min(78vw, 820px, 70vh * 1.2); margin-top: 3vh; }
+html.is-ready .pp-hero > :not(.pp-art) { animation: pp-up .9s var(--out) both; }
+html.is-ready .pp-hero h1 { animation-delay: .08s; } html.is-ready .pp-line { animation-delay: .14s; } html.is-ready .pp-ctas { animation-delay: .2s; }
+html.is-ready .pp-art { animation: pp-lift 1.4s .1s var(--spring) both; }
+@keyframes pp-up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes pp-lift { from { opacity: 0; transform: translateY(60px) scale(.96); } }
+.pp-specs { padding: 8vh 0 4vh; }
+.pp-scene, .pp-with, .pp-compare { padding: 10vh 0 0; display: grid; gap: 4vh; }
+.pp-compare { padding-bottom: 14vh; }
+.pp-media { aspect-ratio: 16 / 10; --r: 32px; }
+.pp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.pp-grid .g3-tile { min-height: 440px; }
+.pp-table { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 14px; overflow-x: auto; padding-bottom: 6px; }
+.pp-col { display: grid; gap: 10px; align-content: start; padding: 22px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; transition: transform .5s var(--spring); }
+.pp-col:hover { transform: translateY(-3px); }
+.pp-col.is-here { box-shadow: inset 0 0 0 2px var(--accent); }
+.pp-col img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.pp-col b { font-size: 18px; } .pp-col small { color: var(--ink-3); }
+.pp-col .row { border-top: 1px solid var(--line); padding-top: 8px; font-size: 14px; }
+.pp-col .row span { display: block; color: var(--ink-3); font-size: 12.5px; }
+@media (max-width: 760px) { .pp-table { grid-template-columns: repeat(5, 200px); } }

@@ -1,0 +1,29 @@
+/* 19 · Warm Home — products shown where they live; the lockup sits on its own porcelain card. */
+:root { --font: "Figtree", ui-sans-serif, system-ui, sans-serif; --bg: #F6F2EC; --bg-2: #EEE7DD; --accent: #2F7479; }
+:root[data-theme="dark"] { --bg: #100D0B; --bg-2: #1A1613; --accent: #62AEB3; }
+h1, h2 { font-weight: 650; letter-spacing: -.04em; }
+.hero { position: relative; padding: calc(var(--head-h) + 1.5vh) var(--pad) 0; }
+.hero-frame { position: relative; width: min(100%, 84svh * 1.6); margin-inline: auto; aspect-ratio: 16 / 10; }
+.hero-media { position: absolute; inset: 0; --r: 34px; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.hero-card { position: absolute; left: calc(var(--pad) + 2.5vw); bottom: 4vh; z-index: 9; display: grid; gap: 16px; justify-items: start; padding: 28px 32px 30px; border-radius: 26px; background: rgba(250, 247, 242, .9); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 30px 60px -30px rgba(40, 25, 10, .35); color: #0D1315; }
+.hero-lockup { font-size: 32px; color: #0D1315; }
+.hero-card h1 { font-size: clamp(28px, 3vw, 46px); white-space: nowrap; }
+html.is-ready .hero-card { animation: w-in 1.2s .25s var(--spring) both; }
+@keyframes w-in { from { opacity: 0; transform: translateY(30px); } }
+.places { padding: 14vh 0 0; display: grid; gap: 4vh; }
+.place-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.place { display: grid; gap: 6px; text-decoration: none; }
+.place .media { aspect-ratio: 4 / 3; --r: 24px; margin-bottom: 10px; }
+.place b { font-size: 20px; } .place span { color: var(--ink-3); font-size: 15px; }
+.shop { padding: 14vh 0 14vh; display: grid; gap: 4vh; }
+.shop-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 30%); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }
+.shop-row .g3-tile { scroll-snap-align: start; min-height: 520px; }
+@media (max-width: 900px) {
+  .hero-frame { width: 100%; aspect-ratio: 4 / 3; }
+  .hero-card { position: relative; left: auto; bottom: auto; margin: -50px 12px 0; }
+  .hero-card h1 { white-space: normal; }
+  .place-grid { grid-template-columns: 1fr; }
+  .shop-row { grid-auto-columns: 82%; }
+  .g3-spot span { display: none; }
+}

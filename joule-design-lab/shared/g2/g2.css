@@ -129,7 +129,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 /* ---------- scrollspy ---------- */
 .g2-spy { position: fixed; left: 26px; top: 50%; transform: translateY(-50%); z-index: 40; opacity: 0; transition: opacity .6s var(--out); pointer-events: none; }
 .g2-spy.is-shown { opacity: 1; pointer-events: auto; }
-.g2-spy ol { list-style: none; margin: 0; padding: 6px 0; display: grid; gap: 2px; }
+.g2-spy ol { list-style: none; margin: 0 0 0 -10px; padding: 8px 10px; display: grid; gap: 2px; border-radius: 16px; background: transparent; transition: background-color .35s var(--out), box-shadow .35s var(--out), backdrop-filter .35s; }
+/* Readable over any background: closed dots carry a faint halo; the open list sits on frosted glass. */
+.g2-spy .g2-spy-mark { box-shadow: 0 0 0 2px color-mix(in srgb, var(--bg) 55%, transparent); }
+.g2-spy.is-open ol { background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 12px 40px -18px rgba(13, 19, 21, .35), inset 0 0 0 1px var(--line); }
+.g2-spy.is-open .g2-spy-mark { box-shadow: none; }
 .g2-spy a { display: flex; align-items: center; height: 22px; text-decoration: none; color: var(--ink); padding-right: 12px; }
 /* The slot keeps the label at the same distance from every indicator, whatever the bar length. */
 .g2-spy-slot { display: flex; align-items: center; width: 8px; flex: none; margin-right: 12px; transition: width .45s var(--out); }

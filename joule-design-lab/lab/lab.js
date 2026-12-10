@@ -59,7 +59,7 @@ function renderGallery() {
   for (const p of shown()) {
     if (ui.gen === 'all' && p.gen !== lastGen) {
       const h = document.createElement('li'); h.className = 'gen-head';
-      h.innerHTML = `<h2>${genName(p.gen)}</h2><span>${p.gen === 1 ? 'Prototypes 1–8 · the first round' : 'Prototypes 9–16 · built from your feedback on the first round'}</span>`;
+      h.innerHTML = `<h2>${genName(p.gen)}</h2><span>${['', 'Prototypes 1–8 · the first round', 'Prototypes 9–16 · built from your feedback on the first round', 'Prototypes 17–24 · product-first, with the lineup']['' + p.gen] || ''}</span>`;
       list.appendChild(h);
     }
     lastGen = p.gen;
@@ -214,7 +214,7 @@ function renderEval() {
   const box = $('[data-ratings]');
   box.textContent = '';
   const r = state.ratings[p.id] || {};
-  const groups = p.gen === 2
+  const groups = p.gen >= 2
     ? [['', [['overall', 'Overall']]], ['Generation 2 criteria', ASPECTS_G2], ['Original criteria', ASPECTS]]
     : [['', [['overall', 'Overall']]], ['Original criteria', ASPECTS], ['Generation 2 criteria', ASPECTS_G2]];
   const rows = [];

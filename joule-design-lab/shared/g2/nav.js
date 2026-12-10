@@ -73,11 +73,11 @@ export function mountNav({ logo = 'always', tone = 'auto' } = {}) {
         <div class="g2-panel" id="g2-p-${k}" data-panel="${k}" role="region" aria-label="${c.label}">
           <p class="g2-panel-intro">${c.intro}</p>
           ${c.cards ? `<div class="g2-cards">${c.cards.map((x) => `
-            <a class="g2-card" href="${x.href}" target="_blank" rel="noopener">
+            <a class="g2-card" href="${x.href}" ${x.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
               <span class="g2-card-img"><img src="${SHARED}${x.img}" alt="" loading="lazy"></span>
               <span class="g2-card-t">${x.t}</span><span class="g2-chip">${x.s}</span>
             </a>`).join('')}</div>` : ''}
-          ${c.links ? `<ul class="g2-links">${c.links.map((x) => `<li><a href="${x.href}" ${x.href.startsWith('mailto') ? '' : 'target="_blank" rel="noopener"'}>${x.t}${x.s ? `<span class="g2-chip">${x.s}</span>` : ''}</a></li>`).join('')}</ul>` : ''}
+          ${c.links ? `<ul class="g2-links">${c.links.map((x) => `<li><a href="${x.href}" ${x.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${x.t}${x.s ? `<span class="g2-chip">${x.s}</span>` : ''}</a></li>`).join('')}</ul>` : ''}
         </div>`).join('')}
     </div>
     <div class="g2-settings" data-settings-pop role="dialog" aria-label="Settings" hidden>
@@ -91,7 +91,7 @@ export function mountNav({ logo = 'always', tone = 'auto' } = {}) {
           <div class="g2-acc">
             <button type="button" class="g2-acc-btn" aria-expanded="false">${c.label}<i class="g2-plus" aria-hidden="true"></i></button>
             <div class="g2-acc-body"><div>
-              ${(c.cards || c.links).map((x) => `<a href="${x.href}" ${x.href.startsWith('mailto') ? '' : 'target="_blank" rel="noopener"'}>${x.t}${x.s ? `<span class="g2-chip">${x.s}</span>` : ''}</a>`).join('')}
+              ${(c.cards || c.links).map((x) => `<a href="${x.href}" ${x.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${x.t}${x.s ? `<span class="g2-chip">${x.s}</span>` : ''}</a>`).join('')}
             </div></div>
           </div>`).join('')}
         <a class="g2-sheet-mail" href="mailto:${EMAIL}">${EMAIL}</a>

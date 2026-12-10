@@ -1,0 +1,85 @@
+/* Joule Generation 3 · product-site layer (loads after g2.css) */
+
+.g3 { --tile-r: 30px; }
+.g3 .g2-cards { grid-template-columns: repeat(5, 1fr); }
+.g3 .g2-card-img { background: color-mix(in srgb, var(--bg-2) 80%, #fff); }
+.g3 .g2-card-img img { object-fit: contain; padding: 8%; }
+
+/* ---------- brand handoff ---------- */
+.g3-brand { display: flex; align-items: center; gap: .34em; line-height: 1; font-size: var(--brand-size, min(6.4vw, 11vh)); color: var(--ink); }
+.g3-brand .g3-jw { position: relative; z-index: 62; display: block; width: 1.55em; aspect-ratio: 1219 / 1025; margin: -.18em -.1em -.18em -.2em; transform-origin: 0 0; will-change: transform; }
+.g3-brand .g3-ww { position: relative; z-index: 62; display: block; line-height: 0; transform-origin: 0 0; will-change: transform; }
+.g3-brand .g3-jewel { width: 100%; height: 100%; object-fit: contain; }
+.g3-brand .g3-word { height: 1em; }
+.g3-brand.is-stacked { flex-direction: column; gap: .2em; }
+.g3-brand.is-stacked .g3-jw { width: 2.4em; margin: 0; }
+html.is-loading .g3-brand { opacity: 0; }
+html.is-ready .g3-brand .g3-jewel { animation: g3-jewel 1.3s var(--spring) both; }
+html.is-ready .g3-brand .g3-word { animation: g3-wipe .9s .2s cubic-bezier(.6, 0, .2, 1) both; }
+@keyframes g3-jewel { from { opacity: 0; transform: translateY(18%) rotate(-10deg) scale(.86); } }
+@keyframes g3-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---------- buttons ---------- */
+.g3-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; isolation: isolate; overflow: hidden;
+  transition: transform .4s var(--spring), box-shadow .4s var(--out), background-color .3s, color .3s; }
+.g3-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .28), transparent 70%); opacity: 0; transition: opacity .3s; }
+.g3-btn:hover { box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--accent) 80%, transparent); transform: translateY(-1px); }
+.g3-btn:hover::after { opacity: 1; }
+.g3-btn:active { transform: scale(.97); }
+.g3-btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent); }
+.g3-btn.ghost:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.g3-btn.ink { background: var(--ink); color: var(--bg); }
+.g3-btn.sm { height: 38px; padding: 0 16px; font-size: 14px; }
+.g3-btn svg, .g3-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--spring); }
+.g3-btn:hover svg, .g3-more:hover svg { transform: translateX(3px); }
+.g3-more { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.g3-ctas { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* ---------- product tile ---------- */
+.g3-tile { position: relative; display: grid; grid-template-rows: auto 1fr; min-height: 560px; padding: 44px 36px 0; border-radius: var(--tile-r); background: var(--tint, var(--bg-2)); overflow: hidden; text-align: center; isolation: isolate;
+  transition: transform .6s var(--spring), box-shadow .6s var(--out); }
+:root[data-theme="dark"] .g3-tile { background: color-mix(in srgb, var(--tint, #222) 9%, #121a1d); }
+.g3-tile:hover { transform: translateY(-4px); box-shadow: 0 40px 70px -40px rgba(13, 19, 21, .35); }
+.g3-tile-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.g3-tile-copy { position: relative; z-index: 2; display: grid; justify-items: center; gap: 8px; pointer-events: none; }
+.g3-tile-copy .g3-ctas { pointer-events: auto; margin-top: 10px; justify-content: center; }
+.g3-fam { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.g3-tile h3 { font-size: clamp(28px, 2.6vw, 40px); }
+.g3-tile p { color: var(--ink-2); font-size: 17px; }
+.g3-tile-art { position: relative; display: grid; place-items: end center; padding-top: 18px; }
+.g3-tile-art img { width: min(88%, 440px); max-height: 380px; object-fit: contain; filter: drop-shadow(0 26px 30px rgba(13, 19, 21, .12)); transition: scale .8s var(--spring); }
+.g3-tile:hover .g3-tile-art img { scale: 1.035; }
+
+/* ---------- section titles, misc ---------- */
+.g3-eyebrowless { font-size: clamp(34px, 4.4vw, 64px); letter-spacing: -.045em; }
+.g3-title { font-size: clamp(34px, 4.6vw, 68px); letter-spacing: -.045em; line-height: 1.02; }
+.g3-sub { font-size: clamp(17px, 1.4vw, 21px); color: var(--ink-2); }
+.g3-cut { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.g3-tt { width: 100%; aspect-ratio: 720 / 840; background-repeat: no-repeat; }
+
+/* specs row */
+.g3-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.g3-specs > div { padding: 22px 18px 0 0; display: grid; gap: 4px; }
+.g3-specs b { font-size: clamp(22px, 2vw, 30px); letter-spacing: -.03em; font-weight: 600; }
+.g3-specs span { color: var(--ink-3); font-size: 14px; }
+
+/* hotspots on lifestyle images */
+.g3-spot { position: absolute; z-index: 8; left: var(--x); top: var(--y); width: 0; height: 0; text-decoration: none; color: var(--j-black); }
+.g3-spot i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .35), 0 6px 16px rgba(0, 0, 0, .25); }
+.g3-spot i::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--j-aqua); }
+.g3-spot i::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .7); animation: g3-pulse 2.6s var(--out) infinite; }
+.g3-spot span { position: absolute; left: 18px; top: -16px; white-space: nowrap; padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 13.5px; font-weight: 600; opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .45s var(--spring); box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .3); }
+.g3-spot.left span { left: auto; right: 18px; transform: translateX(6px); }
+.g3-spot:hover span, .g3-spot:focus-visible span, .g3-spot.is-hint span { opacity: 1; transform: none; }
+@keyframes g3-pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+
+/* scroll cue: the hero leaves room so the next section peeks in */
+.g3-peek { min-height: 88svh; }
+
+@media (max-width: 900px) {
+  .g3 .g2-cards { grid-template-columns: repeat(2, 1fr); }
+  .g3-tile { min-height: 480px; padding: 36px 24px 0; }
+  .g3-specs { grid-template-columns: 1fr 1fr 1fr; }
+  .g3-specs b { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .g3-spot i::before { animation: none; } }

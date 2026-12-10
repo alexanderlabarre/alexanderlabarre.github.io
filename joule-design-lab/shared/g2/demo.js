@@ -17,7 +17,7 @@ const DOLLARS = KWH * PRICE;                      // ≈ 56
 export function mountDemo(el, { img = 'art2/home-day.webp', depth = 'art2/home-day-depth.webp', alt = 'Concept render of a modern home with solar panels on its roof', link = true } = {}) {
   el.classList.add('g2-demo');
   el.innerHTML = `
-    <figure class="media g2-demo-media" data-media data-depth="${SHARED}${depth}" data-parallax="0.03">
+    <figure class="media g2-demo-media" data-media ${depth ? `data-depth="${SHARED}${depth}"` : ''} data-parallax="0.03">
       <img src="${SHARED}${img}" alt="${alt}" loading="lazy">
       <svg class="g2-demo-sky over" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
         <path class="g2-demo-arc" d="M6 54 Q50 -8 94 54"/>
@@ -72,7 +72,7 @@ export function mountDemo(el, { img = 'art2/home-day.webp', depth = 'art2/home-d
 }
 
 // Shared footer: large lockup, real destinations, contact, an honest note.
-export function mountFooter(parent = document.body, { note = '' } = {}) {
+export function mountFooter(parent = document.body, { note = '', text = '' } = {}) {
   const f = document.createElement('footer');
   f.className = 'g2-foot';
   f.innerHTML = `
@@ -85,7 +85,7 @@ export function mountFooter(parent = document.body, { note = '' } = {}) {
         <a href="mailto:connect.joule@gmail.com">connect.joule@gmail.com</a>
       </nav>
     </div>
-    <small>Joule is an early-stage energy technology company. Products shown are concepts in development and are not for sale. Images are computer-generated concept renders, not photographs of real products or installations.${note ? ' ' + note : ''}</small>`;
+    <small>${text || 'Joule is an early-stage energy technology company. Products shown are concepts in development and are not for sale. Images are computer-generated concept renders, not photographs of real products or installations.'}${note ? ' ' + note : ''}</small>`;
   parent.appendChild(f);
   return f;
 }

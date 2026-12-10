@@ -1,0 +1,33 @@
+/* 22 · Night Studio — dark, cinematic, products lit like jewellery. This page is always dark. */
+:root, :root[data-theme="dark"], :root[data-theme="light"] { --font: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --bg: #0A0C0D; --bg-2: #131719; --surface: #15191B; --ink: #EDF4F4; --ink-2: #A9B5B8; --ink-3: #6F7D81; --line: rgba(237, 244, 244, .1); --accent: #62AEB3; --accent-ink: #0D1315; --glass: rgba(10, 12, 13, .72); color-scheme: dark; }
+h1, h2 { font-weight: 600; letter-spacing: -.05em; }
+.hero { position: relative; height: 94svh; overflow: hidden; display: grid; align-items: center; }
+.hero-media { position: absolute; inset: 0; margin: 0; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
+.hero-light { position: absolute; inset: 0; background: radial-gradient(440px circle at var(--lx, 70%) var(--ly, 40%), rgba(255, 244, 228, .12), transparent 70%); mix-blend-mode: screen; pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+.hero-copy { position: relative; display: grid; gap: 14px; justify-items: start; padding: var(--head-h) var(--pad) 0; padding-left: calc(var(--pad) + 2vw); }
+.hero .g3-brand { --brand-size: min(4.2vw, 7vh); margin-bottom: 3vh; color: var(--ink); }
+.hero h1 { position: relative; z-index: 3; font-size: clamp(48px, 7vw, 116px); line-height: .94; }
+.hero-line { position: relative; z-index: 3; font-size: clamp(18px, 1.6vw, 24px); color: var(--ink-2); }
+.hero .g3-ctas { position: relative; z-index: 3; margin-top: 12px; }
+html.is-ready .hero-media img { animation: n-in 2.4s var(--out) both; }
+html.is-ready .hero-copy > :not(.g3-brand) { animation: n-up 1s .4s var(--out) both; }
+@keyframes n-in { from { opacity: 0; transform: scale(1.06); } }
+@keyframes n-up { from { opacity: 0; transform: translateY(16px); } }
+.dark-grid { padding: 8vh 0 0; display: grid; gap: 4vh; }
+.dark-grid .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.p-night .g3-tile { background: radial-gradient(120% 80% at 50% 100%, #1B2225, #101416 70%); box-shadow: inset 0 0 0 1px var(--line); }
+.p-night .g3-tile::after { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(360px circle at var(--tx, 50%) var(--ty, 60%), rgba(98, 174, 179, .14), transparent 70%); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.p-night .g3-tile:hover::after { opacity: 1; }
+.p-night .g3-tile-art img { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .6)); }
+.glow { padding: 16vh 0 14vh; display: grid; gap: 4vh; }
+.glow-media { aspect-ratio: 16 / 9; --r: 30px; }
+.glow-title { text-align: center; }
+@media (max-width: 900px) {
+  .hero-media img { object-position: 62% 50%; }
+  .hero { align-items: end; }
+  .hero-copy { padding-bottom: 8vh; }
+  .dark-grid .grid { grid-template-columns: 1fr; }
+}
