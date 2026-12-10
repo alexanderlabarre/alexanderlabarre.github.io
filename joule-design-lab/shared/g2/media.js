@@ -191,7 +191,9 @@ function draw(now, dt) {
   if (!running) return;
   if (canvas.width !== Math.round(innerWidth * dpr) || canvas.height !== Math.round(innerHeight * dpr)) resize();
   // window.__g2Curve lets the test bench hold a curvature value for inspection.
-  const target = window.__g2Curve ?? (prefs.reduced ? 0 : clamp(scroll.v / 1800, -1, 1));
+  // Softened: a dead zone, so gentle scrolling stays flat, then a slower ramp and a lower ceiling.
+  const sv = Math.abs(scroll.v);
+  const target = window.__g2Curve ?? (prefs.reduced ? 0 : Math.sign(scroll.v) * clamp((sv - 350) / 2600, 0, 0.8));
   let moving = false;
   for (const it of items) {
     spring(it.rev, it.revealed ? 1 : 0, dt, 110, 12);
