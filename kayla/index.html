@@ -785,7 +785,44 @@ async function unlock(e){
 window.addEventListener('pagehide',()=>{if(nodesafe()){$('code').textContent='';$('prize').hidden=true;$('open').hidden=false}})
 function nodesafe(){return !!$('code')&&!!$('prize')&&!!$('open')}
 window.addEventListener('hashchange',()=>location.reload())
-if(hash==='wrap')wrap();else menu()
+function resetPage(){
+ const prefix=key+'.backup.'
+ let backups=[]
+ try{backups=Object.keys(localStorage).filter(k=>k.startsWith(prefix)).sort().reverse()}catch{}
+ view(`<section class="play"><h2>test the arcade</h2>
+ <p>${rating(0)+rating(1)+rating(2)} stars · this browser only</p>
+ <p>start over saves a local backup of your scores and doodle.</p>
+ <button class="btn" id="fresh">start over</button>
+ <div id="backups"></div><p id="resetMsg" role="status"></p>
+ <button class="pill" id="back">back to arcade</button></section>`)
+ const leave=()=>{history.replaceState(null,'',location.pathname);menu()}
+ $('back').onclick=leave
+ function swap(restore){
+ try{
+ const current=localStorage.getItem(key)
+ const next=restore?localStorage.getItem(restore):'{}'
+ if(!next)throw Error()
+ const parsed=JSON.parse(next)
+ if(current&&current!=='{}'){
+ const copy=prefix+Date.now()
+ localStorage.setItem(copy,current)
+ if(localStorage.getItem(copy)!==current)throw Error()
+ }
+ localStorage.setItem(key,next)
+ state=parsed
+ }catch{$('resetMsg').textContent='couldn’t switch saves. check browser storage.';return}
+ leave()
+ }
+ $('fresh').onclick=()=>swap(null)
+ for(const k of backups){
+ const b=document.createElement('button')
+ b.className='pill';b.style.margin='7px'
+ b.textContent='restore · '+new Date(Number(k.slice(prefix.length))).toLocaleString()
+ b.onclick=()=>swap(k);$('backups').append(b)
+ }
+ inkPage()
+}
+if(hash==='reset')resetPage();else if(hash==='wrap')wrap();else menu()
 </script>
 <audio id="track" preload="auto" src="./grove.wav"></audio>
 </body></html>
