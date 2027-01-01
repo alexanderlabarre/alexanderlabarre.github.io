@@ -6,7 +6,7 @@
 <title>Kayla’s birthday arcade</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#284c3f;--paper:#fffcf1;--tile:#afd885;--shadow:#7fb26a;--green:#347357;--berry:#bb4057}
+:root{--light:#dcebc8;--ink:#284c3f;--paper:#fffcf1;--tile:#afd885;--shadow:#7fb26a;--green:#347357;--berry:#bb4057}
 body{margin:0;color:var(--ink);background-color:#eff4cf;background-image:linear-gradient(90deg,#a7c98838 50%,transparent 50%),linear-gradient(#a7c98838 50%,transparent 50%);background-size:44px 44px;font:600 16px/1.45 "Trebuchet MS",system-ui,sans-serif;text-align:center;display:grid;min-height:100svh;place-items:center;padding:30px 12px}
 body:before,body:after{content:"✿";position:fixed;font-size:130px;color:#ffffff80;z-index:-1;top:3%;left:3%;transform:rotate(25deg)}
 body:after{top:auto;left:auto;bottom:0;right:4%}
@@ -36,16 +36,22 @@ header,.row,nav{display:flex;align-items:center;justify-content:space-between;ga
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
 .tile{background:var(--color);border:2px solid var(--ink);border-radius:24px;box-shadow:0 5px var(--ink);padding:18px 4px 14px;transition:transform .2s;position:relative}
 .tile:before{content:"";position:absolute;inset:6px;border:1.5px dashed #29433250;border-radius:17px}
-.tile svg{display:block;width:min(124px,90%);margin:auto;overflow:visible;transition:transform .25s}
-.tile:hover svg{transform:rotate(-7deg) scale(1.06)}
-.stars{font: bold 24px/1.4 Arial;letter-spacing:4px;color:#fffdf2;-webkit-text-stroke:1.4px #385447;paint-order:stroke fill;filter:drop-shadow(0 2px #385447)}
-.gold{color:#ffbf34}
-.reward{border:2px dashed #8ca380;background:#ecf2dd;border-radius:21px;width:100%;padding:13px;display:flex;align-items:center;gap:14px;text-align:left}
-.reward:not(:disabled){background:#ffdf9b;border:2px solid;box-shadow:0 4px}
-.reward strong{font-size:18px}.reward span{display:block;font-size:13px}.reward svg{width:54px;flex:none}.reward b{margin-left:auto;margin-right:8px}
-#swap{color:var(--berry);font-size:13px;margin-top:20px}
-section{animation:enter .3s ease-out}
-@keyframes enter{from{opacity:0;transform:translateY(6px)}}
+.tile>svg{display:block;width:min(124px,90%);margin:auto;overflow:visible;transition:transform .25s}
+.tile:hover>svg{transform:rotate(-7deg) scale(1.06)}
+.stars{display:inline-flex;gap:3px;vertical-align:middle;justify-content:center;align-items:center}
+.tile .stars{display:flex;margin:9px auto 1px}
+.doodle{width:30px;height:30px;vertical-align:middle;flex:none}
+.box .doodle,.drop .doodle{width:23px;height:23px}
+p .doodle,.btn .doodle{width:17px;height:17px;vertical-align:-3px}
+.reward{position:relative;display:grid;place-items:center;width:min(100%,435px);margin:29px auto 3px;padding:12px 10px 15px;border:2px solid var(--ink);border-radius:20px;background:#ffedb3;box-shadow:0 5px var(--ink);text-align:center}
+.reward:before{content:"";position:absolute;inset:6px;border:1.5px dashed #29433255;border-radius:13px}
+.reward:disabled{background:#e5e8de;color:#56665c;border-color:#78857a;box-shadow:0 5px #919d92;opacity:1}
+.reward strong{font:bold 26px/1.2 Georgia,serif;letter-spacing:-.7px}
+.reward small{font-size:14px;text-transform:none;letter-spacing:0;font-weight:600;margin-top:2px}
+.parcel{position:relative;width:103px;display:grid;place-items:center}
+.parcel svg{width:100%;display:block}
+.reward:disabled .parcel svg{filter:grayscale(.85);opacity:.48}
+.parcel b{position:absolute;inset:0;display:grid;place-items:center;font-size:43px;padding-top:10px;filter:drop-shadow(0 2px 2px #3a422d35)}
 .play{max-width:455px;margin:auto}
 nav{margin-bottom:12px}
 #board{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;border:4px solid #426750;background:#426750;border-radius:14px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin:14px 0}
@@ -71,9 +77,11 @@ label{display:block;text-align:left;font-size:14px;margin-top:12px}
 body{padding:24px 10px}main{padding:23px 14px;border-radius:25px;max-width:510px}
 .grid{grid-template-columns:1fr;gap:13px;margin:16px 0 19px}
 .tile{display:flex;align-items:center;gap:9px;padding:9px 15px 9px 11px}
-.tile svg{width:clamp(54px,17vw,76px);margin:0}.tile h3{font-size:clamp(18px,5.5vw,24px)}
-.tile .stars{margin-left:auto;white-space:nowrap;font-size:clamp(15px,4.8vw,19px);letter-spacing:1px}
-#frog{width:149px}.reward{gap:8px;padding:10px}.reward svg{width:40px}.reward strong{font-size:16px}.reward span{font-size:12px}.reward b{margin-right:0}
+.tile>svg{width:clamp(54px,17vw,76px);margin:0}.tile h3{font-size:clamp(18px,5.5vw,24px)}
+.tile .stars{margin:0 0 0 auto;gap:1px}
+.tile .doodle{width:clamp(17px,5.7vw,25px);height:auto}
+#frog{width:149px}.reward{margin-top:20px;padding:9px 8px 12px}.parcel{width:82px}.parcel b{font-size:35px}.reward strong{font-size:23px}
+@media(max-width:365px){.tile{padding-inline:9px;gap:4px}.tile h3{font-size:17px}.tile>svg{width:46px}}
 .pill{padding:7px 11px;font-size:13px}.swatch{width:26px;height:26px}
 .row{font-size:14px;gap:4px}small{font-size:10px}
 }
@@ -107,41 +115,51 @@ icon('<g transform="rotate(10 70 55)"><rect x="29" y="19" width="80" height="77"
 const present=icon('<path d="M70 38Q12 31 38 12Q56 1 70 38Q85 1 102 12Q128 31 70 38" fill="#f97586"/><rect x="29" y="40" width="82" height="59" rx="7" fill="#fed461"/><rect x="22" y="33" width="96" height="21" rx="5" fill="#ffe68a"/><path d="M61 33H79V99H61Z" fill="#f97586"/>')
 const names=['Minesweeper','Berry Beats','Doodle Club'],colors=['#d7efb8','#ffd8e0','#ffebaf']
 const key='kayla.arcade.v3',hash=location.hash.slice(1),payload=hash.startsWith('gift.')?hash.slice(5):''
-let state={},cleanup=()=>{},pink=false
+let state={},cleanup=()=>{}
 try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('Storage is full or disabled. Keep this page open to keep your progress.')}}
 const rating=i=>state[i]?.stars||0,completed=()=>names.filter((_,i)=>rating(i)).length
-const stars=n=>'<span class="stars" aria-label="'+n+' of 3 stars"><span class="gold">'+'★'.repeat(n)+'</span>'+'★'.repeat(3-n)+'</span>'
+const outlines=[
+'M44 10C51 -1 56 7 59 15L67 32Q107 30 91 48L74 63Q89 105 65 89L47 77Q7 110 21 71L25 59Q-12 38 15 35L34 33Z',
+'M53 11Q65 -4 67 18L70 35Q108 42 88 55L71 65Q74 107 55 88L42 75Q1 96 22 63L28 54Q-8 20 23 29L39 31Z',
+'M33 33C40 -8 51 2 58 18L64 30C109 19 96 39 76 56C101 99 80 97 55 78Q17 113 24 78L27 64C-6 60 -2 44 33 33Z']
+function doodle(i,on=true){
+ const d=outlines[i]
+ return `<svg class="doodle" viewBox="0 0 100 100" aria-hidden="true" data-shape="${i+1}"><path d="${d}" fill="${on?'#ffb62f':'#e0dcca'}"/><path d="${d}" transform="translate(4 1) scale(.92 .89)" fill="${on?'#ffe269':'#fffdf2'}"/><path d="${d}" stroke="${on?'#344234':'#677363'}" stroke-width="7" stroke-linejoin="round" fill="none"/></svg>`
+}
+const rowStars=(i,n)=>Array.from({length:n},(_,j)=>doodle((i+j)%3)).join('')
+const stars=(n,i)=>'<span class="stars" role="img" aria-label="'+n+' of 3 stars">'+[0,1,2].map(j=>doodle((i+j)%3,j<n)).join('')+'</span>'
+function cardStar(g,i,on,x,y){
+ const d=new Path2D(outlines[i])
+ g.save();g.translate(x-19,y-19);g.scale(.38,.38)
+ g.fillStyle=on?'#ffb62f':'#e0dcca';g.fill(d)
+ g.save();g.translate(4,1);g.scale(.92,.89);g.fillStyle=on?'#ffe269':'#fffdf2';g.fill(d);g.restore()
+ g.strokeStyle=on?'#344234':'#677363';g.lineWidth=7;g.lineJoin='round';g.stroke(d);g.restore()
+}
 function view(content){cleanup();cleanup=()=>{};app.innerHTML=content;window.scrollTo(0,0)}
 function play(i,html){
- view('<section class="play"><nav><button class="pill" id="home">‹ Menu</button>'+stars(rating(i))+'</nav><h2>'+names[i]+'</h2>'+html+'</section>')
+ view('<section class="play"><nav><button class="pill" id="home">‹ Menu</button>'+stars(rating(i),i)+'</nav><h2>'+names[i]+'</h2>'+html+'</section>')
  $('home').onclick=menu
 }
 function menu(){
  const n=completed()
- view(`<section><header><small>Dec 31 ✿ Kayla</small><span class="box">★ ${rating(0)+rating(1)+rating(2)} / 9</span></header>
+ view(`<section><header><small>Dec 31 ✿ Kayla</small><span class="box">${doodle(0)} ${rating(0)+rating(1)+rating(2)} / 9</span></header>
  ${frog}<h1>happy birthday, kayla!</h1>
- <p>${n===3?'all three done! there’s a little something for you below.':'pick a game! one star in each opens your present.'}</p>
- <div class="grid">${names.map((name,i)=>`<button class="tile" style="--color:${colors[i]}">${art[i]}<h3>${name}</h3>${stars(rating(i))}</button>`).join('')}</div>
- <button id="reward" class="reward" ${n<3?'disabled':''}>${present}<div><strong>${n<3?'Birthday surprise':'Open your birthday card'}</strong><span>${n<3?'Locked · '+n+' of 3 games complete':'All three games complete'}</span></div><b>${n<3?'<svg style="width:24px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="12" rx="4"/><path d="M7 10V7a5 5 0 0110 0v3m-5 5v3"/></svg>':'→'}</b></button>
- <button id="swap">${pink?'okay okay, green it is ↶':'i almost made this whole thing pink… wanna see?'}</button></section>`)
+ <p>${n===3?'all three done! there’s a little something for you below.':'pick a game!'}</p>
+ <div class="grid">${names.map((name,i)=>`<button class="tile" style="--color:${colors[i]}">${art[i]}<h3>${name}</h3>${stars(rating(i),i)}</button>`).join('')}</div>
+ <button id="reward" class="reward" ${n<3?'disabled aria-label="Birthday surprise locked, '+n+' of 3 complete"':''}><span class="parcel">${present}${n<3?'<b aria-hidden="true">🔒</b>':''}</span><strong>${n<3?'Birthday surprise':'Open your birthday card'}</strong><small>${n} of 3 complete</small></button></section>`)
  document.querySelectorAll('.tile').forEach((b,i)=>b.onclick=[mines,beats,draw][i])
  $('reward').onclick=finalCard
- $('swap').onclick=()=>{
- pink=!pink
- document.body.style.cssText=pink?'--tile:#ffa8be;--shadow:#eb93aa;--green:#a44367;background-color:#ffe7f2;background-image:linear-gradient(90deg,#ff9dc438 50%,transparent 50%),linear-gradient(#ff9dc438 50%,transparent 50%);--paper:#fff6fa':''
- menu()
- }
 }
 function finish(i,record,summary){
  if(i===2||record.stars>rating(i)||record.stars===rating(i)&&(i===0?record.seconds<state[i].seconds:record.hits>state[i].hits||record.hits===state[i].hits&&record.combo>state[i].combo))state[i]=record
  save()
- play(i,`<div style="width:145px;margin:20px auto">${art[i]}</div><div style="transform:scale(1.5)">${stars(record.stars)}</div><h2>${['Board cleared!','Song complete!','On the card!'][i]}</h2><p>${summary}</p><button class="btn" id="next">${completed()===3?'Open your card':'Back to arcade'} →</button><br><button class="pill" id="again">Play again</button>`)
+ play(i,`<div style="width:145px;margin:20px auto">${art[i]}</div><div style="transform:scale(1.5)">${stars(record.stars,i)}</div><h2>${['Board cleared!','Song complete!','On the card!'][i]}</h2><p>${summary}</p><button class="btn" id="next">${completed()===3?'Open your card':'Back to arcade'} →</button><br><button class="pill" id="again">Play again</button>`)
  $('next').onclick=completed()===3?finalCard:menu
  $('again').onclick=[mines,beats,draw][i]
 }
 function mines(){
- play(0,`<p>Clear all safe tiles. Right-click or toggle Flag.</p><div class="row"><span id="left">8 mines</span><span id="timer">0s</span><button id="flag" class="pill" aria-pressed="false">⚑ Flag</button><button id="retry" class="pill">Restart</button></div><div id="board"></div><button id="rescue" class="btn" hidden>Oops! Flag it & keep going</button><p>★ Clear the board · ★★ No mines hit<br>★★★ Perfect in 60 seconds or less</p>`)
+ play(0,`<p>Clear all safe tiles. Right-click or toggle Flag.</p><div class="row"><span id="left">8 mines</span><span id="timer">0s</span><button id="flag" class="pill" aria-pressed="false">⚑ Flag</button><button id="retry" class="pill">Restart</button></div><div id="board"></div><button id="rescue" class="btn" hidden>Oops! Flag it & keep going</button><p>${rowStars(0,1)} Clear the board · ${rowStars(0,2)} No mines hit<br>${rowStars(0,3)} Perfect in 60 seconds or less</p>`)
  const bombs=new Set(),open=new Set(),flags=new Set()
  let start=0,mode=false,paused=false,mistakes=0
  const time=()=>start?Math.ceil((performance.now()-start)/1000):0
@@ -199,7 +217,7 @@ function beats(){
  play(1,`<p>Tap when the stars reach the rings. Use D F J K or tap the lanes.</p>
  <div class="row"><span id="score">0 hits</span><span id="judge">Berry bop</span><span id="combo">0 combo</span></div>
  <div id="lanes">${[...'DFJK'].map(k=>'<button class="lane" aria-label="'+k+'"><b>'+k+'</b></button>').join('')}</div>
- <button id="go" class="btn">▶ Play · 24s</button><p>★ Hit 12 notes · ★★ 75% · ★★★ 95%</p>`)
+ <button id="go" class="btn">▶ Play · 24s</button><p>${rowStars(1,1)} Hit 12 notes · ${rowStars(1,2)} 75% · ${rowStars(1,3)} 95%</p>`)
  const audio=$('track'),lanes=[...document.querySelectorAll('.lane')]
  let frame,active=false,hits=0,combo=0,best=0
  const notes=[],pattern=[0,1,2,3,1,2,0,3,2,1,3,0,1,2,3,2]
@@ -226,7 +244,7 @@ function beats(){
  const d=n.t-audio.currentTime
  if(d>1.45)continue
  if(d<-.165){n.done=true;n.el?.remove();combo=0;$('judge').textContent='Miss';score();continue}
- if(!n.el){n.el=document.createElement('span');n.el.className='drop';n.el.textContent='★';n.el.style.background=['#ffc4d5','#ffe587','#b9e998','#c9bbff'][n.l];lanes[n.l].append(n.el)}
+ if(!n.el){n.el=document.createElement('span');n.el.className='drop';n.el.innerHTML=doodle((notes.indexOf(n)+1)%3);n.el.style.background=['#ffc4d5','#ffe587','#b9e998','#c9bbff'][n.l];lanes[n.l].append(n.el)}
  n.el.style.bottom=(10+d*70)+'%'
  }
  frame=requestAnimationFrame(tick)
@@ -257,7 +275,7 @@ function draw(){
  <div class="row">${palette.map((p,i)=>'<button class="swatch" aria-label="'+['Ink','Pink','Orange','Yellow','Green','Blue','Purple','Eraser'][i]+'" style="background:'+p+'">'+(i===7?'×':'')+'</button>').join('')}</div>
  <canvas id="art" width="840" height="560"></canvas>
  <div class="row"><input id="width" aria-label="Brush size" type="range" min="4" max="55" value="14"><button class="pill" id="undo">Undo</button><button class="pill" id="clear">Clear</button></div>
- <p>★ Make a doodle · ★★ Use 2 colors<br>★★★ Use 3 colors and 8 strokes</p><button class="btn" id="submit" disabled>Add to card</button>`)
+ <p>${rowStars(2,1)} Make a doodle · ${rowStars(2,2)} Use 2 colors<br>${rowStars(2,3)} Use 3 colors and 8 strokes</p><button class="btn" id="submit" disabled>Add to card</button>`)
  const canvas=$('art'),ctx=canvas.getContext('2d'),sw=[...document.querySelectorAll('.swatch')]
  let theme,strokes=[],stroke=null,id,color
  function roll(){let options=themes.filter(t=>t!==theme);theme=options[Math.floor(Math.random()*options.length)];$('prompt').textContent='Draw a '+theme}
@@ -274,7 +292,7 @@ function draw(){
  const count=new Set(strokes.map(s=>s.color).filter(c=>c!=='#ffffff')).size
  const ink=count&&ctx.getImageData(0,0,840,560).data.some(v=>v<240)
  const n=ink?count>=3&&strokes.length>=8?3:count>=2?2:1:0
- $('submit').disabled=!ink;$('submit').textContent='Add to card '+('★'.repeat(n));return n
+ $('submit').disabled=!ink;$('submit').innerHTML='Add to card '+rowStars(2,n);return n
  }
  canvas.onpointerdown=e=>{
  if(stroke)return
@@ -319,7 +337,7 @@ async function finalCard(){
  let x=168+i*282
  box(x-133,782,266,149,colors[i])
  line(n,826,31,'Georgia','#254c3b',x)
- line('★'.repeat(rating(i))+'☆'.repeat(3-rating(i)),868,36,'sans-serif','#995018',x)
+ for(let j=0;j<3;j++)cardStar(g,(i+j)%3,j<rating(i),x+(j-1)*42,852)
  line([state[0].seconds+'s · '+state[0].mistakes+' mines hit',state[1].pct+'% · '+state[1].combo+' combo',state[2].count+' strokes'][i],908,23,'sans-serif','#254c3b',x)
  })
  line('i learned minesweeper for this and i finally get it :)',994,31,'Georgia')
