@@ -362,7 +362,8 @@ function goals(i,labels){
  return '<div class="goals">'+labels.map((l,j)=>'<div><span>'+rowStars(i,j+1)+'</span>'+l+'</div>').join('')+'</div>'
 }
 const names=['minesweeper','berrybeats','doodle'],colors=['#d7efb8','#ffd8e0','#ffebaf']
-const key='kayla.arcade.v3',hash=location.hash.slice(1),demo=hash.startsWith('demo.'),payload=demo||hash.startsWith('gift.')?hash.slice(5):''
+const key='kayla.arcade.v3',hash=location.hash.slice(1),demo=!hash.startsWith('gift.')
+const payload=!demo||hash.startsWith('demo.')?hash.slice(5):'py8jamFcZDJNxiHZf21hrVIJ_iJqh96td1vnbveKAAEz23noUFmjVcMcafDUr5ru5YT56gtyMqBeeuSS09Dg'
 let state={},cleanup=()=>{}
 try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('Storage is full or disabled. Keep this page open to keep your progress.')}}
