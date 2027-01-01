@@ -8,7 +8,7 @@
 *{box-sizing:border-box}
 :root{--light:#dcebc8;--ink:#284c3f;--paper:#fffcf1;--tile:#afd885;--shadow:#7fb26a;--green:#347357;--berry:#bb4057}
 body{margin:0;color:var(--ink);background-color:#eff4cf;background-image:linear-gradient(90deg,#a7c98838 50%,transparent 50%),linear-gradient(#a7c98838 50%,transparent 50%);background-size:44px 44px;font:600 16px/1.45 "Trebuchet MS",system-ui,sans-serif;text-align:center;display:grid;min-height:100svh;place-items:center;padding:30px 12px}
-body:before,body:after{content:"✿";position:fixed;font-size:130px;color:#ffffff80;z-index:-1;top:3%;left:3%;transform:rotate(25deg)}
+body:before,body:after{content:"";width:1em;height:1em;background:radial-gradient(circle at 50% 22%,currentColor 20%,transparent 21%),radial-gradient(circle at 78% 45%,currentColor 20%,transparent 21%),radial-gradient(circle at 67% 76%,currentColor 20%,transparent 21%),radial-gradient(circle at 33% 76%,currentColor 20%,transparent 21%),radial-gradient(circle at 22% 45%,currentColor 20%,transparent 21%);position:fixed;font-size:130px;color:#ffffff80;z-index:-1;top:3%;left:3%;transform:rotate(25deg)}
 body:after{top:auto;left:auto;bottom:0;right:4%}
 main{width:min(850px,calc(100vw - 24px));min-width:0;position:relative;background:var(--paper);border:2.5px solid var(--ink);border-radius:34px;box-shadow:0 7px var(--ink),0 18px 45px #254e3422;padding:30px}
 main:before{content:"";position:absolute;width:108px;height:30px;top:-15px;left:calc(50% - 54px);transform:rotate(-4deg);background:repeating-linear-gradient(55deg,#ffabb8eb 0 9px,#ffd5d9eb 9px 18px);clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}
@@ -26,8 +26,8 @@ h2{font-size:clamp(28px,5vw,39px);margin:10px 0}
 h3{font-size:25px}
 p{font-size:15px;font-weight:500;margin:10px auto;max-width:48ch}
 small,.label{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-#frog{display:block;width:196px;margin:auto;overflow:visible;animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-4px) rotate(1deg)}}
+#frog{display:block;width:196px;margin:auto;overflow:visible;}
+
 header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pill,.btn,.box{border:2px solid var(--ink);border-radius:24px;padding:8px 16px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:750;background:#fffdf6;box-shadow:0 3px var(--ink);font-size:14px;text-decoration:none}
 .btn{background:var(--green);color:white;padding:12px 23px;margin:10px 3px}
@@ -50,8 +50,8 @@ p .doodle,.btn .doodle{width:17px;height:17px;vertical-align:-3px}
 .reward small{font-size:14px;text-transform:none;letter-spacing:0;font-weight:600;margin-top:2px}
 .parcel{position:relative;width:103px;display:grid;place-items:center}
 .parcel svg{width:100%;display:block}
-.reward:disabled .parcel svg{filter:grayscale(.85);opacity:.48}
-.parcel b{position:absolute;inset:0;display:grid;place-items:center;font-size:43px;padding-top:10px;filter:drop-shadow(0 2px 2px #3a422d35)}
+.reward:disabled .parcel>svg:first-child{filter:grayscale(.85);opacity:.48}
+
 .play{max-width:455px;margin:auto}
 nav{margin-bottom:12px}
 #board{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;border:4px solid #426750;background:#426750;border-radius:14px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin:14px 0}
@@ -80,14 +80,66 @@ body{padding:24px 10px}main{padding:23px 14px;border-radius:25px;max-width:510px
 .tile>svg{width:clamp(54px,17vw,76px);margin:0}.tile h3{font-size:clamp(18px,5.5vw,24px)}
 .tile .stars{margin:0 0 0 auto;gap:1px}
 .tile .doodle{width:clamp(17px,5.7vw,25px);height:auto}
-#frog{width:149px}.reward{margin-top:20px;padding:9px 8px 12px}.parcel{width:82px}.parcel b{font-size:35px}.reward strong{font-size:23px}
+#frog{width:149px}.reward{margin-top:20px;padding:9px 8px 12px}.parcel{width:82px}.reward strong{font-size:23px}
 @media(max-width:365px){.tile{padding-inline:9px;gap:4px}.tile h3{font-size:17px}.tile>svg{width:46px}}
 .pill{padding:7px 11px;font-size:13px}.swatch{width:26px;height:26px}
 .row{font-size:14px;gap:4px}small{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background-size:var(--check,44px) var(--check,44px)}
+main{zoom:var(--size,1);border-radius:35px 29px 38px 31px / 31px 38px 30px 34px}
+main:has(.play){width:min(575px,calc(100vw - 24px))}
+main,.label,small,button{text-transform:lowercase}
+#prompt{line-height:1.4} .row:has(#prompt){margin:10px auto 18px}
+#art{margin-top:19px}
+#clear{color:#a34155}
+#flag[aria-pressed=true]{box-shadow:inset 0 2px #b25865}
+input,textarea,#code,.lane{text-transform:none}
+header small,.title{display:flex;align-items:center;gap:8px}
+.title{justify-content:center;margin:4px 0 12px}
+.title svg{width:67px;transform:rotate(-6deg)}
+.pen{display:inline-block;width:20px;height:20px;vertical-align:middle;flex-shrink:0}
+header .pen{width:18px;height:18px}
+.parcel .lock{width:51%;position:absolute;top:26%;transform:rotate(-6deg)}
+#frog,.tile>svg,.title svg,.parcel svg,.pen{filter:url(#paperink)}
+.reward:disabled .parcel>svg:first-child{opacity:.4}
+h1{margin-top:5px}
+.grid{margin-top:33px}
+.tile{border-radius:25px 21px 26px 19px / 22px 27px 20px 24px}
+.tile:nth-child(2){border-radius:22px 28px 20px 27px / 25px 21px 27px 19px}
+.pill,.btn,.box{border-radius:24px 20px 23px 18px / 20px 25px 18px 23px}
+.pill,.btn{min-height:38px}
+.box{font-size:17px;gap:9px;padding:4px 15px}
+.goals{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:6px;margin:15px auto 6px;font-size:13px}
+.goals div{display:grid;place-content:center;gap:4px;line-height:1.2}
+.goals div+div{border-left:1.5px dashed #abc29e}
+.goals .doodle{width:19px;height:19px}
+#board{background:#41624c;border-color:#41624c;border-radius:17px 13px 16px 15px;box-shadow:0 4px #294839}
+.sq{border-radius:7px 6px 9px 5px;font-family:"Comic Sans MS",system-ui,sans-serif}
+.sq:nth-child(3n){border-radius:6px 9px 5px 7px}
+.sq .pen{width:76%;height:auto}
+.sq:not(.open):nth-child(5n+2){background-color:#b7dc90}
+.sq:not(.open):nth-child(7n){background-color:#a6d382}
+#art{border-radius:12px 17px 12px 18px;box-shadow:0 5px #c8dbaa}
+.swatch{border-radius:48% 52% 45% 55% / 55% 46% 54% 45%;box-shadow:inset 2px 3px #ffffff66}
+.swatch:nth-child(even){border-radius:55% 45% 53% 47% / 48% 55% 45% 52%}
+.swatch.on{outline-style:dashed}
+#prompt{font-family:"Segoe Print","Comic Sans MS",cursive;font-size:21px}
+#lanes{background:#f4eade;box-shadow:0 4px var(--ink)}
+.lane{color:var(--ink);border-right:2px dashed #48635055}
+.lane:nth-child(1){background:#ffe1e9}
+.lane:nth-child(2){background:#fff1c7}
+.lane:nth-child(3){background:#e4f4cf}
+.lane:nth-child(4){background:#ede5ff}
+.lane b{border:2px dashed #45624d;background:#fffdf1bd;font-size:20px;border-radius:18px 12px 16px 13px}
+.lane.lit b{background:#ffe572;box-shadow:0 0 0 4px #fff9}
+.drop{border-radius:16px 12px 15px 11px}
+#judge{font-family:"Segoe Print","Comic Sans MS",cursive}
+#submit:disabled{opacity:.65}
+@media(max-width:715px){.grid{margin-top:19px}.title svg{width:51px}.goals{font-size:12px}.pill{padding-inline:9px;gap:4px}.pill .pen{width:17px}.box{font-size:15px}#prompt{font-size:17px}}
+@media(max-width:365px){.row{font-size:12px}.pill{font-size:12px;padding-inline:7px}.goals{font-size:11px}.swatch{width:23px;height:23px}input[type=range]{width:76px}}
 </style></head>
-<body><main id="app"></main>
+<body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="paperink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".095" numOctaves="2" seed="17" type="fractalNoise" result="texture"/><feDisplacementMap in="SourceGraphic" in2="texture" scale="1.7" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"></main>
 <script>
 const $=id=>document.getElementById(id),app=$('app')
 const frog=`<svg id="frog" viewBox="0 0 270 150" aria-hidden="true" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
@@ -113,7 +165,24 @@ icon('<path d="M69 38Q40 44 36 15Q68 9 69 38Q74 4 105 12Q103 37 69 38" fill="#72
 icon('<path d="M45 47Q22 3 46 4Q59 5 63 41M78 41Q84 0 99 5Q115 13 93 47" fill="#fff9ee"/><path d="M39 54C41 26 99 26 101 54Q119 95 70 97Q21 95 39 54" fill="#fff9ee"/><path d="M28 68C19 5 121 5 112 68" fill="none" stroke-width="10"/><path d="M28 68C19 5 121 5 112 68" fill="none" stroke="#ff9bad" stroke-width="4"/><rect x="21" y="55" width="20" height="31" rx="9" fill="#ff9bad"/><rect x="99" y="55" width="20" height="31" rx="9" fill="#ff9bad"/>'+face+'<path d="M125 37V17l9 4" fill="none"/><ellipse cx="120" cy="37" rx="6" ry="4" fill="#284c3f"/>'),
 icon('<g transform="rotate(10 70 55)"><rect x="29" y="19" width="80" height="77" rx="10" fill="#f5a099"/><rect x="25" y="14" width="80" height="77" rx="10" fill="#fffef6"/><path d="M40 9v13M55 9v13M70 9v13M85 9v13" stroke-width="6"/><path d="M45 45Q35 27 51 38Q60 24 65 40Q70 55 45 45" fill="#ff98ac"/>'+face+'</g><path d="M81 82L105 27L121 34L97 89L80 101Z" fill="#ffd56e"/><path d="M81 82L97 89L80 101Z" fill="#fbe6c9"/><path d="M105 27Q111 10 122 18Q129 22 121 34Z" fill="#ff8494"/>')]
 const present=icon('<path d="M70 38Q12 31 38 12Q56 1 70 38Q85 1 102 12Q128 31 70 38" fill="#f97586"/><rect x="29" y="40" width="82" height="59" rx="7" fill="#fed461"/><rect x="22" y="33" width="96" height="21" rx="5" fill="#ffe68a"/><path d="M61 33H79V99H61Z" fill="#f97586"/>')
-const names=['Minesweeper','Berry Beats','Doodle Club'],colors=['#d7efb8','#ffd8e0','#ffebaf']
+const order=[0,2,1]
+const ink=(paths,cls='pen')=>'<svg aria-hidden="true" class="'+cls+'" viewBox="0 0 48 48" fill="none" stroke="#294839" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">'+paths+'</svg>'
+const pics={
+ lock:ink('<path d="M12 23Q9 5 23 4Q37 2 36 22" stroke-width="9"/><path d="M12 23Q9 5 23 4Q37 2 36 22" stroke="#fff8da" stroke-width="4"/><path d="M6 22Q6 18 11 18L37 17Q43 17 42 24L41 39Q41 44 36 44L12 45Q6 45 6 39Z" fill="#ffcf60"/><path d="M10 38Q21 41 37 38" stroke="#eea245"/><path d="M11 28L12 23L17 23" stroke="#fff7bf"/><path d="M23 34L23 30" stroke-width="5"/><circle cx="23" cy="28" r="3" fill="#294839"/>','lock'),
+ flower:ink('<path d="M24 15C12 -7 1 15 14 21C-8 25 8 46 19 33C18 52 39 47 32 31C48 42 51 17 35 21C48 7 27 -1 24 15Z" fill="#fff9ed"/><circle cx="25" cy="24" r="6" fill="#ffcd53"/>'),
+ flag:ink('<path d="M14 40L11 6M7 42L27 40"/><path d="M12 7Q21 2 29 8Q36 11 41 6L40 25Q33 30 26 25Q20 21 14 26Z" fill="#ff8295"/><path d="M17 11L22 10" stroke="#fff3e5"/>'),
+ mine:ink('<path d="M31 13Q31 5 39 7M40 11L45 14M41 4L44 2"/><path d="M23 12L26 7L35 11L33 17C50 39 18 55 8 37C1 25 10 12 23 12Z" fill="#416853"/><path d="M12 26Q13 20 20 19" stroke="#fffae5"/>'),
+ back:ink('<path d="M40 23Q27 25 7 23L20 10M7 23L21 37" stroke-width="5"/>'),
+ again:ink('<path d="M10 18C19 -3 47 9 40 30C34 47 10 43 8 28M9 6L9 19L21 17" stroke-width="4"/>'),
+ undo:ink('<path d="M7 18Q43 9 39 38Q34 27 8 30L7 37L2 24L10 9Z" fill="#ffcb67"/>'),
+ eraser:ink('<path d="M4 30L25 5Q27 2 31 5L44 15L23 42L15 42Z" fill="#ffa3ae"/><path d="M4 30L12 21L29 34L23 42L15 42Z" fill="#fff8dc"/>'),
+ play:ink('<path d="M12 7Q13 4 18 7L41 21Q45 24 40 27L17 42Q10 45 11 38Z" fill="#ffdd71"/>'),
+ save:ink('<path d="M24 5L23 31L12 20M23 31L36 19M6 32L6 41Q20 43 42 40L42 31" stroke-width="4"/>')
+}
+function goals(i,labels){
+ return '<div class="goals">'+labels.map((l,j)=>'<div><span>'+rowStars(i,j+1)+'</span>'+l+'</div>').join('')+'</div>'
+}
+const names=['minesweeper','berrybeats','doodleclub'],colors=['#d7efb8','#ffd8e0','#ffebaf']
 const key='kayla.arcade.v3',hash=location.hash.slice(1),payload=hash.startsWith('gift.')?hash.slice(5):''
 let state={},cleanup=()=>{}
 try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
@@ -136,30 +205,36 @@ function cardStar(g,i,on,x,y){
  g.save();g.translate(4,1);g.scale(.92,.89);g.fillStyle=on?'#ffe269':'#fffdf2';g.fill(d);g.restore()
  g.strokeStyle=on?'#344234':'#677363';g.lineWidth=7;g.lineJoin='round';g.stroke(d);g.restore()
 }
-function view(content){cleanup();cleanup=()=>{};app.innerHTML=content;window.scrollTo(0,0)}
+function resizeBook(){
+ const ratio=Math.max(1,Math.min(1.5,(innerWidth-54)/850,(innerHeight-56)/(app.querySelector('.play')?823:716)))
+ document.documentElement.style.setProperty('--size',ratio)
+ document.documentElement.style.setProperty('--check',44*ratio+'px')
+}
+window.addEventListener('resize',resizeBook)
+function view(content){cleanup();cleanup=()=>{};app.innerHTML=content;resizeBook();window.scrollTo(0,0)}
 function play(i,html){
- view('<section class="play"><nav><button class="pill" id="home">‹ Menu</button>'+stars(rating(i),i)+'</nav><h2>'+names[i]+'</h2>'+html+'</section>')
+ view('<section class="play"><nav><button class="pill" id="home">'+pics.back+'menu</button>'+stars(rating(i),i)+'</nav><h2 class="title">'+(html.includes('id="next"')?'':art[i])+names[i]+'</h2>'+html+'</section>')
  $('home').onclick=menu
 }
 function menu(){
  const n=completed()
- view(`<section><header><small>Dec 31 ✿ Kayla</small><span class="box">${doodle(0)} ${rating(0)+rating(1)+rating(2)} / 9</span></header>
+ view(`<section><header><small>dec 31 ${pics.flower} kayla</small><span class="box">${doodle(0)} ${rating(0)+rating(1)+rating(2)}</span></header>
  ${frog}<h1>happy birthday, kayla!</h1>
- <p>${n===3?'all three done! there’s a little something for you below.':'pick a game!'}</p>
- <div class="grid">${names.map((name,i)=>`<button class="tile" style="--color:${colors[i]}">${art[i]}<h3>${name}</h3>${stars(rating(i),i)}</button>`).join('')}</div>
- <button id="reward" class="reward" ${n<3?'disabled aria-label="Birthday surprise locked, '+n+' of 3 complete"':''}><span class="parcel">${present}${n<3?'<b aria-hidden="true">🔒</b>':''}</span><strong>${n<3?'Birthday surprise':'Open your birthday card'}</strong><small>${n} of 3 complete</small></button></section>`)
- document.querySelectorAll('.tile').forEach((b,i)=>b.onclick=[mines,beats,draw][i])
+
+ <div class="grid">${order.map(i=>`<button class="tile" style="--color:${colors[i]}">${art[i]}<h3>${names[i]}</h3>${stars(rating(i),i)}</button>`).join('')}</div>
+ <button id="reward" class="reward" ${n<3?'disabled aria-label="birthday surprise locked, '+n+' of 3 complete"':''}><span class="parcel">${present}${n<3?pics.lock:''}</span><strong>${n<3?'birthday surprise':'open your birthday card'}</strong><small>${n} of 3 complete</small></button></section>`)
+ document.querySelectorAll('.tile').forEach((b,i)=>b.onclick=[mines,draw,beats][i])
  $('reward').onclick=finalCard
 }
 function finish(i,record,summary){
  if(i===2||record.stars>rating(i)||record.stars===rating(i)&&(i===0?record.seconds<state[i].seconds:record.hits>state[i].hits||record.hits===state[i].hits&&record.combo>state[i].combo))state[i]=record
  save()
- play(i,`<div style="width:145px;margin:20px auto">${art[i]}</div><div style="transform:scale(1.5)">${stars(record.stars,i)}</div><h2>${['Board cleared!','Song complete!','On the card!'][i]}</h2><p>${summary}</p><button class="btn" id="next">${completed()===3?'Open your card':'Back to arcade'} →</button><br><button class="pill" id="again">Play again</button>`)
+ play(i,`<div style="width:145px;margin:20px auto">${art[i]}</div><div style="transform:scale(1.5)">${stars(record.stars,i)}</div><h2>${['Board cleared!','Song complete!','On the card!'][i]}</h2><p>${summary}</p><button class="btn" id="next">${completed()===3?'Open your card':'Back to arcade'}</button><br><button class="pill" id="again">Play again</button>`)
  $('next').onclick=completed()===3?finalCard:menu
  $('again').onclick=[mines,beats,draw][i]
 }
 function mines(){
- play(0,`<p>Clear all safe tiles. Right-click or toggle Flag.</p><div class="row"><span id="left">8 mines</span><span id="timer">0s</span><button id="flag" class="pill" aria-pressed="false">⚑ Flag</button><button id="retry" class="pill">Restart</button></div><div id="board"></div><button id="rescue" class="btn" hidden>Oops! Flag it & keep going</button><p>${rowStars(0,1)} Clear the board · ${rowStars(0,2)} No mines hit<br>${rowStars(0,3)} Perfect in 60 seconds or less</p>`)
+ play(0,`<p>tap to reveal · right-click to flag</p><div class="row"><span id="left">8 mines</span><span id="timer">0s</span><button id="flag" class="pill" aria-pressed="false">${pics.flag}flag</button><button id="retry" class="pill">${pics.again}restart</button></div><div id="board"></div><button id="rescue" class="btn" hidden>flag it & continue</button>${goals(0,['clear','no misses','perfect in 60s'])}`)
  const bombs=new Set(),open=new Set(),flags=new Set()
  let start=0,mode=false,paused=false,mistakes=0
  const time=()=>start?Math.ceil((performance.now()-start)/1000):0
@@ -180,7 +255,7 @@ function mines(){
  if(flags.has(i))flags.delete(i)
  else if(flags.size<8)flags.add(i)
  else return
- tiles[i].textContent=flags.has(i)?'⚑':''
+ tiles[i].innerHTML=flags.has(i)?pics.flag:''
  tiles[i].setAttribute('aria-label','Tile '+(i+1)+(flags.has(i)?' flagged':''))
  $('left').textContent=(8-flags.size)+' mines'
  }
@@ -193,7 +268,7 @@ function mines(){
  }
  const b=tiles[i]
  if(bombs.has(i)){
- mistakes++;paused=true;b.textContent='✹';b.style.background='#ffa5a5'
+ mistakes++;paused=true;b.innerHTML=pics.mine;b.style.background='#ffa5a5'
  $('rescue').hidden=false
  $('rescue').onclick=()=>{
  paused=false
@@ -209,15 +284,15 @@ function mines(){
  if(open.size===56){
  paused=true
  const seconds=time()
- finish(0,{seconds,mistakes,stars:mistakes?1:seconds<=60?3:2},seconds+'s · '+mistakes+' mines hit · 56 safe tiles')
+ finish(0,{seconds,mistakes,stars:mistakes?1:seconds<=60?3:2},seconds+'s · '+mistakes+' mines hit')
  }else if(!n)adj.forEach(reveal)
  }
 }
 function beats(){
- play(1,`<p>Tap when the stars reach the rings. Use D F J K or tap the lanes.</p>
- <div class="row"><span id="score">0 hits</span><span id="judge">Berry bop</span><span id="combo">0 combo</span></div>
+ play(1,`<p>tap at the dashed line or use d f j k</p>
+ <div class="row"><span id="score">0 hits</span><span id="judge">ready?</span><span id="combo">0 combo</span></div>
  <div id="lanes">${[...'DFJK'].map(k=>'<button class="lane" aria-label="'+k+'"><b>'+k+'</b></button>').join('')}</div>
- <button id="go" class="btn">▶ Play · 24s</button><p>${rowStars(1,1)} Hit 12 notes · ${rowStars(1,2)} 75% · ${rowStars(1,3)} 95%</p>`)
+ <button id="go" class="btn">${pics.play}play · 24s</button>${goals(1,['12 hits','75%','95%'])}`)
  const audio=$('track'),lanes=[...document.querySelectorAll('.lane')]
  let frame,active=false,hits=0,combo=0,best=0
  const notes=[],pattern=[0,1,2,3,1,2,0,3,2,1,3,0,1,2,3,2]
@@ -271,11 +346,11 @@ function beats(){
 function draw(){
  const themes=['strawberry','frog','snowman','barn','volleyball','kitten','cake','bunny','mushroom','flower']
  const palette=['#25463b','#ef5977','#fc983e','#ffd443','#75bc60','#409dd3','#996ed4','#ffffff']
- play(2,`<div class="row"><h3 id="prompt"></h3><button class="pill" id="roll">Shuffle ↻</button></div><p>Draw it your way. This goes on your birthday card!</p>
- <div class="row">${palette.map((p,i)=>'<button class="swatch" aria-label="'+['Ink','Pink','Orange','Yellow','Green','Blue','Purple','Eraser'][i]+'" style="background:'+p+'">'+(i===7?'×':'')+'</button>').join('')}</div>
+ play(2,`<div class="row"><h3 id="prompt"></h3><button class="pill" id="roll">${pics.again}shuffle</button></div>
+ <div class="row">${palette.map((p,i)=>'<button class="swatch" aria-label="'+['Ink','Pink','Orange','Yellow','Green','Blue','Purple','Eraser'][i]+'" style="background:'+p+'">'+(i===7?pics.eraser:'')+'</button>').join('')}</div>
  <canvas id="art" width="840" height="560"></canvas>
- <div class="row"><input id="width" aria-label="Brush size" type="range" min="4" max="55" value="14"><button class="pill" id="undo">Undo</button><button class="pill" id="clear">Clear</button></div>
- <p>${rowStars(2,1)} Make a doodle · ${rowStars(2,2)} Use 2 colors<br>${rowStars(2,3)} Use 3 colors and 8 strokes</p><button class="btn" id="submit" disabled>Add to card</button>`)
+ <div class="row"><input id="width" aria-label="Brush size" type="range" min="4" max="55" value="14"><button class="pill" id="undo">${pics.undo}undo</button><button class="pill" id="clear">clear</button></div>
+ ${goals(2,['sketch','2 colors','3 colors, 8 strokes'])}<button class="btn" id="submit" disabled>Add to card</button>`)
  const canvas=$('art'),ctx=canvas.getContext('2d'),sw=[...document.querySelectorAll('.swatch')]
  let theme,strokes=[],stroke=null,id,color
  function roll(){let options=themes.filter(t=>t!==theme);theme=options[Math.floor(Math.random()*options.length)];$('prompt').textContent='Draw a '+theme}
@@ -311,10 +386,10 @@ function draw(){
 }
 async function finalCard(){
  if(completed()!==3)return menu()
- view(`<section class="play"><nav><button class="pill" id="home">‹ Menu</button><button class="pill" id="download">Save card ↓</button></nav>
+ view(`<section class="play"><nav><button class="pill" id="home">${pics.back}menu</button><button class="pill" id="download">${pics.save}save card</button></nav>
  <canvas width="900" height="1150" id="card" aria-label="Kayla’s card with her drawing and personal bests"></canvas>
  ${payload?`<form id="open" autocomplete="off"><label>Our secret phrase<input id="phrase" type="password" autocomplete="off" required maxlength="256"></label><button class="btn">Open present</button><p role="status" id="notice"></p></form>
- <div id="prize" hidden><h2>Roblox gift card</h2><div id="code"></div><button id="copy" class="pill">Copy code</button> <a class="btn" href="https://www.roblox.com/redeem" rel="noopener noreferrer" target="_blank">Redeem ↗</a></div>`:'<p>One more surprise! Open the gift link Alexander sent you in this browser.</p>'}</section>`)
+ <div id="prize" hidden><h2>Roblox gift card</h2><div id="code"></div><button id="copy" class="pill">Copy code</button> <a class="btn" href="https://www.roblox.com/redeem" rel="noopener noreferrer" target="_blank">redeem</a></div>`:'<p>open your gift link in this browser.</p>'}</section>`)
  $('home').onclick=menu
  if(payload)$('open').onsubmit=unlock
  const c=$('card'),g=c.getContext('2d'),img=new Image()
@@ -327,14 +402,14 @@ async function finalCard(){
  }
  box(0,0,900,1150,'#fffaf0',0)
  for(let i=0;i<900;i+=60){box(i,0,30,20,'#ffb6bd',0);box(i+30,1130,30,20,'#a3d28b',0)}
- line('✿   D E C E M B E R   3 1   ✿',78,25)
+ line('december 31',78,30,'Georgia');cardStar(g,0,true,316,68);cardStar(g,2,true,584,68)
  line('happy birthday, kayla!',164,72,'Georgia')
  box(86,199,728,497,'#d6e8b8')
  g.drawImage(img,101,215,698,465)
  box(352,185,196,43,'#ffabb7dd',2)
- line('“'+state[2].theme+'”   •   by kayla   •   '+state[2].count+' strokes',743,30,'Georgia')
- names.forEach((n,i)=>{
- let x=168+i*282
+ line('“'+state[2].theme+'”   ·   by kayla',743,30,'Georgia')
+ order.forEach((i,slot)=>{const n=names[i]
+ let x=168+slot*282
  box(x-133,782,266,149,colors[i])
  line(n,826,31,'Georgia','#254c3b',x)
  for(let j=0;j<3;j++)cardStar(g,(i+j)%3,j<rating(i),x+(j-1)*42,852)
@@ -342,7 +417,7 @@ async function finalCard(){
  })
  line('i learned minesweeper for this and i finally get it :)',994,31,'Georgia')
  line('i’m really glad we got to spend more time together.',1040,31,'Georgia')
- line('♥  alexander',1101,36,'Georgia','#b9425d')
+ line('alexander',1101,36,'Georgia','#b9425d',468);g.fillStyle='#ff91a3';g.strokeStyle='#294839';g.lineWidth=3;const heart=new Path2D('M337 1101C296 1080 324 1057 336 1078C351 1054 373 1079 337 1101Z');g.fill(heart);g.stroke(heart)
  $('download').disabled=false
  $('download').onclick=()=>{let a=document.createElement('a');a.download='kaylas-birthday.png';a.href=c.toDataURL();a.click()}
 }
