@@ -537,9 +537,9 @@ function menu(){
 function finish(i,record,summary){
  if(i===2||record.stars>rating(i)||record.stars===rating(i)&&(i===0?record.seconds<state[i].seconds:record.hits>state[i].hits||record.hits===state[i].hits&&record.combo>state[i].combo))state[i]=record
  save()
- play(i,`<div style="width:145px;margin:20px auto">${art[i]}</div><div class="resultStars">${stars(record.stars,i)}</div><h2>${['Board cleared!','Song complete!','lovely doodle!'][i]}</h2><p>${summary}</p><button class="btn" id="next">${completed()===3?'open your present':'Back to arcade'}</button><br><button class="pill" id="again">Play again</button>`)
+ play(i,`<div style="width:145px;margin:20px auto">${art[i]}</div><div class="resultStars">${stars(record.stars,i)}</div><h2>${['Board cleared!','Song complete!','lovely doodle!'][i]}</h2><p>${summary}</p><button class="btn" id="next">back to menu</button><br><button class="pill" id="again">Play again</button>`)
  if(i===0)document.querySelectorAll('.resultStars .doodle').forEach((el,j)=>{if(j<record.stars){el.dataset.live='yes';award(el,0,j,150+j*165)}})
- $('next').onclick=completed()===3?finalCard:menu
+ $('next').onclick=menu
  $('again').onclick=[mines,beats,draw][i]
 }
 function mines(){
