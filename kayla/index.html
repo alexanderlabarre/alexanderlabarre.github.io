@@ -291,6 +291,21 @@ input[type=range]::-webkit-slider-thumb{appearance:none;background:#ffce6b;width
 .spark svg{width:100%;height:100%}
 @media(max-width:390px){#prompt{font-size:15px}#roll{padding-inline:7px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.reward:enabled:hover .parcel{transform:none}}
+main:has(.keepsake){padding:0;max-width:calc(100vw - 32px);background:none;border:0;box-shadow:none}
+main:has(.keepsake):before{display:none}
+body:has(.keepsake),body:has(.giftStep){background-color:#edf2d5;background-blend-mode:soft-light}
+.keepsake{width:min(100%,430px);display:flex;align-items:center;flex-direction:column}
+.keepsake #card{width:100%;max-width:100%;height:auto;margin:0;border:0;border-radius:14px;box-shadow:0 2px 2px #4256391f,0 15px 36px #42563920;display:block}
+.tools{width:95%;margin:13px auto 0}
+.quiet{display:flex;align-items:center;gap:5px;padding:8px 3px;font-size:15px;color:#345640}
+.quiet:hover{text-decoration:underline}
+.quiet .pen{width:18px;height:18px}
+#unwrapGift{margin:6px auto 0;padding:7px 20px}
+#unwrapGift svg{width:36px;transform:rotate(-7deg)}
+.giftStep .parcel{width:130px;margin:auto}
+.giftStep form{max-width:300px;margin:15px auto}
+.giftStep label{text-align:center;font-size:23px;font-weight:700}
+@media(max-width:420px){.quiet{font-size:14px}.tools{margin-top:9px}}
 </style></head>
 <body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="paperink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".095" numOctaves="2" seed="17" type="fractalNoise" result="texture"/><feDisplacementMap in="SourceGraphic" in2="texture" scale="1.7" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"></main>
 <script>
@@ -701,45 +716,88 @@ function draw(){
  finish(2,{stars:Math.max(rating(2),update()),image:canvas.toDataURL(),theme,count},theme+' · '+count+' strokes')
  }
 }
+function openGift(){
+ if(!payload||completed()!==3)return menu()
+ view(`<section class="play giftStep"><nav><button id="backCard" class="quiet">${pics.back} card</button></nav>
+ <div class="parcel">${present}</div>
+ <form id="open" autocomplete="off"><label for="phrase">our secret phrase</label><input id="phrase" type="password" autocomplete="off" required maxlength="256"><button class="btn">unwrap</button><p role="status" id="notice"></p></form>
+ <div id="prize" hidden><h2>Roblox gift card</h2><div id="code"></div><button id="copy" class="pill">Copy code</button> <a class="btn" href="https://www.roblox.com/redeem" rel="noopener noreferrer" target="_blank">redeem</a></div></section>`)
+ $('backCard').onclick=finalCard
+ $('open').onsubmit=unlock
+}
 async function finalCard(){
  if(completed()!==3)return menu()
- view(`<section class="play"><nav><button class="pill" id="home">${pics.back}menu</button><button class="pill" id="download">${pics.save}save card</button></nav>
- <canvas width="900" height="1150" id="card" aria-label="Kayla’s card with her drawing and personal bests"></canvas>
- ${payload?`<form id="open" autocomplete="off"><label>Our secret phrase<input id="phrase" type="password" autocomplete="off" required maxlength="256"></label><button class="btn">Open present</button><p role="status" id="notice"></p></form>
- <div id="prize" hidden><h2>Roblox gift card</h2><div id="code"></div><button id="copy" class="pill">Copy code</button> <a class="btn" href="https://www.roblox.com/redeem" rel="noopener noreferrer" target="_blank">redeem</a></div>`:'<p>open your gift link in this browser.</p>'}</section>`)
+ view(`<section class="play keepsake">
+ <canvas width="900" height="1100" id="card" aria-label="happy birthday, kayla! your drawing and a note from alexander"></canvas>
+ <nav class="tools"><button class="quiet" id="home">${pics.back} menu</button><button class="quiet" id="flip" disabled>${pics.again} scores</button><button class="quiet" id="download" disabled>${pics.save} save</button></nav>
+ ${payload?'<button class="btn" id="unwrapGift">'+present+' unwrap gift</button>':''}</section>`)
  $('home').onclick=menu
- if(payload)$('open').onsubmit=unlock
- const c=$('card'),g=c.getContext('2d'),img=new Image()
- $('download').disabled=true
- img.src=state[2].image;await Promise.all([img.decode(),document.fonts.load('700 32px Mali')])
+ if(payload)$('unwrapGift').onclick=openGift
+ const c=$('card'),ctx=c.getContext('2d'),img=new Image()
+ img.src=state[2].image
+ await Promise.all([img.decode(),document.fonts.load('700 32px Mali'),document.fonts.load('500 32px Mali')])
  if(c!==$('card'))return
- function box(x,y,w,h,color,r=32){g.fillStyle=color;if(!r){g.fillRect(x,y,w,h);return}g.save();g.translate(x,y);const shape=new Path2D(contour(w,h,r,2,x+31));g.fill(shape);g.lineWidth=3;g.strokeStyle='#365744';g.stroke(shape);if(y===782){g.lineWidth=2;g.strokeStyle='#42694f99';g.setLineDash([6,7,9,6,4,5]);g.stroke(new Path2D(contour(w,h,r-8,10,x+581)))}g.restore()}
- function line(t,y,size,font='sans-serif',color='#254c3b',x=450){
- g.fillStyle=color;g.font='700 '+size+'px Mali, cursive';g.textAlign='center';g.fillText(t,x,y,830)
+ function page(){
+ const canvas=document.createElement('canvas');canvas.width=900;canvas.height=1100
+ const brush=canvas.getContext('2d')
+ brush.fillStyle='#fffbee';brush.fillRect(0,0,900,1100)
+ const rand=pencil(310)
+ brush.fillStyle='#856c3f0c'
+ for(let n=0;n<35000;n++)brush.fillRect(rand()*900,rand()*1100,rand()*2.5,1.5)
+ return brush
  }
- box(0,0,900,1150,'#fffaf0',0)
- for(let i=0;i<900;i+=60){
- g.lineCap='round';g.lineWidth=10;g.strokeStyle='#ffafba';g.beginPath();g.moveTo(i+6,14);g.quadraticCurveTo(i+21,11,i+35,15);g.stroke()
- g.strokeStyle='#9dcf88';g.beginPath();g.moveTo(i+20,1135);g.quadraticCurveTo(i+34,1138,i+52,1134);g.stroke()
+ const front=page(),back=page()
+ let g=front
+ function line(t,y,size,x=450,color='#284c3f',weight=700,max=816){
+ g.fillStyle=color;g.font=weight+' '+size+'px Mali, cursive';g.textAlign='center';g.fillText(t,x,y,max)
  }
- line('december 31',78,30,'Georgia');cardStar(g,0,true,316,68);cardStar(g,2,true,584,68)
- line('happy birthday, kayla!',159,67,'Georgia')
- box(86,199,728,497,'#d6e8b8')
- g.drawImage(img,106,218,688,459)
- g.save();g.translate(450,206);g.rotate(-.055);g.beginPath();g.moveTo(-99,-20);g.lineTo(97,-22);g.lineTo(90,-8);g.lineTo(98,1);g.lineTo(91,10);g.lineTo(99,20);g.lineTo(-97,22);g.lineTo(-91,9);g.lineTo(-99,0);g.lineTo(-92,-9);g.closePath();g.fillStyle='#ffabb7dd';g.fill();g.clip();g.strokeStyle='#ffd8dfbb';g.lineWidth=13;for(let k=-120;k<105;k+=28){g.beginPath();g.moveTo(k,-23);g.lineTo(k+34,25);g.stroke()}g.restore()
- line('“'+state[2].theme+'”   ·   by kayla',743,30,'Georgia')
- order.forEach((i,slot)=>{const n=names[i]
- let x=168+slot*282
- box(x-133,782,266,149,colors[i])
- line(n,826,28,'Georgia','#254c3b',x)
- for(let j=0;j<3;j++)cardStar(g,(i+j)%3,j<rating(i),x+(j-1)*42,852)
- line([state[0].seconds+'s · '+state[0].mistakes+' mines hit',state[1].pct+'% · '+state[1].combo+' combo',state[2].count+' strokes'][i],901,21,'sans-serif','#254c3b',x)
+ line('happy birthday, kayla!',125,66)
+ g.save();g.translate(450,463);g.rotate(-.026)
+ g.shadowColor='#5b49242b';g.shadowBlur=19;g.shadowOffsetY=10
+ g.fillStyle='#fff';g.fillRect(-359,-247,718,494);g.shadowColor='transparent'
+ g.drawImage(img,-348,-232,696,464);g.restore()
+ g.save();g.translate(450,217);g.rotate(-.055);g.beginPath();g.moveTo(-99,-20);g.lineTo(97,-22);g.lineTo(90,-8);g.lineTo(98,1);g.lineTo(91,10);g.lineTo(99,20);g.lineTo(-97,22);g.lineTo(-91,9);g.lineTo(-99,0);g.lineTo(-92,-9);g.closePath();g.fillStyle='#ffabb7dd';g.fill();g.clip();g.strokeStyle='#ffd8dfbb';g.lineWidth=13;for(let k=-120;k<105;k+=28){g.beginPath();g.moveTo(k,-23);g.lineTo(k+34,25);g.stroke()}g.restore()
+ line('“'+state[2].theme+'”  by kayla',774,30,450,'#58715e',500)
+ line('i learned minesweeper for this and i finally get it :)',882,33,450,'#284c3f',500)
+ line('i’m really glad we got to spend more time together.',936,33,450,'#284c3f',500)
+ line('alexander',1030,39,478,'#ac4357')
+ g.save();g.translate(4,-70);g.fillStyle='#ff91a3';g.strokeStyle='#294839';g.lineWidth=3;const heart=new Path2D('M337 1101C296 1080 324 1057 336 1078C351 1054 373 1079 337 1101Z');g.fill(heart);g.stroke(heart);g.restore()
+ g=back
+ line('december 31',110,32,450,'#637962',500)
+ line('your scores',197,66)
+ const stats=[state[0].seconds+'s · '+state[0].mistakes+(state[0].mistakes===1?' mine hit':' mines hit'),state[1].pct+'% · '+state[1].combo+' best combo',state[2].count+(state[2].count===1?' stroke':' strokes')]
+ order.forEach((i,s)=>{
+ const y=350+s*240
+ g.save();g.translate(90,y-51);g.rotate(s===1 ? .025 : -.025)
+ g.fillStyle=colors[i];g.fill(new Path2D(contour(285,74,22,3,s+5)));g.restore()
+ line(names[i],y,37,230,'#284c3f',700,263)
+ g.textAlign='left';g.font='500 32px Mali';g.fillStyle='#536e5b';g.fillText(stats[i],104,y+70)
+ for(let j=0;j<3;j++){g.save();g.translate(590+j*83,y-10);g.scale(1.65,1.65);cardStar(g,(i+j)%3,j<rating(i),0,0);g.restore()}
+ if(s<2){g.beginPath();g.moveTo(95,y+128);g.quadraticCurveTo(420,y+135,805,y+126);g.setLineDash([9,13,7,12]);g.strokeStyle='#9cb59a';g.lineWidth=3;g.lineCap='round';g.stroke();g.setLineDash([])}
  })
- line('i learned minesweeper for this and i finally get it :)',994,31,'Georgia')
- line('i’m really glad we got to spend more time together.',1040,31,'Georgia')
- line('alexander',1101,36,'Georgia','#b9425d',468);g.fillStyle='#ff91a3';g.strokeStyle='#294839';g.lineWidth=3;const heart=new Path2D('M337 1101C296 1080 324 1057 336 1078C351 1054 373 1079 337 1101Z');g.fill(heart);g.stroke(heart)
- $('download').disabled=false
- $('download').onclick=()=>{let a=document.createElement('a');a.download='kaylas-birthday.png';a.href=c.toDataURL();a.click()}
+ line('kayla’s birthday arcade',1030,30,450,'#637962',500)
+ let scores=false
+ function show(){
+ ctx.drawImage((scores?back:front).canvas,0,0)
+ $('flip').innerHTML=pics.again+(scores?' card':' scores')
+ c.setAttribute('aria-label',scores?order.map(i=>names[i]+' '+rating(i)+' stars, '+stats[i]).join('. '):'happy birthday, kayla! '+state[2].theme+' by kayla. i learned minesweeper for this and i finally get it :) i’m really glad we got to spend more time together. alexander')
+ }
+ show()
+ $('flip').disabled=$('download').disabled=false
+ $('flip').onclick=async()=>{
+ const flip=$('flip');flip.disabled=true
+ if(!reduced())await c.animate([{transform:'perspective(900px) rotateY(0)'},{transform:'perspective(900px) rotateY(90deg)'}],{duration:150,easing:'ease-in'}).finished
+ if(c!==$('card'))return
+ scores=!scores;show()
+ if(!reduced())await c.animate([{transform:'perspective(900px) rotateY(-90deg)'},{transform:'perspective(900px) rotateY(0)'}],{duration:170,easing:'ease-out'}).finished
+ flip.disabled=false
+ }
+ $('download').onclick=()=>{
+ const out=document.createElement('canvas');out.width=1800;out.height=1100
+ const pen=out.getContext('2d');pen.drawImage(front.canvas,0,0);pen.drawImage(back.canvas,900,0)
+ pen.fillStyle='#d6dfc3';pen.fillRect(899,0,2,1100)
+ const a=document.createElement('a');a.download='kaylas-birthday.png';a.href=out.toDataURL();a.click()
+ }
 }
 const encode=s=>new TextEncoder().encode(s)
 async function derive(phrase,salt){
