@@ -293,19 +293,17 @@ input[type=range]::-webkit-slider-thumb{appearance:none;background:#ffce6b;width
 @media(prefers-reduced-motion:reduce){.reward:enabled:hover .parcel{transform:none}}
 main:has(.keepsake){padding:0;max-width:calc(100vw - 32px);background:none;border:0;box-shadow:none}
 main:has(.keepsake):before{display:none}
-body:has(.keepsake),body:has(.giftStep){background-color:#edf2d5;background-blend-mode:soft-light}
 .keepsake{width:min(100%,430px);display:flex;align-items:center;flex-direction:column}
 .keepsake #card{width:100%;max-width:100%;height:auto;margin:0;border:0;border-radius:14px;box-shadow:0 2px 2px #4256391f,0 15px 36px #42563920;display:block}
-.tools{width:95%;margin:13px auto 0}
-.quiet{display:flex;align-items:center;gap:5px;padding:8px 3px;font-size:15px;color:#345640}
-.quiet:hover{text-decoration:underline}
-.quiet .pen{width:18px;height:18px}
+.tools{width:100%;margin:21px auto 5px}
+.tools .pill{min-width:27%}
+.keepsake #card{border-radius:6% / 5%;box-shadow:0 5px var(--ink),0 15px 34px #254e3422}
 #unwrapGift{margin:6px auto 0;padding:7px 20px}
 #unwrapGift svg{width:36px;transform:rotate(-7deg)}
 .giftStep .parcel{width:130px;margin:auto}
 .giftStep form{max-width:300px;margin:15px auto}
 .giftStep label{text-align:center;font-size:23px;font-weight:700}
-@media(max-width:420px){.quiet{font-size:14px}.tools{margin-top:9px}}
+@media(max-width:420px){.tools{margin-top:17px}.tools .pill{padding-inline:10px}}
 </style></head>
 <body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="paperink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".095" numOctaves="2" seed="17" type="fractalNoise" result="texture"/><feDisplacementMap in="SourceGraphic" in2="texture" scale="1.7" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"></main>
 <script>
@@ -718,7 +716,7 @@ function draw(){
 }
 function openGift(){
  if(!payload||completed()!==3)return menu()
- view(`<section class="play giftStep"><nav><button id="backCard" class="quiet">${pics.back} card</button></nav>
+ view(`<section class="play giftStep"><nav><button id="backCard" class="pill">${pics.back} card</button></nav>
  <div class="parcel">${present}</div>
  <form id="open" autocomplete="off"><label for="phrase">our secret phrase</label><input id="phrase" type="password" autocomplete="off" required maxlength="256"><button class="btn">unwrap</button><p role="status" id="notice"></p></form>
  <div id="prize" hidden><h2>Roblox gift card</h2><div id="code"></div><button id="copy" class="pill">Copy code</button> <a class="btn" href="https://www.roblox.com/redeem" rel="noopener noreferrer" target="_blank">redeem</a></div></section>`)
@@ -729,7 +727,7 @@ async function finalCard(){
  if(completed()!==3)return menu()
  view(`<section class="play keepsake">
  <canvas width="900" height="1100" id="card" aria-label="happy birthday, kayla! your drawing and a note from alexander"></canvas>
- <nav class="tools"><button class="quiet" id="home">${pics.back} menu</button><button class="quiet" id="flip" disabled>${pics.again} scores</button><button class="quiet" id="download" disabled>${pics.save} save</button></nav>
+ <nav class="tools"><button class="pill" id="home">${pics.back} menu</button><button class="pill" id="flip" disabled>${pics.again} flip</button><button class="pill" id="download" disabled>${pics.save} save</button></nav>
  ${payload?'<button class="btn" id="unwrapGift">'+present+' unwrap gift</button>':''}</section>`)
  $('home').onclick=menu
  if(payload)$('unwrapGift').onclick=openGift
@@ -744,6 +742,9 @@ async function finalCard(){
  const rand=pencil(310)
  brush.fillStyle='#856c3f0c'
  for(let n=0;n<35000;n++)brush.fillRect(rand()*900,rand()*1100,rand()*2.5,1.5)
+ brush.strokeStyle='#284c3f';brush.lineJoin='round';brush.lineWidth=5
+ brush.stroke(new Path2D(contour(900,1100,52,4,137)))
+ brush.lineWidth=2;brush.stroke(new Path2D(contour(900,1100,52,5,211)))
  return brush
  }
  const front=page(),back=page()
@@ -755,11 +756,12 @@ async function finalCard(){
  g.save();g.translate(450,463);g.rotate(-.026)
  g.shadowColor='#5b49242b';g.shadowBlur=19;g.shadowOffsetY=10
  g.fillStyle='#fff';g.fillRect(-359,-247,718,494);g.shadowColor='transparent'
- g.drawImage(img,-348,-232,696,464);g.restore()
+ g.drawImage(img,-348,-232,696,464)
+ g.translate(-359,-247);g.strokeStyle='#284c3f';g.lineWidth=4;g.stroke(new Path2D(contour(718,494,9,2.5,55)));g.restore()
  g.save();g.translate(450,217);g.rotate(-.055);g.beginPath();g.moveTo(-99,-20);g.lineTo(97,-22);g.lineTo(90,-8);g.lineTo(98,1);g.lineTo(91,10);g.lineTo(99,20);g.lineTo(-97,22);g.lineTo(-91,9);g.lineTo(-99,0);g.lineTo(-92,-9);g.closePath();g.fillStyle='#ffabb7dd';g.fill();g.clip();g.strokeStyle='#ffd8dfbb';g.lineWidth=13;for(let k=-120;k<105;k+=28){g.beginPath();g.moveTo(k,-23);g.lineTo(k+34,25);g.stroke()}g.restore()
  line('“'+state[2].theme+'”  by kayla',774,30,450,'#58715e',500)
- line('i learned minesweeper for this and i finally get it :)',882,33,450,'#284c3f',500)
- line('i’m really glad we got to spend more time together.',936,33,450,'#284c3f',500)
+ line('i had to learn minesweeper for this haha :)',882,33,450,'#284c3f',500)
+ line('i still have no idea how you play that fast',936,33,450,'#284c3f',500)
  line('alexander',1030,39,478,'#ac4357')
  g.save();g.translate(4,-70);g.fillStyle='#ff91a3';g.strokeStyle='#294839';g.lineWidth=3;const heart=new Path2D('M337 1101C296 1080 324 1057 336 1078C351 1054 373 1079 337 1101Z');g.fill(heart);g.stroke(heart);g.restore()
  g=back
@@ -769,7 +771,7 @@ async function finalCard(){
  order.forEach((i,s)=>{
  const y=350+s*240
  g.save();g.translate(90,y-51);g.rotate(s===1 ? .025 : -.025)
- g.fillStyle=colors[i];g.fill(new Path2D(contour(285,74,22,3,s+5)));g.restore()
+ g.fillStyle=colors[i];const tag=new Path2D(contour(285,74,22,3,s+5));g.fill(tag);g.strokeStyle='#284c3f';g.lineWidth=3;g.stroke(tag);g.restore()
  line(names[i],y,37,230,'#284c3f',700,263)
  g.textAlign='left';g.font='500 32px Mali';g.fillStyle='#536e5b';g.fillText(stats[i],104,y+70)
  for(let j=0;j<3;j++){g.save();g.translate(590+j*83,y-10);g.scale(1.65,1.65);cardStar(g,(i+j)%3,j<rating(i),0,0);g.restore()}
@@ -779,8 +781,8 @@ async function finalCard(){
  let scores=false
  function show(){
  ctx.drawImage((scores?back:front).canvas,0,0)
- $('flip').innerHTML=pics.again+(scores?' card':' scores')
- c.setAttribute('aria-label',scores?order.map(i=>names[i]+' '+rating(i)+' stars, '+stats[i]).join('. '):'happy birthday, kayla! '+state[2].theme+' by kayla. i learned minesweeper for this and i finally get it :) i’m really glad we got to spend more time together. alexander')
+ $('flip').setAttribute('aria-label',scores?'flip to the birthday note':'flip to the scores')
+ c.setAttribute('aria-label',scores?order.map(i=>names[i]+' '+rating(i)+' stars, '+stats[i]).join('. '):'happy birthday, kayla! '+state[2].theme+' by kayla. i had to learn minesweeper for this haha :) i still have no idea how you play that fast alexander')
  }
  show()
  $('flip').disabled=$('download').disabled=false
