@@ -298,8 +298,21 @@ main:has(.keepsake):before{display:none}
 .tools{width:100%;margin:21px auto 5px}
 .tools .pill{min-width:27%}
 .keepsake #card{border-radius:6% / 5%;box-shadow:0 5px var(--ink),0 15px 34px #254e3422}
-#unwrapGift{margin:6px auto 0;padding:7px 20px}
-#unwrapGift svg{width:36px;transform:rotate(-7deg)}
+.tilter{width:100%;perspective:1050px}
+#tilt{transition:transform .15s ease-out}
+.keepsake .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tools button{justify-self:center}
+.tools #home{justify-self:start}
+.tools #flip{grid-column:3;justify-self:end}
+.tools #claim{margin:0;padding:9px 23px}
+.robux,.pinrow{display:flex;align-items:center;justify-content:center;gap:10px}
+.robux svg{width:1em}
+.pinrow #code{margin:8px 0;user-select:all;font-size:clamp(14px,4vw,19px);padding:12px 8px}
+#prize #copy{background:var(--ink);border:0;border-radius:50%;color:white;flex:none;width:42px;height:42px;display:grid;place-items:center}
+#prize #copy:hover{transform:scale(1.08)}
+#feedback{display:block;min-height:1.5em}
+@media(max-width:380px){.tools #claim,.tools .pill{padding-inline:8px}.tools .pen{width:15px}}
+main:has(.giftStep){max-width:min(550px,calc(100vw - 32px))}
 .giftStep .parcel{width:130px;margin:auto}
 .giftStep form{max-width:300px;margin:15px auto}
 .giftStep label{text-align:center;font-size:23px;font-weight:700}
@@ -349,7 +362,7 @@ function goals(i,labels){
  return '<div class="goals">'+labels.map((l,j)=>'<div><span>'+rowStars(i,j+1)+'</span>'+l+'</div>').join('')+'</div>'
 }
 const names=['minesweeper','berrybeats','doodle'],colors=['#d7efb8','#ffd8e0','#ffebaf']
-const key='kayla.arcade.v3',hash=location.hash.slice(1),payload=hash.startsWith('gift.')?hash.slice(5):''
+const key='kayla.arcade.v3',hash=location.hash.slice(1),demo=hash.startsWith('demo.'),payload=demo||hash.startsWith('gift.')?hash.slice(5):''
 let state={},cleanup=()=>{}
 try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('Storage is full or disabled. Keep this page open to keep your progress.')}}
@@ -538,7 +551,7 @@ function menu(){
  <div class="grid">${order.map(i=>`<button class="tile" style="--color:${colors[i]}">${art[i]}<h3>${names[i]}</h3>${stars(rating(i),i)}</button>`).join('')}</div>
  <button id="reward" class="reward" ${n<3?'disabled aria-label="birthday surprise locked, '+n+' of 3 complete"':''}><span class="parcel">${present}${n<3?pics.lock:''}</span><strong>${n<3?'birthday surprise':'open your present'}</strong><small>${n} of 3 complete</small></button></section>`)
  document.querySelectorAll('.tile').forEach((b,i)=>b.onclick=[mines,draw,beats][i])
- $('reward').onclick=finalCard
+ $('reward').onclick=celebrate
  $('hop').onclick=()=>{
  const f=$('frog')
  if(reduced()||f.getAnimations().length)return
@@ -714,23 +727,61 @@ function draw(){
  finish(2,{stars:Math.max(rating(2),update()),image:canvas.toDataURL(),theme,count},theme+' · '+count+' strokes')
  }
 }
+async function celebrate(){
+ if(completed()!==3||reduced())return finalCard()
+ const layer=document.createElement('div')
+ layer.setAttribute('aria-hidden','true')
+ layer.style.cssText='position:fixed;inset:0;overflow:hidden;z-index:999;pointer-events:none'
+ document.body.append(layer)
+ const box=document.createElement('div')
+ box.style.cssText='position:absolute;left:50%;top:50%;width:min(65vw,290px);aspect-ratio:14/11;translate:-50% -50%'
+ box.innerHTML=present+present
+ layer.append(box)
+ const [lid,base]=box.children
+ for(const part of [lid,base])part.style.cssText='position:absolute;inset:0;width:100%'
+ lid.style.clipPath='inset(0 0 50% 0)';base.style.clipPath='inset(50% 0 0 0)'
+ const r=$('reward').querySelector('.parcel').getBoundingClientRect()
+ app.inert=true
+ try{
+ await box.animate([{transform:'translate('+(r.x+r.width/2-innerWidth/2)+'px,'+(r.y+r.height/2-innerHeight/2)+'px) scale(.45)'},{transform:'rotate(-9deg) scale(1.07)',offset:.55},{transform:'rotate(8deg)'},{transform:'rotate(-4deg) scale(1.12, .85)'}],{duration:470,easing:'ease-out'}).finished
+ lid.animate([{transform:'none'},{transform:'translate(-38%,-95%) rotate(-40deg)',opacity:0}],{duration:470,fill:'forwards',easing:'ease-out'})
+ base.animate([{transform:'none'},{transform:'translate(20%,85%) rotate(20deg)',opacity:0}],{duration:390,fill:'forwards'})
+ for(let i=0;i<105;i++){
+ const p=document.createElement('i'),burst=i<35,t=Math.random()*6.28
+ p.style.cssText='position:absolute;border:1.4px solid #284c3faa;border-radius:3px 55% 3px 30%;width:9px;height:17px;background:'+['#ff95ab','#ffd657','#99d47e','#93ceda','#c3a3e8'][i%5]+';left:'+(burst?50:Math.random()*100)+'%;top:'+(burst?50:-5)+'%'
+ layer.append(p)
+ const x=burst?Math.cos(t)*(15+Math.random()*36):Math.random()*20-10
+ const y=burst?Math.sin(t)*30-14:40
+ p.animate([{transform:'none'},{transform:'translate('+x+'vw,'+y+'vh) rotate(310deg) rotateY(140deg)',offset:burst?.27:.4,opacity:1},{transform:'translate('+x*1.45+'vw,110vh) rotate(840deg) rotateY(500deg)',opacity:0}],{delay:burst?0:Math.random()*850,duration:burst?1450:1900+Math.random()*1100,fill:'both'})
+ }
+ await finalCard()
+ }finally{app.inert=false;setTimeout(()=>layer.remove(),4000)}
+}
 function openGift(){
- if(!payload||completed()!==3)return menu()
+ if(completed()!==3)return menu()
  view(`<section class="play giftStep"><nav><button id="backCard" class="pill">${pics.back} card</button></nav>
  <div class="parcel">${present}</div>
- <form id="open" autocomplete="off"><label for="phrase">our secret phrase</label><input id="phrase" type="password" autocomplete="off" required maxlength="256"><button class="btn">unwrap</button><p role="status" id="notice"></p></form>
- <div id="prize" hidden><h2>Roblox gift card</h2><div id="code"></div><button id="copy" class="pill">Copy code</button> <a class="btn" href="https://www.roblox.com/redeem" rel="noopener noreferrer" target="_blank">redeem</a></div></section>`)
- $('backCard').onclick=finalCard
- $('open').onsubmit=unlock
+ <h2 class="robux"><svg viewBox="0 0 48 48" aria-label="Roblox" role="img"><path fill="currentColor" fill-rule="evenodd" transform="rotate(14 24 24)" d="M5 5H43V43H5Z M18 18V30H30V18Z"/></svg>1,000 robux</h2>
+ <p>${demo?'test gift card':'roblox gift card'}</p>
+ ${payload?`<form id="open" autocomplete="off"><label for="phrase">our secret phrase</label><input id="phrase" type="password" autocomplete="off" required maxlength="256"><button class="btn">unwrap</button><p role="status" id="notice"></p></form>
+ <div id="prize" hidden><div class="pinrow"><div id="code"></div><button id="copy" title="copy" aria-label="copy code"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="3" width="13" height="14" rx="3"/><path d="M8 7H6Q3 7 3 10V18Q3 21 6 21H13Q16 21 16 17"/></svg></button></div><small id="feedback" role="status"></small><a class="btn" href="https://www.roblox.com/redeem" rel="noopener noreferrer" target="_blank">redeem on roblox</a></div>`:'<p>open your private gift link in this browser.</p>'}</section>`)
+ $('backCard').onclick=()=>finalCard(true)
+ if(payload)$('open').onsubmit=unlock
 }
-async function finalCard(){
+async function finalCard(returning=false){
  if(completed()!==3)return menu()
  view(`<section class="play keepsake">
- <canvas width="900" height="1100" id="card" aria-label="happy birthday, kayla! your drawing and a note from alexander"></canvas>
- <nav class="tools"><button class="pill" id="home">${pics.back} menu</button><button class="pill" id="flip" disabled>${pics.again} flip</button><button class="pill" id="download" disabled>${pics.save} save</button></nav>
- ${payload?'<button class="btn" id="unwrapGift">'+present+' unwrap gift</button>':''}</section>`)
+ <div class="tilter"><div id="tilt"><canvas width="900" height="1100" id="card" aria-label="happy birthday, kayla! your drawing and a note from alexander"></canvas></div></div>
+ <nav class="tools"><button class="pill" id="home">${pics.back} menu</button><button class="btn" id="claim" hidden>claim</button><button class="pill" id="flip" disabled>${pics.again} flip</button></nav></section>`)
  $('home').onclick=menu
- if(payload)$('unwrapGift').onclick=openGift
+ $('claim').onclick=openGift
+ const tilt=$('tilt'),area=tilt.parentElement
+ area.onpointermove=e=>{
+ if(e.pointerType==='touch'||reduced())return
+ const r=area.getBoundingClientRect()
+ tilt.style.transform='rotateX('+(0.5-(e.clientY-r.top)/r.height)*14+'deg) rotateY('+((e.clientX-r.left)/r.width-0.5)*16+'deg)'
+ }
+ area.onpointerleave=area.onpointercancel=()=>tilt.style.transform=''
  const c=$('card'),ctx=c.getContext('2d'),img=new Image()
  img.src=state[2].image
  await Promise.all([img.decode(),document.fonts.load('700 32px Mali'),document.fonts.load('500 32px Mali')])
@@ -761,7 +812,7 @@ async function finalCard(){
  g.save();g.translate(450,217);g.rotate(-.055);g.beginPath();g.moveTo(-99,-20);g.lineTo(97,-22);g.lineTo(90,-8);g.lineTo(98,1);g.lineTo(91,10);g.lineTo(99,20);g.lineTo(-97,22);g.lineTo(-91,9);g.lineTo(-99,0);g.lineTo(-92,-9);g.closePath();g.fillStyle='#ffabb7dd';g.fill();g.clip();g.strokeStyle='#ffd8dfbb';g.lineWidth=13;for(let k=-120;k<105;k+=28){g.beginPath();g.moveTo(k,-23);g.lineTo(k+34,25);g.stroke()}g.restore()
  line('“'+state[2].theme+'”  by kayla',774,30,450,'#58715e',500)
  line('i had to learn minesweeper for this haha :)',882,33,450,'#284c3f',500)
- line('i still have no idea how you play that fast',936,33,450,'#284c3f',500)
+ line('i’m really happy i met you',936,33,450,'#284c3f',500)
  line('alexander',1030,39,478,'#ac4357')
  g.save();g.translate(4,-70);g.fillStyle='#ff91a3';g.strokeStyle='#294839';g.lineWidth=3;const heart=new Path2D('M337 1101C296 1080 324 1057 336 1078C351 1054 373 1079 337 1101Z');g.fill(heart);g.stroke(heart);g.restore()
  g=back
@@ -778,27 +829,28 @@ async function finalCard(){
  if(s<2){g.beginPath();g.moveTo(95,y+128);g.quadraticCurveTo(420,y+135,805,y+126);g.setLineDash([9,13,7,12]);g.strokeStyle='#9cb59a';g.lineWidth=3;g.lineCap='round';g.stroke();g.setLineDash([])}
  })
  line('kayla’s birthday arcade',1030,30,450,'#637962',500)
- let scores=false
+ let scores=returning
  function show(){
  ctx.drawImage((scores?back:front).canvas,0,0)
  $('flip').setAttribute('aria-label',scores?'flip to the birthday note':'flip to the scores')
- c.setAttribute('aria-label',scores?order.map(i=>names[i]+' '+rating(i)+' stars, '+stats[i]).join('. '):'happy birthday, kayla! '+state[2].theme+' by kayla. i had to learn minesweeper for this haha :) i still have no idea how you play that fast alexander')
+ c.setAttribute('aria-label',scores?order.map(i=>names[i]+' '+rating(i)+' stars, '+stats[i]).join('. '):'happy birthday, kayla! '+state[2].theme+' by kayla. i had to learn minesweeper for this haha :) i’m really happy i met you alexander')
  }
  show()
- $('flip').disabled=$('download').disabled=false
+ $('flip').disabled=false
+ $('claim').hidden=!returning
  $('flip').onclick=async()=>{
  const flip=$('flip');flip.disabled=true
  if(!reduced())await c.animate([{transform:'perspective(900px) rotateY(0)'},{transform:'perspective(900px) rotateY(90deg)'}],{duration:150,easing:'ease-in'}).finished
  if(c!==$('card'))return
  scores=!scores;show()
  if(!reduced())await c.animate([{transform:'perspective(900px) rotateY(-90deg)'},{transform:'perspective(900px) rotateY(0)'}],{duration:170,easing:'ease-out'}).finished
+ if(c!==$('card'))return
  flip.disabled=false
+ const claim=$('claim')
+ if(claim.hidden){
+ claim.hidden=false
+ if(!reduced())claim.animate([{opacity:0,transform:'translateY(7px) scale(.85)'},{opacity:1,transform:'none'}],{duration:240})
  }
- $('download').onclick=()=>{
- const out=document.createElement('canvas');out.width=1800;out.height=1100
- const pen=out.getContext('2d');pen.drawImage(front.canvas,0,0);pen.drawImage(back.canvas,900,0)
- pen.fillStyle='#d6dfc3';pen.fillRect(899,0,2,1100)
- const a=document.createElement('a');a.download='kaylas-birthday.png';a.href=out.toDataURL();a.click()
  }
 }
 const encode=s=>new TextEncoder().encode(s)
@@ -839,8 +891,12 @@ async function unlock(e){
  const k=await derive(phrase,packet.slice(0,16))
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.slice(16,28)},k,packet.slice(28))
  if(!form.isConnected)return
- form.reset();form.hidden=true;$('prize').hidden=false;$('code').textContent=new TextDecoder().decode(plain);copyButton($('copy'),$('code').textContent)
- }catch{if(form.isConnected)$('notice').textContent='Check the phrase, capitalization and gift link, then try again.'}
+ form.reset();form.hidden=true;$('prize').hidden=false;$('code').textContent=new TextDecoder().decode(plain);$('copy').onclick=async()=>{
+ const code=$('code'),feedback=$('feedback')
+ try{await navigator.clipboard.writeText(code.textContent);feedback.textContent='copied!'}
+ catch{const range=document.createRange();range.selectNodeContents(code);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);feedback.textContent='code selected · copy manually'}
+ }
+ }catch{if(form.isConnected)$('notice').textContent='check your phrase and try again.'}
 }
 window.addEventListener('pagehide',()=>{if(nodesafe()){$('code').textContent='';$('prize').hidden=true;$('open').hidden=false}})
 function nodesafe(){return !!$('code')&&!!$('prize')&&!!$('open')}
