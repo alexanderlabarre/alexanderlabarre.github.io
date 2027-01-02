@@ -828,8 +828,8 @@ function openGift(){
  <div class="parcel">${present}</div>
  <h2 class="robux"><svg viewBox="0 0 48 48" aria-label="Roblox" role="img"><path fill="currentColor" fill-rule="evenodd" transform="rotate(14 24 24)" d="M5 5H43V43H5Z M18 18V30H30V18Z"/></svg>1,000 robux</h2>
  <p>${'roblox gift card'}</p>
- ${payload?`<form id="open" autocomplete="off"><label for="phrase">our secret phrase</label><input id="phrase" type="password" autocomplete="off" required maxlength="256"><button class="btn">unwrap</button><p role="status" id="notice"></p></form>
- <div id="prize" hidden><div class="pinrow"><div id="code"></div><button id="copy" title="copy" aria-label="copy code"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="3" width="13" height="14" rx="3"/><path d="M8 7H6Q3 7 3 10V18Q3 21 6 21H13Q16 21 16 17"/></svg></button></div><small id="feedback" role="status"></small><a class="btn" href="https://www.roblox.com/redeem" rel="noopener noreferrer" target="_blank">redeem on roblox</a></div>`:'<p>open your private gift link in this browser.</p>'}</section>`)
+ ${payload?`<form id="open" autocomplete="off"><label for="phrase">password</label><input id="phrase" type="password" autocomplete="off" required maxlength="256"><button class="btn">unwrap</button><p role="status" id="notice"></p></form>
+ <div id="prize" hidden><div class="pinrow"><div id="code"></div><button id="copy" title="copy" aria-label="copy code"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="3" width="13" height="14" rx="3"/><path d="M8 7H6Q3 7 3 10V18Q3 21 6 21H13Q16 21 16 17"/></svg></button></div><small id="feedback" role="status"></small><a class="btn" href="https://www.roblox.com/redeem" rel="noopener noreferrer" target="_blank">redeem on roblox!</a></div>`:'<p>open your private gift link in this browser.</p>'}</section>`)
  $('backCard').onclick=()=>finalCard(true)
  if(payload)$('open').onsubmit=unlock
 }
