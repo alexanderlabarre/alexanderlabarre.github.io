@@ -1,2 +1,2 @@
-# alexander-labarre.github.io
+# alexanderlabarre.github.io
 my personal website
