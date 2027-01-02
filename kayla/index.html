@@ -321,22 +321,6 @@ main:has(.giftStep){max-width:min(550px,calc(100vw - 32px))}
 #sound{width:36px;height:36px;display:grid;place-items:center;background:none;border:none;padding:0;border-radius:50%}
 #sound .pen{width:24px;height:24px}
 #sound:hover{background:#eaf2d6}
-.songbar,#levels,#keys,#prefs label{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto}
-#songs{flex:1;min-width:0;border:2px solid var(--ink);border-radius:16px 19px 15px 18px;background:#fffce9;color:var(--ink);font:inherit;font-weight:700;padding:7px 12px;box-shadow:0 3px var(--ink);cursor:pointer}
-#settings{padding:8px 11px}
-#levels{margin:15px auto 13px}
-#levels .pill{flex:1;padding-inline:5px}
-#levels button[aria-pressed=true]{background-color:#ffcada}
-#prefs{padding:2px 8px;background:#ecf4d7;border-radius:15px}
-#keys button{font-size:13px;min-width:0;padding:6px 10px}
-#timing{width:40%;accent-color:var(--green)}
-#prefs label,#filename{font-size:13px}
-#filename{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#lanes{height:clamp(214px,35svh,330px)}
-#lanes .drop{height:clamp(24px,4svh,34px)}
-#lanes .lane b{font-size:16px}
-#choose{margin:5px}
-#judge{font-size:14px}
 </style></head>
 <body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="paperink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".095" numOctaves="2" seed="17" type="fractalNoise" result="texture"/><feDisplacementMap in="SourceGraphic" in2="texture" scale="1.7" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"></main>
 <script>
@@ -717,225 +701,67 @@ function mines(){
  }else if(!n)adj.forEach(reveal)
  }
 }
-const librarySongs=['grove','from the start · laufey','tek it · cafuné','cupid · fifty fifty','lovers rock · tv girl','the perfect pair · beabadoobee','california gurls · katy perry','caramelldansen · caramella girls','me and my husband · mitski','ghost · jhené aiko','my song']
-const localSongs=new Map()
-let songIndex=0,level=1,offsetMs=0,bindings=['d','f','j','k']
-try{
- const p=JSON.parse(localStorage.getItem(key+'.tempo'))
- if(p){songIndex=p.song;level=p.level;bindings=p.keys;offsetMs=p.offset}
-}catch{}
-function rememberTempo(){
- try{localStorage.setItem(key+'.tempo',JSON.stringify({song:songIndex,level,keys:bindings,offset:offsetMs}))}catch{}
-}
-function songFile(id,file){
- return new Promise((resolve,reject)=>{
- const req=indexedDB.open('kayla-tempo',1)
- req.onupgradeneeded=()=>req.result.createObjectStore('tracks')
- req.onerror=()=>reject(req.error)
- req.onsuccess=()=>{
- const db=req.result,tx=db.transaction('tracks',file?'readwrite':'readonly'),s=tx.objectStore('tracks')
- const op=file?s.put(file,id):s.get(id)
- tx.oncomplete=()=>{db.close();resolve(op.result)}
- tx.onabort=()=>{db.close();reject(tx.error)}
- }
- })
-}
-// Measure attacks in four frequency bands, in 5 ms windows at 16 kHz.
-function attacks(buffer){
- const x=buffer.getChannelData(0),right=buffer.numberOfChannels>1?buffer.getChannelData(1):x
- const gains=[0,0,0,0],prev=[0,0,0,0],flux=[],voice=[]
- let bass=0,mid=0,treble=0
- for(let i=0;i<x.length;i++){
- const v=(x[i]+right[i])*.5
- bass+=.057*(v-bass);mid+=.26*(v-mid);treble+=.71*(v-treble)
- gains[0]+=bass*bass;gains[1]+=(mid-bass)**2;gains[2]+=(treble-mid)**2;gains[3]+=(v-treble)**2
- if(i%80!==79)continue
- let sum=0,peak=0,band=0
- for(let j=0;j<4;j++){
- const energy=Math.log1p(35*Math.sqrt(gains[j]/80)*(j+1))
- const rise=Math.max(0,energy-prev[j])
- if(rise>peak){peak=rise;band=j}
- sum+=rise;prev[j]=Math.max(energy,prev[j]*.88);gains[j]=0
- }
- flux.push(sum);voice.push(band)
- }
- const smooth=flux.map((v,i)=>v+(flux[i-1]||0)*.6+(flux[i+1]||0)*.6)
- const peaks=[]
- for(let i=240;i<smooth.length-55;i++){
- const f=smooth[i]
- if(f<.13||f<smooth[i-1]||f<=smooth[i+1])continue
- let avg=0
- for(let j=i-35;j<i+35;j++)avg+=smooth[j]
- const weight=f/(.25+avg/70)
- if(weight>1.45)peaks.push({t:i*.005,w:weight,band:voice[i]})
- }
- return peaks.sort((a,b)=>b.w-a.w)
-}
-function chart(peaks,difficulty){
- const gap=[.39,.218,.105][difficulty],used=new Map(),events=[]
- for(const p of peaks){
- const bin=Math.floor(p.t/gap)
- if([bin-1,bin,bin+1].some(k=>used.has(k)&&Math.abs(used.get(k)-p.t)<gap))continue
- used.set(bin,p.t);events.push(p)
- }
- const notes=[],last=[-1,-1,-1,-1],strong=peaks[Math.floor(peaks.length*.10)]?.w
- events.sort((a,b)=>a.t-b.t).forEach(({t,w,band},i)=>{
- const lane=(band+[0,2,1,3,2,0,3,1][i%8])%4
- const options=[lane,(lane+2)%4,(lane+1)%4,(lane+3)%4].filter(l=>t-last[l]>.235)
- const l=options[0]??last.indexOf(Math.min(...last))
- notes.push({t,l});last[l]=t
- if(difficulty===2&&w>=strong&&i%3===0&&options.includes((l+2)%4)){
- const other=(l+2)%4;notes.push({t,l:other});last[other]=t
- }
- })
- return notes
-}
 function beats(){
- play(1,`<div class="songbar"><select id="songs" aria-label="song">${librarySongs.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('')}</select>
- <button class="pill" id="settings" aria-label="tempo settings" aria-expanded="false">${ink('<path d="M4 13H16M25 13H44M4 34H26M36 34H44"/><circle cx="20" cy="13" r="5" fill="#ffd683"/><circle cx="31" cy="34" r="5" fill="#ffa4b4"/>')}</button></div>
- <div id="prefs" hidden><div id="keys">${bindings.map(()=>'<button class="pill"></button>').join('')}<button class="pill" id="defaults">reset</button></div>
- <label>timing <input type="range" id="timing" min="-250" max="250" step="5" value="${offsetMs}"><output id="ms"></output></label></div>
- <div id="levels">${['easy','medium','hard'].map(s=>'<button class="pill">'+s+'</button>').join('')}</div>
- <input type="file" accept="audio/*" id="file" hidden>
- <div class="row"><span id="score"></span><span id="judge" role="status"></span><span id="combo"></span></div>
- <div id="lanes">${bindings.map(()=>'<button class="lane"><b></b></button>').join('')}</div>
- <button id="go" class="btn" disabled>loading</button><button id="mute" class="pill"></button>
- <button id="choose" class="pill" hidden>add audio</button>
- <small id="filename"></small>${goals(1,['12 hits','75%','95%'])}`)
- const audio=$('track'),lanes=[...document.querySelectorAll('.lane')],meter=document.querySelector('nav .stars')
- const songs=$('songs'),go=$('go'),settings=$('settings'),prefs=$('prefs'),keys=[...document.querySelectorAll('#keys button:not(#defaults)')],levels=[...document.querySelectorAll('#levels button')]
- let frame,active=false,hits=0,combo=0,best=0,earned=0,notes=[],total=0,first=0,seq=0,url,peaks=[],editing=-1
- const tell=s=>$('judge').textContent=s
- songs.selectedIndex=songIndex
- function renderKeys(){
- bindings.forEach((k,i)=>{
- const label=k===' '?'space':k.replace('arrow','')
- keys[i].textContent=i===editing?'…':label
- keys[i].setAttribute('aria-label','change lane '+(i+1)+' key '+label)
- lanes[i].querySelector('b').textContent=label;lanes[i].setAttribute('aria-label',label)
- })
- $('ms').textContent=(offsetMs>0?'+':'')+offsetMs+' ms'
- rememberTempo()
- }
- renderKeys()
- settings.onclick=()=>{prefs.hidden=!prefs.hidden;settings.setAttribute('aria-expanded',!prefs.hidden);editing=-1;renderKeys()}
- keys.forEach((b,i)=>b.onclick=()=>{editing=i;renderKeys()})
- $('timing').oninput=e=>{offsetMs=Number(e.target.value);renderKeys()}
- $('defaults').onclick=()=>{editing=-1;bindings=['d','f','j','k'];offsetMs=0;$('timing').value=0;renderKeys()}
- function keyboard(e){
- if(e.ctrlKey||e.metaKey||e.altKey)return
- const k=e.key.toLowerCase()
- if(editing>=0){
- e.preventDefault()
- if(k==='escape'){editing=-1;renderKeys();return}
- if(e.repeat||!(k.length===1||['arrowleft','arrowright','arrowup','arrowdown'].includes(k)))return
- const old=bindings.indexOf(k)
- if(old>=0)bindings[old]=bindings[editing]
- bindings[editing]=k;editing=-1;renderKeys();return
- }
- if(!active||audio.paused)return
- const l=bindings.indexOf(k)
- if(l>=0){e.preventDefault();if(!e.repeat)hit(l)}
- }
- document.addEventListener('keydown',keyboard)
- function volume(){ $('mute').textContent=audio.muted?'unmute':'mute';$('mute').setAttribute('aria-pressed',audio.muted) }
- volume();$('mute').onclick=()=>{audio.muted=!audio.muted;volume()}
- function score(){ $('score').textContent=hits+' / '+total;$('combo').textContent=combo+' combo'}
- function reset(){
- active=false;cancelAnimationFrame(frame);audio.pause()
- if(audio.readyState)audio.currentTime=0
- hits=combo=best=earned=first=0
+ play(1,`<p>tap at the dashed line or use d f j k</p>
+ <div class="row"><span id="score">0 hits</span><span id="judge">ready?</span><span id="combo">0 combo</span></div>
+ <div id="lanes">${[...'DFJK'].map(k=>'<button class="lane" aria-label="'+k+'"><b>'+k+'</b></button>').join('')}</div>
+ <button id="go" class="btn">${pics.play}play · 24s</button><button id="mute" class="pill" aria-pressed="false">mute</button>${goals(1,['12 hits','75%','95%'])}`)
+ const audio=$('track'),lanes=[...document.querySelectorAll('.lane')]
+ let frame,active=false,hits=0,combo=0,best=0,earned=0
+ const meter=document.querySelector('nav .stars')
  meter.innerHTML=[1,2,0].map(k=>doodle(k,false)).join('')
  meter.setAttribute('aria-label','0 of 3 stars')
- lanes.forEach(b=>b.querySelectorAll('.drop').forEach(n=>n.remove()))
- levels.forEach((b,i)=>b.setAttribute('aria-pressed',level===i))
- notes=chart(peaks,level);total=notes.length
- go.disabled=total<12;go.textContent='play';score()
- if(total)tell(total<12?'too few beats':'ready?')
+ function volume(){ $('mute').textContent=audio.muted?'unmute':'mute';$('mute').setAttribute('aria-pressed',audio.muted) }
+ volume();$('mute').onclick=()=>{audio.muted=!audio.muted;volume()}
+ const notes=[],pattern=[0,1,2,3,1,2,0,3,2,1,3,0,1,2,3,2]
+ for(let k=0;k<40;k++){
+ let t=2+k/2
+ notes.push({t,l:pattern[k%16]})
+ if([1,5,11,12,13,21,25,29,30,33,36,37].includes(k))notes.push({t:t+.25,l:(pattern[k%16]+2)%4})
  }
- levels.forEach((b,i)=>b.onclick=()=>{if(i!==level){level=i;rememberTempo();reset()}})
- async function loadTrack(file){
- const ticket=++seq,id=songIndex
- peaks=[];reset()
- if(url){URL.revokeObjectURL(url);url=null}
- $('choose').hidden=!id;$('filename').textContent='';$('mute').hidden=false
- tell('listening…')
- try{
- if(id){
- file=file||localSongs.get(id)||await songFile(id).catch(()=>null)
- if(ticket!==seq)return
- if(!file){tell('choose a local file');go.hidden=true;$('mute').hidden=true;return}
- localSongs.set(id,file)
- $('filename').textContent=file.name
- url=URL.createObjectURL(file)
- }
- audio.src=url||'./grove.wav'
- go.hidden=false
- const bytes=file?await file.arrayBuffer():await (await fetch('./grove.wav')).arrayBuffer()
- if(ticket!==seq)return
- const buffer=await new OfflineAudioContext(1,1,16000).decodeAudioData(bytes)
- if(ticket!==seq)return
- peaks=attacks(buffer);reset()
- if(!total)tell('no beats found')
- }catch{if(ticket===seq)tell('couldn’t read audio')}
- }
- songs.onchange=()=>{songIndex=songs.selectedIndex;rememberTempo();loadTrack()}
- $('choose').onclick=()=>$('file').click()
- $('file').onchange=e=>{
- const file=e.target.files[0];e.target.value=''
- if(!file)return
- const id=songIndex
- loadTrack(file);songFile(id,file).catch(()=>{if(go.isConnected&&id===songIndex)$('filename').textContent+=' · this session only'})
- }
- const clock=()=>audio.currentTime-offsetMs/1000
- const windowSize=()=>[.16,.122,.09][level]
+ const total=notes.length
+ function score(){ $('score').textContent=hits+' / '+total;$('combo').textContent=combo+' combo'}
  function hit(l){
  if(!active||audio.paused)return
- const lane=lanes[l];lane.classList.add('lit');setTimeout(()=>lane.classList.remove('lit'),86)
- const now=clock()
- let n,delta=windowSize()
- for(let i=first;i<total&&notes[i].t<=now+windowSize();i++){
- const p=notes[i],d=Math.abs(p.t-now)
- if(p.l===l&&!p.done&&d<=delta){n=p;delta=d}
- }
- if(!n){combo=0;tell('oops');score();return}
+ const lane=lanes[l];lane.classList.add('lit');setTimeout(()=>lane.classList.remove('lit'),100)
+ const n=notes.find(n=>!n.done&&n.l===l&&Math.abs(n.t-audio.currentTime)<=.165)
+ if(!n){combo=0;$('judge').textContent='Oops';score();return}
  n.done=true;n.el?.remove();hits++;combo++;best=Math.max(best,combo)
- const count=hits/total>=.95?3:hits/total>=.75?2:hits>=12?1:0
- if(count>earned){progress(meter,1,earned,count);earned=count}
- tell(delta<.047?'perfect!':'nice!');score()
+ const now=hits/total>=.95?3:hits/total>=.75?2:hits>=12?1:0
+ if(now>earned){progress(meter,1,earned,now);earned=now}
+ $('judge').textContent=Math.abs(n.t-audio.currentTime)<.075?'Perfect!':'Nice!'
+ score()
  }
  function tick(){
- if(!active||audio.paused)return
- const now=clock(),lead=[1.18,.88,.66][level]
- while(first<total&&notes[first].done)first++
- for(let i=first;i<total;i++){
- const n=notes[i],d=n.t-now
- if(d>lead)break
+ if(!active)return
+ for(const n of notes){
  if(n.done)continue
- if(d< -windowSize()){n.done=true;n.el?.remove();combo=0;tell('miss');score();continue}
- if(!n.el){n.el=document.createElement('span');n.el.className='drop';n.el.innerHTML=doodle((i+1)%3);n.el.style.background=['#ffc4d5','#ffe587','#b9e998','#c9bbff'][n.l];lanes[n.l].append(n.el)}
- n.el.style.bottom=(10+d*95/lead)+'%'
+ const d=n.t-audio.currentTime
+ if(d>1.45)continue
+ if(d<-.165){n.done=true;n.el?.remove();combo=0;$('judge').textContent='Miss';score();continue}
+ if(!n.el){n.el=document.createElement('span');n.el.className='drop';n.el.innerHTML=doodle((notes.indexOf(n)+1)%3);n.el.style.background=['#ffc4d5','#ffe587','#b9e998','#c9bbff'][n.l];lanes[n.l].append(n.el)}
+ n.el.style.bottom=(10+d*70)+'%'
  }
  frame=requestAnimationFrame(tick)
  }
+ const keyboard=e=>{let l='dfjk'.indexOf(e.key.toLowerCase());if(l>=0&&!e.repeat)hit(l)}
+ document.addEventListener('keydown',keyboard)
  lanes.forEach((b,l)=>b.onpointerdown=e=>{e.preventDefault();hit(l)})
- go.onclick=async()=>{
- if(!audio.paused){audio.pause();return}
- editing=-1;prefs.hidden=true;settings.setAttribute('aria-expanded','false');renderKeys()
- try{await audio.play()}catch{if(go.isConnected)tell('retry playback')}
+ $('go').onclick=async()=>{
+ if(active&&!audio.paused){audio.pause();return}
+ try{await audio.play()}catch{$('go').textContent='Audio unavailable · retry'}
  }
- function lock(on){for(const el of [songs,settings,$('choose'),...levels])el.disabled=on}
- audio.onplay=()=>{active=true;cancelAnimationFrame(frame);tick();lock(true);go.textContent='pause'}
- audio.onpause=()=>{cancelAnimationFrame(frame);lock(false);if(active&&!audio.ended)go.textContent='resume'}
+ audio.onplay=()=>{if(!active){active=true;tick()}$('go').textContent='Pause'}
+ audio.onpause=()=>{if(!audio.ended)$('go').textContent='Resume'}
  audio.onended=()=>{
+ active=false
  const pct=Math.round(100*hits/total)
- if(hits>=12)finish(1,{stars:earned,hits,total,pct,combo:best},pct+'% hit · '+best+' best combo')
- else{reset();tell('try again')}
+ if(hits>=12)finish(1,{stars:hits/total>=.95?3:hits/total>=.75?2:1,hits,total,pct,combo:best},pct+'% hit · '+best+' best combo')
+ else{$('judge').textContent='Try once more';$('go').textContent='Retry · '+hits+' of 12 needed';$('go').onclick=()=>{beats();$('go').click()}}
  }
  const hide=()=>{if(document.hidden)audio.pause()}
  document.addEventListener('visibilitychange',hide)
- cleanup=()=>{seq++;active=false;cancelAnimationFrame(frame);document.removeEventListener('keydown',keyboard);document.removeEventListener('visibilitychange',hide);audio.onended=audio.onplay=audio.onpause=null;audio.pause();audio.removeAttribute('src');audio.load();if(url)URL.revokeObjectURL(url)}
- loadTrack()
+ cleanup=()=>{active=false;cancelAnimationFrame(frame);document.removeEventListener('keydown',keyboard);document.removeEventListener('visibilitychange',hide);audio.onended=audio.onplay=audio.onpause=null;audio.pause();audio.currentTime=0}
 }
 function draw(){
  const themes=['strawberry','frog','snowman','barn','volleyball','kitten','cake','bunny','mushroom','flower']
